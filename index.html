@@ -378,6 +378,20 @@ body{background:var(--bg);color:var(--text)}
 .seg-ctl button small{opacity:.7;font-size:11px}
 .ssum{font-size:14px;color:var(--text2);line-height:1.5;padding:14px 16px}
 .hbtns .iconbtn{width:40px}
+/* ---------- v3.5 Auswahl ---------- */
+.selbtn{font:inherit;font-size:13px;font-weight:800;color:var(--orange2);padding:6px 10px;border-radius:10px;background:rgba(var(--acc-rgb),.12);text-transform:none;letter-spacing:0}
+body.selmode #view [data-key]{position:relative;padding-left:40px}
+body.selmode #view [data-key]::before{content:"";position:absolute;left:4px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid var(--line2);box-sizing:border-box}
+body.selmode #view [data-key].picked::before{background:var(--orange);border-color:var(--orange);box-shadow:inset 0 0 0 4px var(--bg2)}
+body.selmode #view [data-key].picked{background:rgba(var(--acc-rgb),.08);border-radius:12px}
+body.selmode #view [data-key]:active{opacity:1}
+#selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 84px);z-index:8;display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;background:var(--tabbar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;max-width:calc(100vw - 16px)}
+#selbar b{font-size:13px;padding:0 6px;color:var(--text)}
+#selbar button{font:inherit;font-size:13px;font-weight:800;padding:9px 11px;border-radius:12px;background:var(--card2);color:var(--text)}
+#selbar button.danger{background:var(--danger);color:#fff}
+#selbar button:disabled{opacity:.4}
+.tbtn{font:inherit;font-weight:800;font-size:14px;margin-left:10px;padding:6px 10px;border-radius:10px;background:var(--orange);color:var(--on-acc)}
+#toast{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -428,8 +442,13 @@ body{background:var(--bg);color:var(--text)}
    Alle Daten: AES-256-GCM verschlüsselt im Browser.
    Im Code (und damit auf GitHub) stehen KEINE persönlichen Zahlen.
    ========================================================= */
-const APP_VERSION = "3.4.0";
+const APP_VERSION = "3.5.0";
 const CHANGELOG = [
+  {v:"3.5.0", d:"29.11.2026", items:[
+    "☑️ Mehrfachauswahl: In Suche, Alltag, Eingängen und Fixkosten „Auswählen“ tippen, Einträge markieren (oder „Alle“) und auf einmal löschen – mit Rückgängig",
+    "🕘 Importe verwalten: Jeder Kontoauszug-/Screenshot-Import ist ein Paket und lässt sich komplett rückgängig machen (ersetzte Gehälter bekommen ihren alten Wert zurück)",
+    "🧹 Aufräumen früherer Importe (vor 3.5) nach Art – z. B. alle importierten Alltagsausgaben auf einmal entfernen",
+    "♻️ Wiederherstellungspunkte: automatisch vor jedem Import, Löschen und Wiederherstellen (letzte 8, verschlüsselt) – Zurück zu einem früheren Stand mit einem Tipp"]},
   {v:"3.4.0", d:"28.11.2026", items:[
     "🔎 Suche (Lupe oben): Fixkosten, Kredite, Eingänge, Alltag und Sparziele – nach Händler, Kategorie, Monat oder Betrag, mit Filter und Summe",
     "🔒 Prüflisten (PDF & Screenshot) sind geschützt: Tippen daneben oder Wischen schließt sie nicht mehr – Schließen nur über „Abbrechen“ mit Rückfrage",
@@ -644,7 +663,7 @@ function showLock(mode){
   if (bioKey) bioKey.classList.toggle("hidden", !(mode === "unlock" && bioEnabled()));
   if (mode === "unlock" && bioEnabled()){ $("#lockMsg").textContent = "Touch ID / Face ID oder PIN"; setTimeout(() => bioUnlock(false), 350); }
 }
-function lockNow(){ KEY = null; D = null; showLock("unlock"); }
+function lockNow(){ if (SELMODE){ SELMODE = false; SELSET.clear(); document.body.classList.remove("selmode"); $("#selbar")?.remove(); } KEY = null; D = null; showLock("unlock"); }
 function enterApp(first){
   $("#lock").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   if (D.settings?.theme) applyTheme(D.settings.theme);
@@ -750,6 +769,7 @@ function bioSettings(){
 const TITLES = {home:"Übersicht", fix:"Fixkosten", year:"Jahr", goals:"Sparziele", set:"Einstellungen", inc:"Eingänge", alltag:"Alltag", review:"Rückblick", search:"Suche"};
 const SUBVIEWS = {inc:"home", alltag:"home", review:"home", search:"home"};
 function go(v){
+  if (SELMODE && v !== current){ SELMODE = false; SELSET.clear(); document.body.classList.remove("selmode"); $("#selbar")?.remove(); }
   current = v;
   const tab = SUBVIEWS[v] || v;
   document.querySelectorAll("nav.tabs button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
@@ -841,7 +861,7 @@ function goalInfo(g){
 
 /* ---------- Rendering (v3: Fixkosten-Analyse) ---------- */
 let YEAR = null, REVIEW = null;
-function render(){ ({home:renderHome, fix:renderFix, year:renderYear, goals:renderGoals, set:renderSet, inc:renderInc, alltag:renderAlltag, review:renderReview, search:renderSearch})[current](); }
+function render(){ ({home:renderHome, fix:renderFix, year:renderYear, goals:renderGoals, set:renderSet, inc:renderInc, alltag:renderAlltag, review:renderReview, search:renderSearch})[current](); if (SELMODE) selBar(); }
 const hasAnyData = () => Object.keys(D.incomes).length || D.fixed.length || D.tx.length || D.loans.length;
 const monthHasData = m => (D.incomes[m] || []).length || txFor(m).length || activeFixed(m).length || D.loans.some(l => loanCalc(l, m).pay > 0);
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -959,9 +979,10 @@ function animate(target){
 /* Eingänge des Monats */
 function renderInc(){
   const inc = incomesFor(SEL), s = summary(SEL);
-  const row = x => `<div class="item" onclick="editIncome('${x.id}')"><div class="emo">${isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁"}</div><div class="meta"><div class="n">${esc(x.name)}${x.est ? '<span class="tag o">geschätzt</span>' : ""}</div><div class="s">${x.est ? "Wert aus " + ymLabel(inc.from) : x.note ? esc(x.note) : isSalary(x) ? "Gehalt" : x.kind === "zinsen" ? "Zinsen" : "Sonstiger Eingang"}</div></div><div class="a num" style="color:${x.amount < 0 ? "var(--text)" : "var(--free)"}">${x.amount < 0 ? "−" + fmt(-x.amount) : "+" + fmt(x.amount)}</div></div>`;
+  const row = x => `<div class="item" ${x.est ? "" : `data-key="inc:${SEL}:${x.id}"`} onclick="editIncome('${x.id}')"><div class="emo">${isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁"}</div><div class="meta"><div class="n">${esc(x.name)}${x.est ? '<span class="tag o">geschätzt</span>' : ""}</div><div class="s">${x.est ? "Wert aus " + ymLabel(inc.from) : x.note ? esc(x.note) : isSalary(x) ? "Gehalt" : x.kind === "zinsen" ? "Zinsen" : "Sonstiger Eingang"}</div></div><div class="a num" style="color:${x.amount < 0 ? "var(--text)" : "var(--free)"}">${x.amount < 0 ? "−" + fmt(-x.amount) : "+" + fmt(x.amount)}</div></div>`;
   const sal = inc.list.filter(isSalary), oth = inc.list.filter(x => x.kind === "sonstig"), zin = inc.list.filter(x => x.kind === "zinsen");
   $("#view").innerHTML = `<div class="view">${monthBar()}
+    ${inc.real.length ? `<div style="text-align:right;margin:-4px 0 10px">${selBtn()}</div>` : ""}
     <div class="card"><h3>Gehalt <small class="num">${fmt(s.salary)}</small></h3>
       ${inc.est ? `<p class="hint" style="margin-top:0">Für ${ymLabel(SEL)} ist noch kein Gehalt eingetragen – angezeigt wird der Wert aus ${ymLabel(inc.from)}.</p>` : ""}
       <div class="list">${sal.map(row).join("") || '<div class="empty">Noch kein Gehalt</div>'}</div>
@@ -984,12 +1005,12 @@ function renderAlltag(){
   const groups = {}; s.tx.slice().sort((a,b) => b.date.localeCompare(a.date)).forEach(t => (groups[t.date] = groups[t.date] || []).push(t));
   const byCat = {}; s.tx.forEach(t => { byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
   $("#view").innerHTML = `<div class="view">${monthBar()}
-    <div class="card"><h3>Alltag ${ymLabel(SEL, true)}. <small class="num">${fmt(s.vari + s.savTx)}</small></h3>
+    <div class="card"><h3>Alltag ${ymLabel(SEL, true)}. <small class="num">${s.tx.length ? selBtn() : ""} ${fmt(s.vari + s.savTx)}</small></h3>
       ${fc ? `<div class="fcbox" style="margin-bottom:12px"><span style="color:var(--free)">${ICON.trend}</span><div>Tag ${fc.day} von ${fc.days} · Prognose: <b>~${fmt(fc.proj, true)}</b><br>Frei nach Fixkosten ${fmt(s.freeFix, true)} → übrig ca. <b style="color:${fc.left >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(fc.left, true)}</b></div></div>`
         : s.tx.length ? `<div class="lg" style="margin-bottom:10px"><span>Übrig nach Alltag</span><span class="v num" style="color:${s.free >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(s.free)}</span></div>` : ""}
       <div class="btnrow" style="margin-top:0"><button class="btn" onclick="editTx()">＋ Ausgabe</button><button class="btn sec" onclick="startOCR()">📷 Screenshot</button></div>
       ${Object.keys(byCat).length ? `<div class="chips" style="margin:12px 0 2px">${Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,v]) => `<span class="chip">${cat(c).emoji} <b class="num">${fmt(v, true)}</b></span>`).join("")}</div>` : ""}
-      ${Object.entries(groups).map(([d, list]) => `<div class="datehead">${new Date(d + "T12:00").toLocaleDateString("de-DE", {weekday:"long", day:"numeric", month:"long"})}</div><div class="list">${list.map(t => `<div class="item" onclick="editTx('${t.id}')"><div class="emo">${cat(t.cat).emoji}</div><div class="meta"><div class="n">${esc(t.name)}</div><div class="s">${esc(cat(t.cat).name)}${t.src === "ocr" ? " · 📷" : ""}</div></div><div class="a num">${fmt(t.amount)}</div></div>`).join("")}</div>`).join("") || '<div class="empty"><span class="e">🧾</span>Noch nichts erfasst.<br><small>Ganz optional – tippe auf „Ausgabe“ oder lies einen Screenshot ein.</small></div>'}
+      ${Object.entries(groups).map(([d, list]) => `<div class="datehead">${new Date(d + "T12:00").toLocaleDateString("de-DE", {weekday:"long", day:"numeric", month:"long"})}</div><div class="list">${list.map(t => `<div class="item" data-key="tx:${t.id}" onclick="editTx('${t.id}')"><div class="emo">${cat(t.cat).emoji}</div><div class="meta"><div class="n">${esc(t.name)}</div><div class="s">${esc(cat(t.cat).name)}${t.src === "ocr" ? " · 📷" : ""}</div></div><div class="a num">${fmt(t.amount)}</div></div>`).join("")}</div>`).join("") || '<div class="empty"><span class="e">🧾</span>Noch nichts erfasst.<br><small>Ganz optional – tippe auf „Ausgabe“ oder lies einen Screenshot ein.</small></div>'}
     </div>
   </div>`;
 }
@@ -1107,7 +1128,7 @@ function fixRow(x){
   const iv = INTERVALS[x.interval] || INTERVALS.monthly;
   const when = x.day ? ` · am ${x.day}.${x.interval !== "monthly" ? " " + MONTHS[(x.month||1)-1].slice(0,3) + "." : ""}` : "";
   const ver = x.from > (D.fixed.filter(f => f.name === x.name).map(f => f.from).sort()[0] || x.from) ? `<span class="tag">seit ${ymLabel(x.from, true)}.</span>` : "";
-  return `<div class="item" onclick="editFixed('${x.id}')"><div class="emo">${cat(x.cat).emoji}</div><div class="meta"><div class="n">${esc(x.name)}${ver}</div><div class="s">${iv.label}${when}${x.until ? " · endet " + ymLabel(x.until, true) + "." : ""}${x.note ? " · " + esc(x.note) : ""}</div></div><div class="a num">${fmt(x.amount)}${x.interval !== "monthly" ? `<small>${fmt(monthlyOf(x))} / Monat</small>` : ""}</div></div>`;
+  return `<div class="item" data-key="fix:${x.id}" onclick="editFixed('${x.id}')"><div class="emo">${cat(x.cat).emoji}</div><div class="meta"><div class="n">${esc(x.name)}${ver}</div><div class="s">${iv.label}${when}${x.until ? " · endet " + ymLabel(x.until, true) + "." : ""}${x.note ? " · " + esc(x.note) : ""}</div></div><div class="a num">${fmt(x.amount)}${x.interval !== "monthly" ? `<small>${fmt(monthlyOf(x))} / Monat</small>` : ""}</div></div>`;
 }
 function loanCard(l){
   const c = loanCalc(l, SEL), p = loanPlan(l), bal = p.bal;
@@ -1126,6 +1147,7 @@ function renderFix(){
   $("#view").innerHTML = `<div class="view">${monthBar()}
     <div class="seg-ctl"><button class="${fixTab==="fix"?"on":""}" onclick="fixTab='fix';render()">Fixkosten</button><button class="${fixTab==="loan"?"on":""}" onclick="fixTab='loan';render()">Kredite</button></div>
     ${fixTab === "fix" ? `
+      ${s.fixed.length ? `<div style="text-align:right;margin:-4px 0 10px">${selBtn()}</div>` : ""}
       <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div class="hello">Fix / Monat</div><div style="font-size:30px;font-weight:800;letter-spacing:-1px" class="num">${fmt(fixAll)}</div></div><div style="text-align:right"><div class="hello">pro Jahr</div><div style="font-size:18px;font-weight:700" class="num">${fmt(fixAll*12, true)}</div></div></div>
       ${sorted.map(g => `<div class="card"><div class="grouphead"><div class="emo">${g.c.emoji}</div><div><div class="gn">${esc(g.c.name)}</div><div class="gp">${g.c.saving ? "zählt als Ausgabe" : (fixAll ? Math.round(g.sum / fixAll * 100) : 0) + "% der Fixkosten"}</div></div><div class="gt num">${fmt(g.sum)}</div></div><div class="list">${g.items.sort((a,b) => monthlyOf(b) - monthlyOf(a)).map(fixRow).join("")}</div></div>`).join("") || `<div class="card"><div class="empty"><span class="e">🏠</span>Keine Fixkosten in ${ymLabel(SEL)}</div></div>`}
       <button class="addrow" onclick="editFixed()">＋ Fixkosten / Sparrate</button>
@@ -1177,6 +1199,8 @@ function renderSet(){
       <div class="set" onclick="exportFile()"><div class="ic">📤</div>Verschlüsseltes Backup exportieren</div>
       <div class="set" onclick="importFile()"><div class="ic">📥</div>Backup importieren</div>
       <div class="set" onclick="startPDF()"><div class="ic">📄</div>Kontoauszüge (PDF) importieren</div>
+      <div class="set" onclick="editImports()"><div class="ic">🕘</div>Importe verwalten / rückgängig<span class="r">${(D.imports || []).length || ""} ›</span></div>
+      <div class="set" onclick="editSnapshots()"><div class="ic">♻️</div>Wiederherstellungspunkte<span class="r">${snapList().length} ›</span></div>
       <div class="set" onclick="wipe()" style="color:var(--danger)"><div class="ic">🗑️</div>Alle Daten auf diesem Gerät löschen</div>
     </div>
     <p class="hint" style="text-align:center">Budget ${APP_VERSION} · AES-256 · Auto-Sperre nach 1 Min.<br>Zuletzt geändert: ${D.updatedAt ? new Date(D.updatedAt).toLocaleString("de-DE") : "–"}</p>
@@ -1570,15 +1594,17 @@ function reviewOCR(found){
   const updBtn = () => { const n = $("#ocrList").querySelectorAll("input[type=checkbox]:checked").length; $("#ocrImport").textContent = n ? `${n} übernehmen` : "Nichts ausgewählt"; };
   $("#ocrList").addEventListener("change", updBtn); updBtn();
   $("#ocrImport").onclick = async e => {
-    let n = 0, ni = 0;
+    let n = 0, ni = 0; const imp = uid();
+    await snapshot("Vor Screenshot-Import");
     $("#ocrList").querySelectorAll(".ocr-row").forEach(el => {
       if (!el.querySelector("input[type=checkbox]").checked) return;
       const r = rows.find(x => x.id === el.dataset.id), name = el.querySelector("input.on").value.trim() || r.name;
       const amount = parseAmt(el.querySelector(".oamt").value) || r.amount, catId = el.querySelector("select").value, date = el.querySelector("input[type=date]").value || r.date;
-      if (r.income){ const ym = date.slice(0,7); if (!Array.isArray(D.incomes[ym])) D.incomes[ym] = []; D.incomes[ym].push({id: uid(), name, amount, note:"aus Screenshot", kind: /gehalt|lohn|bezüge|entgelt/i.test(name) ? "gehalt" : "sonstig"}); ni++; return; }
-      D.tx.push({id: uid(), date, name, amount, cat: catId, src:"ocr"}); learn(name, catId); n++;
+      if (r.income){ const ym = date.slice(0,7); if (!Array.isArray(D.incomes[ym])) D.incomes[ym] = []; D.incomes[ym].push({id: uid(), imp, name, amount, note:"aus Screenshot", kind: /gehalt|lohn|bezüge|entgelt/i.test(name) ? "gehalt" : "sonstig"}); ni++; return; }
+      D.tx.push({id: uid(), date, name, amount, cat: catId, src:"ocr", imp}); learn(name, catId); n++;
     });
     if (!n && !ni) return;
+    (D.imports = D.imports || []).push({id: imp, at: Date.now(), kind: "ocr", label: `Screenshot (${n + ni} Umsätze)`, replaced: []});
     await persist(); closeSheet(); celebrate(e); toast(`📷 ${n} Ausgaben${ni ? ` · ${ni} Einnahmen` : ""} übernommen`); go("alltag");
   };
 }
@@ -1954,6 +1980,9 @@ function renderPDFReview(){
 async function importPDFRows(e){
   const sel = pdfRows.filter(r => pdfVisible(r) && r.on && !["fix", "ignore"].includes(r.type));
   if (!sel.length) return;
+  await snapshot("Vor Kontoauszug-Import");
+  const imp = uid(), replaced = [];
+  const months = [...new Set(sel.map(r => r.date.slice(0, 7)))].sort();
   const cnt = {gehalt:0, zinsen:0, sonstig:0, alltag:0, newfix:0};
   const groups = {};
   for (const r of sel){
@@ -1962,11 +1991,11 @@ async function importPDFRows(e){
       if (!Array.isArray(D.incomes[ym])) D.incomes[ym] = [];
       const amount = r.negative ? -r.amount : r.amount;
       const idx = r.replace ? D.incomes[ym].findIndex(x => x.id === r.replace) : -1;
-      if (idx >= 0) D.incomes[ym][idx] = {...D.incomes[ym][idx], amount, note: "aus Kontoauszug"};
-      else D.incomes[ym].push({id: uid(), name: r.name, amount, note: "aus Kontoauszug", kind: r.type});
+      if (idx >= 0){ const old = D.incomes[ym][idx]; replaced.push({ym, id: old.id, amount: old.amount, note: old.note || ""}); D.incomes[ym][idx] = {...old, amount, note: "aus Kontoauszug"}; }
+      else D.incomes[ym].push({id: uid(), name: r.name, amount, note: "aus Kontoauszug", kind: r.type, imp});
       cnt[r.type]++;
     } else if (r.type === "alltag"){
-      D.tx.push({id: uid(), date: r.date, name: r.name, amount: r.amount, cat: r.cat || "sonst", src: "pdf"}); learn(r.name, r.cat || "sonst"); cnt.alltag++;
+      D.tx.push({id: uid(), date: r.date, name: r.name, amount: r.amount, cat: r.cat || "sonst", src: "pdf", imp}); learn(r.name, r.cat || "sonst"); cnt.alltag++;
     } else if (r.type === "newfix"){
       const k = r.group || r.id; (groups[k] = groups[k] || []).push(r);
     }
@@ -1974,13 +2003,14 @@ async function importPDFRows(e){
   for (const g of Object.values(groups)){
     g.sort((a, b) => a.date.localeCompare(b.date));
     const last = g[g.length - 1], catId = guessCategory(last.name, D.rules);
-    D.fixed.push({id: uid(), name: last.name, amount: last.amount, interval: "monthly", cat: catId === "essen" ? "sonst" : catId, day: +last.date.slice(8, 10), month: 1, note: "aus Kontoauszug", from: g[0].date.slice(0, 7), until: null});
+    D.fixed.push({id: uid(), name: last.name, amount: last.amount, interval: "monthly", cat: catId === "essen" ? "sonst" : catId, day: +last.date.slice(8, 10), month: 1, note: "aus Kontoauszug", from: g[0].date.slice(0, 7), until: null, imp});
     cnt.newfix++;
   }
   pdfPending = false; pdfRows = []; pdfFound = [];
+  (D.imports = D.imports || []).push({id: imp, at: Date.now(), kind: "pdf", label: `Kontoauszug ${ymLabel(months[0], true)}.${months.length > 1 ? " – " + ymLabel(months[months.length - 1], true) + "." : ""} ${months[months.length - 1].slice(0, 4)}`, replaced});
   await persist(); closeSheet(); celebrate(e, 1.5);
   const parts = [cnt.gehalt && `${cnt.gehalt}× Gehalt`, cnt.sonstig && `${cnt.sonstig} Eingänge`, cnt.zinsen && `${cnt.zinsen}× Zinsen`, cnt.newfix && `${cnt.newfix} neue Fixkosten`, cnt.alltag && `${cnt.alltag} Alltag`].filter(Boolean);
-  toast("📄 Übernommen: " + parts.join(" · "));
+  toastAction("📄 Übernommen: " + parts.join(" · "), "Rückgängig", () => undoImport(imp));
   YEAR = +sel[0].date.slice(0, 4); go("year");
 }
 
@@ -1998,7 +2028,7 @@ function searchIndex(){
   D.loans.forEach(l => out.push({t:"loan", id:l.id, em:"🏦", title:l.name, sub:`Kredit · ${l.lender || "–"} · Rate ${fmt(l.rate)}`, amount:loanPlan(l).bal || 0, sign:"", sort:l.asOf, active:true,
     hay: snorm([l.name, l.lender, "kredit rate", money(l.rate), money(l.balance)].join(" ")), open:`editLoan('${l.id}')`}));
   Object.entries(D.incomes).forEach(([m, list]) => (list || []).forEach(x => out.push({t:"inc", id:x.id, em: isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁", title:x.name,
-    sub:`${kindL[x.kind] || "Eingang"} · ${ymLabel(m)}${x.note ? " · " + x.note : ""}`, amount:x.amount, sign: x.amount < 0 ? "−" : "+", sort:m + "-99", kind:x.kind,
+    sub:`${kindL[x.kind] || "Eingang"} · ${ymLabel(m)}${x.note ? " · " + x.note : ""}`, ym:m, amount:x.amount, sign: x.amount < 0 ? "−" : "+", sort:m + "-99", kind:x.kind,
     hay: snorm([x.name, x.note, kindL[x.kind], "eingang", money(Math.abs(x.amount)), ymLabel(m)].join(" ")), open:`SEL='${m}';editIncome('${x.id}')`})));
   D.tx.forEach(t => { const c = cat(t.cat), d = new Date(t.date + "T12:00");
     out.push({t:"tx", id:t.id, em:c.emoji, title:t.name, sub:`Alltag · ${c.name} · ${d.toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"numeric"})}${t.src === "pdf" ? " · 📄" : t.src === "ocr" ? " · 📷" : ""}`,
@@ -2027,7 +2057,8 @@ function renderSearch(){
   }
   updateSearch();
 }
-function updateSearch(){
+function updateSearch(){ updateSearch2(); if (SELMODE) selBar(); }
+function updateSearch2(){
   const all = searchResults(), cnt = t => t === "all" ? all.length : all.filter(r => r.t === t).length;
   $("#sfil").innerHTML = STYPES.filter(([k]) => k === "all" || cnt(k) || SF === k).map(([k, l]) => `<button data-f="${k}" class="${SF === k ? "on" : ""}">${l}${SQ ? ` <small>${cnt(k)}</small>` : ""}</button>`).join("");
   if (!SQ.trim()){
@@ -2043,8 +2074,138 @@ function updateSearch(){
   const sumFix = res.filter(r => r.t === "fix" && r.active).reduce((a, r) => a + monthlyOf(D.fixed.find(f => f.id === r.id)), 0);
   const sums = [sumFix && `Fixkosten aktuell <b>${fmt(sumFix)}</b>/Monat`, sumInc && `Eingänge <b>${fmt(sumInc)}</b>`, sumTx && `Alltag <b>${fmt(sumTx)}</b>`].filter(Boolean);
   const groups = STYPES.slice(1).map(([k, l]) => [k, l, res.filter(r => r.t === k)]).filter(g => g[2].length);
-  $("#sres").innerHTML = `${sums.length ? `<div class="card ssum">${res.length} ${res.length === 1 ? "Treffer" : "Treffer"} · ${sums.join(" · ")}</div>` : `<p class="hint">${res.length} Treffer</p>`}
-    ${groups.map(([k, l, list]) => `<div class="card"><h3>${l} <small>${list.length}</small></h3><div class="list">${list.slice(0, 150).map(r => `<div class="item" onclick="${r.open}"><div class="emo">${r.em}</div><div class="meta"><div class="n">${esc(r.title)}${r.t === "fix" && !r.active ? '<span class="tag">beendet</span>' : ""}</div><div class="s">${esc(r.sub)}</div></div><div class="a num" style="${r.sign === "+" ? "color:var(--free)" : ""}">${r.sign}${fmt(Math.abs(r.amount))}</div></div>`).join("")}${list.length > 150 ? `<p class="hint">… und ${list.length - 150} weitere – Suche verfeinern</p>` : ""}</div></div>`).join("")}`;
+  $("#sres").innerHTML = `<div style="text-align:right;margin:-4px 0 10px">${selBtn()}</div>${sums.length ? `<div class="card ssum">${res.length} ${res.length === 1 ? "Treffer" : "Treffer"} · ${sums.join(" · ")}</div>` : `<p class="hint">${res.length} Treffer</p>`}
+    ${groups.map(([k, l, list]) => `<div class="card"><h3>${l} <small>${list.length}</small></h3><div class="list">${list.slice(0, 150).map(r => `<div class="item" data-key="${r.t === "inc" ? "inc:" + r.ym + ":" + r.id : r.t + ":" + r.id}" onclick="${r.open}"><div class="emo">${r.em}</div><div class="meta"><div class="n">${esc(r.title)}${r.t === "fix" && !r.active ? '<span class="tag">beendet</span>' : ""}</div><div class="s">${esc(r.sub)}</div></div><div class="a num" style="${r.sign === "+" ? "color:var(--free)" : ""}">${r.sign}${fmt(Math.abs(r.amount))}</div></div>`).join("")}${list.length > 150 ? `<p class="hint">… und ${list.length - 150} weitere – Suche verfeinern</p>` : ""}</div></div>`).join("")}`;
+}
+
+/* ---------- Wiederherstellungspunkte (verschlüsselt, nur auf diesem Gerät) ---------- */
+const SNAPS = "budget.snaps.v1", SNAP_MAX = 8;
+function snapList(){ try { return JSON.parse(localStorage.getItem(SNAPS)) || []; } catch { return []; } }
+async function snapshot(label){
+  try{
+    const {settings, ...rest} = D;
+    const box = await sealWith(KEY, rest);
+    const list = [{id: uid(), at: Date.now(), label, iv: box.iv, ct: box.ct, n: rest.tx.length + rest.fixed.length + Object.values(rest.incomes).flat().length}, ...snapList()].slice(0, SNAP_MAX);
+    localStorage.setItem(SNAPS, JSON.stringify(list));
+  }catch(e){
+    // Speicher voll → älteste weg und nochmal mit weniger Punkten
+    try { const l = snapList(); if (l.length > 2){ localStorage.setItem(SNAPS, JSON.stringify(l.slice(0, Math.max(2, l.length - 3)))); return snapshot(label); } } catch {}
+  }
+}
+async function restoreSnapshot(id){
+  const s = snapList().find(x => x.id === id); if (!s) return toast("❌ Punkt nicht gefunden");
+  let data; try { data = await openWith(KEY, s); } catch { return toast("❌ Konnte nicht entschlüsselt werden"); }
+  await snapshot("Vor Wiederherstellung");
+  const settings = D.settings; D = normalize(data); D.settings = settings;
+  await persist(); closeSheet(); toast("♻️ Stand vom " + new Date(s.at).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " wiederhergestellt"); go("home");
+}
+async function resealSnapshots(oldKey, newKey){
+  const out = [];
+  for (const s of snapList()){ try { const d = await openWith(oldKey, s); const b = await sealWith(newKey, d); out.push({...s, iv: b.iv, ct: b.ct}); } catch {} }
+  localStorage.setItem(SNAPS, JSON.stringify(out));
+}
+function editSnapshots(){
+  const list = snapList();
+  openSheet(`<h2>♻️ Wiederherstellungspunkte</h2><p class="hint" style="margin-top:-6px">Vor jedem Import, vor dem Löschen und vor einer Wiederherstellung merkt sich die App automatisch den Stand (die letzten ${SNAP_MAX}, verschlüsselt auf diesem Gerät).</p>
+    <div class="list">${list.map(s => `<div class="item" style="cursor:default"><div class="emo">🕘</div><div class="meta"><div class="n">${esc(s.label)}</div><div class="s">${new Date(s.at).toLocaleString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"})} · ${s.n} Einträge</div></div><button class="mini" data-snap="${s.id}">Zurück</button></div>`).join("") || '<div class="empty">Noch keine Punkte – sie entstehen automatisch.</div>'}</div>
+    <button class="btn sec" id="snapNow" style="margin-top:12px">📌 Jetzigen Stand merken</button><button class="btn" onclick="closeSheet()">Fertig</button>`);
+  $("#sheetBody").onclick = async e => {
+    const b = e.target.closest("[data-snap]"); if (!b) return;
+    if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Sicher?"; b.style.background = "var(--danger)"; return; }
+    $("#sheetBody").onclick = null; restoreSnapshot(b.dataset.snap);
+  };
+  $("#snapNow").onclick = async () => { await snapshot("Manuell gemerkt"); toast("📌 Stand gemerkt"); editSnapshots(); };
+}
+
+/* ---------- Importe verwalten / rückgängig machen ---------- */
+function importItems(id){
+  const inc = []; Object.entries(D.incomes).forEach(([m, l]) => (l || []).forEach(x => { if (x.imp === id) inc.push([m, x]); }));
+  return {tx: D.tx.filter(t => t.imp === id), inc, fix: D.fixed.filter(f => f.imp === id)};
+}
+async function undoImport(id){
+  const b = (D.imports || []).find(x => x.id === id); if (!b) return;
+  await snapshot("Vor Rückgängig: " + b.label);
+  D.tx = D.tx.filter(t => t.imp !== id); D.fixed = D.fixed.filter(f => f.imp !== id);
+  Object.keys(D.incomes).forEach(m => { D.incomes[m] = D.incomes[m].filter(x => x.imp !== id); });
+  (b.replaced || []).forEach(r => { const it = (D.incomes[r.ym] || []).find(x => x.id === r.id); if (it){ it.amount = r.amount; it.note = r.note || ""; } });
+  D.imports = D.imports.filter(x => x.id !== id);
+  await persist(); toast("↩️ Import rückgängig gemacht"); editImports();
+}
+/* Einträge aus früheren Importen (vor 3.5 ohne Paket-Kennung) */
+function legacyImported(){
+  const inc = {gehalt: [], sonstig: [], zinsen: []};
+  Object.entries(D.incomes).forEach(([m, l]) => (l || []).forEach(x => { if (!x.imp && /aus kontoauszug|aus screenshot/i.test(x.note || "")) (inc[x.kind] || inc.sonstig).push([m, x]); }));
+  return {tx: D.tx.filter(t => !t.imp && (t.src === "pdf" || t.src === "ocr")), fix: D.fixed.filter(f => !f.imp && f.note === "aus Kontoauszug"), ...inc};
+}
+function editImports(){
+  const list = (D.imports || []).slice().sort((a, b) => b.at - a.at), L = legacyImported();
+  const legacyN = L.tx.length + L.fix.length + L.gehalt.length + L.sonstig.length + L.zinsen.length;
+  openSheet(`<h2>🕘 Importe verwalten</h2><p class="hint" style="margin-top:-6px">Jeder Import ist ein Paket – mit einem Tipp nimmst du ihn komplett zurück (ersetzte Gehälter bekommen ihren alten Wert zurück).</p>
+    <div class="list">${list.map(b => { const it = importItems(b.id), n = it.tx.length + it.inc.length + it.fix.length;
+      return `<div class="item" style="cursor:default"><div class="emo">${b.kind === "ocr" ? "📷" : "📄"}</div><div class="meta"><div class="n">${esc(b.label)}</div><div class="s">${new Date(b.at).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit"})} · ${n} Einträge${(b.replaced || []).length ? ` · ${b.replaced.length} ersetzt` : ""}</div></div><button class="mini" data-undo="${b.id}">Rückgängig</button></div>`; }).join("") || '<div class="empty" style="padding:12px">Noch keine Importe seit Version 3.5.</div>'}</div>
+    ${legacyN ? `<div class="card opt" style="margin-top:14px"><h3>Frühere Importe (vor 3.5)</h3><p class="hint" style="margin-top:0">Diese Einträge stammen aus Kontoauszügen/Screenshots, aber ohne Paket. Wähle, was entfernt werden soll:</p>
+      ${[["tx", "🧾 Alltagsausgaben", L.tx.length], ["sonstig", "🎁 Sonstige Eingänge", L.sonstig.length], ["zinsen", "📈 Zinsen", L.zinsen.length], ["fix", "🔁 Daraus angelegte Fixkosten", L.fix.length], ["gehalt", "💶 Gehälter (Vorsicht: ggf. vorher von dir eingetragen)", L.gehalt.length]]
+        .filter(x => x[2]).map(([k, l, n]) => `<label class="secall" style="font-size:15px;color:var(--text)"><input type="checkbox" data-leg="${k}" ${k === "gehalt" ? "" : "checked"}> ${l} <b style="margin-left:auto">${n}</b></label>`).join("")}
+      <button class="btn del" id="legDel" style="margin-top:6px">Ausgewählte entfernen</button></div>` : ""}
+    <button class="btn" onclick="closeSheet()" style="margin-top:12px">Fertig</button>`);
+  $("#sheetBody").onclick = e => {
+    const b = e.target.closest("[data-undo]"); if (!b) return;
+    if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Sicher?"; b.style.background = "var(--danger)"; return; }
+    undoImport(b.dataset.undo);
+  };
+  if ($("#legDel")) confirmBtn($("#legDel"), "Wirklich entfernen? Nochmal tippen", async () => {
+    const pick = k => $(`[data-leg="${k}"]`)?.checked;
+    await snapshot("Vor Aufräumen früherer Importe");
+    const L2 = legacyImported(); let n = 0;
+    if (pick("tx")){ const ids = new Set(L2.tx.map(t => t.id)); D.tx = D.tx.filter(t => !ids.has(t.id)); n += ids.size; }
+    if (pick("fix")){ const ids = new Set(L2.fix.map(f => f.id)); D.fixed = D.fixed.filter(f => !ids.has(f.id)); n += ids.size; }
+    ["sonstig", "zinsen", "gehalt"].forEach(k => { if (!pick(k)) return; L2[k].forEach(([m, x]) => { D.incomes[m] = D.incomes[m].filter(y => y.id !== x.id); n++; }); });
+    await persist(); closeSheet(); toastAction(`🧹 ${n} Einträge entfernt`, "Rückgängig", () => restoreSnapshot(snapList()[0]?.id)); render();
+  });
+}
+
+/* ---------- Mehrfachauswahl ---------- */
+let SELMODE = false; const SELSET = new Set();
+function selStart(){ SELMODE = true; SELSET.clear(); document.body.classList.add("selmode"); selBar(); render(); }
+function selEnd(){ SELMODE = false; SELSET.clear(); document.body.classList.remove("selmode"); $("#selbar")?.remove(); render(); }
+function selBar(){
+  let bar = $("#selbar");
+  if (!bar){ bar = document.createElement("div"); bar.id = "selbar"; document.body.appendChild(bar); }
+  const vis = [...document.querySelectorAll("#view [data-key]")].map(e => e.dataset.key);
+  const allOn = vis.length && vis.every(k => SELSET.has(k));
+  bar.innerHTML = `<button onclick="selAll()">${allOn ? "Keine" : "Alle"} (${vis.length})</button><b>${SELSET.size} ausgewählt</b><button class="danger" ${SELSET.size ? "" : "disabled"} onclick="selDelete()">🗑️ Löschen</button><button onclick="selEnd()">Fertig</button>`;
+  document.querySelectorAll("#view [data-key]").forEach(e => e.classList.toggle("picked", SELSET.has(e.dataset.key)));
+}
+function selAll(){ const vis = [...document.querySelectorAll("#view [data-key]")].map(e => e.dataset.key); const allOn = vis.every(k => SELSET.has(k)); vis.forEach(k => allOn ? SELSET.delete(k) : SELSET.add(k)); selBar(); }
+document.addEventListener("click", e => {
+  if (!SELMODE) return; const it = e.target.closest("#view [data-key]"); if (!it) return;
+  e.preventDefault(); e.stopPropagation(); const k = it.dataset.key; SELSET.has(k) ? SELSET.delete(k) : SELSET.add(k); selBar();
+}, true);
+function selDelete(){
+  const n = SELSET.size; if (!n) return;
+  openSheet(`<h2>🗑️ ${n} ${n === 1 ? "Eintrag" : "Einträge"} löschen?</h2><p class="hint">Fixkosten werden samt Historie gelöscht. Vorher wird automatisch ein Wiederherstellungspunkt angelegt – du kannst es also rückgängig machen.</p>
+    <button class="btn" style="background:var(--danger)" id="selOk">Endgültig löschen</button><button class="btn sec" onclick="closeSheet()">Abbrechen</button>`);
+  $("#selOk").onclick = async () => {
+    await snapshot(`Vor dem Löschen von ${n} Einträgen`);
+    for (const k of SELSET){
+      const [t, a, b] = k.split(":");
+      if (t === "tx") D.tx = D.tx.filter(x => x.id !== a);
+      else if (t === "fix") D.fixed = D.fixed.filter(x => x.id !== a);
+      else if (t === "loan") D.loans = D.loans.filter(x => x.id !== a);
+      else if (t === "goal") D.goals = D.goals.filter(x => x.id !== a);
+      else if (t === "inc" && D.incomes[a]) D.incomes[a] = D.incomes[a].filter(x => x.id !== b);
+    }
+    await persist(); closeSheet(); SELSET.clear(); selEnd();
+    toastAction(`🗑️ ${n} gelöscht`, "Rückgängig", () => restoreSnapshot(snapList()[0]?.id));
+  };
+}
+const selBtn = () => SELMODE ? "" : `<button class="selbtn" onclick="selStart()">☑️ Auswählen</button>`;
+
+/* Toast mit Aktion (z. B. Rückgängig) */
+function toastAction(msg, label, fn){
+  const t = $("#toast"); t.innerHTML = `${esc(msg)} <button class="tbtn">${esc(label)}</button>`; t.classList.add("on");
+  t.querySelector(".tbtn").onclick = () => { t.classList.remove("on"); fn(); };
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 7000);
 }
 
 /* ---------- Kleinere Dialoge ---------- */
@@ -2084,7 +2245,7 @@ function changePin(){
     try { await openWith(await deriveKey(p0, SALT), JSON.parse(localStorage.getItem(VAULT))); } catch { return toast("❌ Aktuelle PIN falsch"); }
     if (!new RegExp(`^\\d{${PIN_LEN}}$`).test(p1)) return toast(`❌ Neue PIN: ${PIN_LEN} Ziffern`);
     if (p1 !== p2) return toast("❌ PINs stimmen nicht überein");
-    SALT = crypto.getRandomValues(new Uint8Array(16)); KEY = await deriveKey(p1, SALT); await persist(false); closeSheet();
+    const oldKey = KEY; SALT = crypto.getRandomValues(new Uint8Array(16)); KEY = await deriveKey(p1, SALT); await persist(false); await resealSnapshots(oldKey, KEY); closeSheet();
     if (bioEnabled()){ toast("🔑 PIN geändert – bitte Touch ID bestätigen"); const ok = await bioRewrap(p1); toast(ok ? "🔑 PIN geändert · Touch ID aktualisiert" : "🔑 PIN geändert · Touch ID bitte neu einrichten"); renderSet(); }
     else toast("🔑 PIN geändert");
   };
@@ -2114,13 +2275,14 @@ $("#fileIn").onchange = async e => {
     let obj = JSON.parse(await f.text());
     if (obj.format === "budget-enc"){ const pw = await askPassword("Backup entschlüsseln", "Passwort, mit dem das Backup erstellt wurde.", false); if (!pw) return; try { obj = await openPassword(pw, obj); } catch { return toast("❌ Falsches Passwort"); } }
     if (!obj.fixed && !obj.expenses && !obj.incomes) throw new Error("format");
-    const keep = D.settings?.sync || null; D = normalize(obj); D.settings = {sync: keep};
+    await snapshot("Vor Backup-Import");
+    const keepS = D.settings; D = normalize(obj); D.settings = keepS;
     await persist(); toast("📥 Import erfolgreich"); go("home");
   }catch(err){ toast("❌ Datei nicht lesbar"); }
 };
 function wipe(){
   openSheet(`<h2>Alles löschen?</h2><p class="hint">Löscht den verschlüsselten Tresor auf diesem Gerät. Ein GitHub-Sync-Stand bleibt erhalten. Tippe LÖSCHEN zur Bestätigung.</p><div class="field"><input class="inp" id="w" placeholder="LÖSCHEN"></div><button class="btn" style="background:var(--danger)" id="ok">Endgültig löschen</button>`);
-  $("#ok").onclick = () => { if ($("#w").value.trim().toUpperCase() !== "LÖSCHEN") return; localStorage.removeItem(VAULT); localStorage.removeItem(BIO); D = null; KEY = null; closeSheet(); showLock("setup1"); };
+  $("#ok").onclick = () => { if ($("#w").value.trim().toUpperCase() !== "LÖSCHEN") return; localStorage.removeItem(VAULT); localStorage.removeItem(BIO); localStorage.removeItem(SNAPS); D = null; KEY = null; closeSheet(); showLock("setup1"); };
 }
 
 /* ---------- GitHub-Sync (Ende-zu-Ende verschlüsselt) ---------- */

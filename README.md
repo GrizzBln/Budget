@@ -1,6 +1,6 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 3.4.0** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 3.5.0** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
@@ -13,8 +13,25 @@ Web-App fürs iPhone (wie das LadeLog).
 - **Kontoauszüge (PDF) importieren** – auch ein ganzes Jahr auf einmal, inkl. Zinsen vom Tagesgeld (siehe unten)
 - **Alltagsausgaben optional** – manuell oder per Screenshot, mit Prognose, was am Monatsende übrig bleibt
 - **Suche** (Lupe oben) über alle Einträge – nach Händler, Kategorie, Monat oder Betrag, mit Summe
+- **Mehrfachauswahl & Löschen**, **Importe rückgängig machen**, **Wiederherstellungspunkte**
 - **9 Designs** (Einstellungen → Design), pro Gerät/Person wählbar
 - PIN + Touch ID / Face ID, AES-256, verschlüsselter Sync zwischen Geräten
+
+## Datenschutz – was wo liegt und wer was sehen kann
+
+| Was | Wo | Geschützt durch | Wer kann es lesen? |
+|---|---|---|---|
+| App-Code | GitHub Pages (öffentlich) | – | jeder mit Link, enthält aber **keine Daten** |
+| Deine Daten | Speicher der App auf dem iPhone/PC | AES-256-GCM, Schlüssel aus deiner PIN (PBKDF2, 310.000 Runden) | nur wer die PIN kennt |
+| Sync-Datei | dein **privates** Repo `budget-daten` | AES-256-GCM mit dem Sync-Passwort, vor dem Upload verschlüsselt | GitHub sieht nur Zeichensalat |
+| Token, Sync-Passwort | im verschlüsselten Tresor auf dem Gerät | PIN | nur du |
+| Backups / Wiederherstellungspunkte | Datei bzw. Gerät | Passwort bzw. PIN | nur du |
+| PDFs, Screenshots | werden nur im Arbeitsspeicher ausgewertet | – | werden nirgends hochgeladen |
+
+- **Kein Tracking, keine Werbung, keine Analyse-Dienste.** Die App schickt deine Zahlen an niemanden.
+- Externe Abrufe: GitHub (Seite laden, Sync), cdn.jsdelivr.net (nur beim ersten PDF-/Screenshot-Import: Programm-Bibliotheken). Diese Server sehen – wie bei jeder Webseite – deine IP-Adresse, aber keine Inhalte.
+- **Grenzen:** Eine 6-stellige PIN schützt gegen neugierige Blicke, ist aber kein Ersatz für die Gerätesperre des iPhones. Wichtigster Schutz bleibt dein iPhone-Code. Fürs Sync-Passwort: lang und einzigartig wählen (z. B. 4–5 zufällige Wörter), denn die Sync-Datei liegt im Netz.
+- Wer deinen Token hat (z. B. dein Partner für den Sync), kann die Sync-Datei ohne Sync-Passwort nicht lesen – aber löschen oder überschreiben. Deshalb: eigener Token pro Person, jederzeit einzeln widerrufbar; plus regelmäßig Backups/Wiederherstellungspunkte.
 
 ## So bleibt alles privat
 
@@ -108,6 +125,13 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 3.5.0 – 29.11.2026
+- ☑️ **Mehrfachauswahl** in Suche, Alltag, Eingängen und Fixkosten: „Auswählen“ → markieren oder „Alle“ → Löschen, mit Rückgängig
+- 🕘 **Importe verwalten** (*Einstellungen*): jeder Kontoauszug-/Screenshot-Import ist ein Paket, komplett rückgängig machbar – ersetzte Gehälter bekommen ihren alten Wert zurück
+- 🧹 **Frühere Importe aufräumen** (vor 3.5): nach Art auswählen (Alltag, sonstige Eingänge, Zinsen, angelegte Fixkosten, Gehälter) und auf einmal entfernen
+- ♻️ **Wiederherstellungspunkte**: automatisch vor jedem Import, Löschen, Backup-Import und Wiederherstellen (letzte 8, verschlüsselt); manuell „Jetzigen Stand merken“
+- 📝 README: Abschnitt Datenschutz
 
 ### 3.4.0 – 28.11.2026
 - 🔎 **Suche** (Lupe oben rechts): Fixkosten, Kredite, Eingänge, Alltag, Sparziele – nach Händler, Kategorie, Monat („Oktober“) oder Betrag („12,99“); Filter je Bereich, Summe der Treffer, Tippen öffnet den Eintrag
