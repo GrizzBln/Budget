@@ -392,6 +392,7 @@ body.selmode #view [data-key]:active{opacity:1}
 #selbar button:disabled{opacity:.4}
 .tbtn{font:inherit;font-weight:800;font-size:14px;margin-left:10px;padding:6px 10px;border-radius:10px;background:var(--orange);color:var(--on-acc)}
 #toast{pointer-events:auto}
+.hint a,.banner a{color:var(--orange2);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -442,8 +443,11 @@ body.selmode #view [data-key]:active{opacity:1}
    Alle Daten: AES-256-GCM verschlüsselt im Browser.
    Im Code (und damit auf GitHub) stehen KEINE persönlichen Zahlen.
    ========================================================= */
-const APP_VERSION = "3.5.0";
+const APP_VERSION = "3.6.0";
 const CHANGELOG = [
+  {v:"3.6.0", d:"01.12.2026", items:[
+    "💶 Gehaltseingang einstellbar (Einstellungen): Zahltag und ob das Gehalt für denselben oder den Folgemonat zählt – z. B. Gehalt vom 25.11. zählt für Dezember",
+    "🔔 Hinweis „Gehalt fehlt“ erst 3 Tage nach dem Zahltag statt am Monatsanfang"]},
   {v:"3.5.0", d:"29.11.2026", items:[
     "☑️ Mehrfachauswahl: In Suche, Alltag, Eingängen und Fixkosten „Auswählen“ tippen, Einträge markieren (oder „Alle“) und auf einmal löschen – mit Rückgängig",
     "🕘 Importe verwalten: Jeder Kontoauszug-/Screenshot-Import ist ein Paket und lässt sich komplett rückgängig machen (ersetzte Gehälter bekommen ihren alten Wert zurück)",
@@ -796,15 +800,26 @@ const isSaving = id => !!cat(id).saving;
 const activeFixed = ym => D.fixed.filter(f => (f.from || "0000-00") <= ym && (!f.until || f.until >= ym));
 const isSalary = x => (x.kind || "gehalt") === "gehalt";
 /* Eingänge eines Monats. Fehlt das Gehalt, wird das letzte bekannte Gehalt als Schätzung angezeigt (nie gespeichert). */
+/* Gehaltseingang: Zahltag + ob das Gehalt für denselben oder den Folgemonat zählt.
+   Gespeichert wird immer im Monat des Eingangs (wie auf dem Kontoauszug). */
+const salCfg = () => ({day: D?.salaryCfg?.day || 1, mode: D?.salaryCfg?.mode || "same"});
+const salSource = ym => salCfg().mode === "next" ? addM(ym, -1) : ym;   // wo das Gehalt für ym gespeichert ist
+const salTarget = m => salCfg().mode === "next" ? addM(m, 1) : m;       // für welchen Monat ein Eingang in m zählt
+function salDue(ym){ const src = salSource(ym), [y, m] = src.split("-").map(Number); return new Date(y, m - 1, Math.min(salCfg().day, new Date(y, m, 0).getDate())); }
+const salOverdue = ym => (Date.now() - salDue(ym).getTime()) / 864e5 >= 3;
+const salDueLabel = ym => salDue(ym).toLocaleDateString("de-DE", {day:"numeric", month:"numeric"});
+/* Eingänge eines Monats. Fehlt das Gehalt, wird das letzte bekannte Gehalt als Schätzung angezeigt (nie gespeichert). */
 function incomesFor(ym){
-  const real = Array.isArray(D.incomes[ym]) ? D.incomes[ym] : [];
+  const src = salSource(ym);
+  const own = Array.isArray(D.incomes[ym]) ? D.incomes[ym] : [], srcList = Array.isArray(D.incomes[src]) ? D.incomes[src] : [];
+  const sal = srcList.filter(isSalary).map(x => ({...x, _ym: src})), others = own.filter(x => !isSalary(x)).map(x => ({...x, _ym: ym}));
   let est = [], from = null;
-  if (!real.some(isSalary)){
-    from = Object.keys(D.incomes).filter(k => k < ym && (D.incomes[k] || []).some(isSalary)).sort().pop() || null;
-    if (from) est = D.incomes[from].filter(isSalary).map(x => ({...x, est:true}));
+  if (!sal.length){
+    from = Object.keys(D.incomes).filter(k => k < src && (D.incomes[k] || []).some(isSalary)).sort().pop() || null;
+    if (from) est = D.incomes[from].filter(isSalary).map(x => ({...x, est:true, _ym: from}));
   }
-  const list = [...est, ...real], sum = a => a.reduce((t, x) => t + (x.amount || 0), 0);
-  return {list, real, est: est.length > 0, from, salary: sum(list.filter(isSalary)), other: sum(list.filter(x => x.kind === "sonstig")), interest: sum(list.filter(x => x.kind === "zinsen"))};
+  const real = [...sal, ...others], list = [...est, ...real], sum = a => a.reduce((t, x) => t + (x.amount || 0), 0);
+  return {list, real, src, est: est.length > 0, from: from ? salTarget(from) : null, salary: sum(list.filter(isSalary)), other: sum(list.filter(x => x.kind === "sonstig")), interest: sum(list.filter(x => x.kind === "zinsen"))};
 }
 const txFor = ym => D.tx.filter(t => t.date.slice(0,7) === ym);
 
@@ -931,7 +946,7 @@ function renderHome(){
     ${pdfPending && pdfRows.length ? `<div class="banner" onclick="renderPDFReview()"><div class="be">📄</div><div>Kontoauszug-Prüfung offen (${pdfRows.filter(pdfVisible).length} Buchungen) – <b>fortsetzen ›</b></div></div>` : ""}
     ${isCur && new Date().getDate() <= 10 && monthHasData(prev) ? `<div class="banner" onclick="openReview('${prev}')"><div class="be" style="color:var(--orange2)">${ICON.cal}</div><div>Dein <b>${ymLabel(prev, true)}.-Rückblick</b> ist fertig – ansehen ›</div></div>` : ""}
     ${SEL < CUR() && monthHasData(SEL) ? `<div class="banner" onclick="openReview('${SEL}')"><div class="be" style="color:var(--orange2)">${ICON.cal}</div><div><b>Rückblick ${ymLabel(SEL)}</b> ansehen ›</div></div>` : ""}
-    ${s.est && SEL <= CUR() ? `<div class="banner" onclick="incomeBanner()"><div class="be">💶</div><div>Gehalt für <b>${ymLabel(SEL)}</b> fehlt noch – ich rechne vorerst mit ${ymLabel(s.estFrom)}. <b>Jetzt eintragen ›</b></div></div>` : ""}
+    ${s.est && salOverdue(SEL) ? `<div class="banner" onclick="incomeBanner()"><div class="be">💶</div><div>Gehalt für <b>${ymLabel(SEL)}</b>${salCfg().day > 1 || salCfg().mode === "next" ? ` (fällig um den ${salDueLabel(SEL)})` : ""} fehlt noch – ich rechne vorerst mit ${ymLabel(s.estFrom)}. <b>Jetzt eintragen ›</b>${!D.salaryCfg ? `<br><a href="#" onclick="event.stopPropagation();editSalaryCfg();return false" style="font-size:13px">Kommt dein Gehalt später? Zahltag einstellen ›</a>` : ""}</div></div>` : ""}
     <div class="card hero">
       <div class="lbl">${s.freeFix >= 0 ? "Frei nach Fixkosten" : "Fixkosten übersteigen Eingang"}</div>
       <div class="big num" id="heroNum">${fmt(0, true)}</div>
@@ -979,12 +994,13 @@ function animate(target){
 /* Eingänge des Monats */
 function renderInc(){
   const inc = incomesFor(SEL), s = summary(SEL);
-  const row = x => `<div class="item" ${x.est ? "" : `data-key="inc:${SEL}:${x.id}"`} onclick="editIncome('${x.id}')"><div class="emo">${isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁"}</div><div class="meta"><div class="n">${esc(x.name)}${x.est ? '<span class="tag o">geschätzt</span>' : ""}</div><div class="s">${x.est ? "Wert aus " + ymLabel(inc.from) : x.note ? esc(x.note) : isSalary(x) ? "Gehalt" : x.kind === "zinsen" ? "Zinsen" : "Sonstiger Eingang"}</div></div><div class="a num" style="color:${x.amount < 0 ? "var(--text)" : "var(--free)"}">${x.amount < 0 ? "−" + fmt(-x.amount) : "+" + fmt(x.amount)}</div></div>`;
+  const row = x => `<div class="item" ${x.est ? "" : `data-key="inc:${x._ym}:${x.id}"`} onclick="editIncome('${x.id}')"><div class="emo">${isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁"}</div><div class="meta"><div class="n">${esc(x.name)}${x.est ? '<span class="tag o">geschätzt</span>' : ""}</div><div class="s">${x.est ? "Wert aus " + ymLabel(inc.from) : x.note ? esc(x.note) : isSalary(x) ? "Gehalt" : x.kind === "zinsen" ? "Zinsen" : "Sonstiger Eingang"}</div></div><div class="a num" style="color:${x.amount < 0 ? "var(--text)" : "var(--free)"}">${x.amount < 0 ? "−" + fmt(-x.amount) : "+" + fmt(x.amount)}</div></div>`;
   const sal = inc.list.filter(isSalary), oth = inc.list.filter(x => x.kind === "sonstig"), zin = inc.list.filter(x => x.kind === "zinsen");
   $("#view").innerHTML = `<div class="view">${monthBar()}
     ${inc.real.length ? `<div style="text-align:right;margin:-4px 0 10px">${selBtn()}</div>` : ""}
     <div class="card"><h3>Gehalt <small class="num">${fmt(s.salary)}</small></h3>
-      ${inc.est ? `<p class="hint" style="margin-top:0">Für ${ymLabel(SEL)} ist noch kein Gehalt eingetragen – angezeigt wird der Wert aus ${ymLabel(inc.from)}.</p>` : ""}
+      ${salCfg().mode === "next" ? `<p class="hint" style="margin-top:0">Gehalt für ${ymLabel(SEL)} = Eingang um den ${salDueLabel(SEL)} · <a href="#" onclick="editSalaryCfg();return false">ändern</a></p>` : ""}
+      ${inc.est ? `<p class="hint" style="margin-top:0">${salOverdue(SEL) ? "Noch kein Gehalt eingetragen" : `Gehalt kommt um den ${salDueLabel(SEL)}`} – angezeigt wird vorerst der Wert für ${ymLabel(inc.from)}.</p>` : ""}
       <div class="list">${sal.map(row).join("") || '<div class="empty">Noch kein Gehalt</div>'}</div>
       <div class="btnrow">${inc.est ? `<button class="btn sec" onclick="confirmIncomes()">✓ Übernehmen</button>` : ""}<button class="btn" onclick="editIncome(null,'gehalt')">＋ Gehalt</button></div></div>
     <div class="card"><h3>Sonstige Eingänge <small class="num">${fmt(s.other)}</small></h3>
@@ -1016,7 +1032,7 @@ function renderAlltag(){
 }
 
 /* Jahresübersicht */
-function realSalary(m){ return (D.incomes[m] || []).filter(isSalary).reduce((a, x) => a + (x.amount || 0), 0); }
+function realSalary(m){ return (D.incomes[salSource(m)] || []).filter(isSalary).reduce((a, x) => a + (x.amount || 0), 0); }
 function renderYear(){
   const curY = +CUR().slice(0,4); YEAR = YEAR || curY;
   const years = [...new Set([...Object.keys(D.incomes), ...D.fixed.map(f => f.from), ...D.tx.map(t => t.date.slice(0,7))].filter(Boolean).map(m => +m.slice(0,4)))];
@@ -1183,6 +1199,7 @@ function renderSet(){
     <div class="card"><h3>Allgemein</h3>
       <div class="set" onclick="editName()"><div class="ic">👋</div>Dein Name<span class="r">${esc(D.name) || "–"}</span></div>
       <div class="set" onclick="editTheme()"><div class="ic">🎨</div>Design<span class="r">${(THEMES.find(t => t.id === currentTheme()) || THEMES[0]).name} ›</span></div>
+      <div class="set" onclick="editSalaryCfg()"><div class="ic">💶</div>Gehaltseingang<span class="r">${salCfg().day}. · ${salCfg().mode === "next" ? "Folgemonat" : "selber Monat"} ›</span></div>
       <div class="set" onclick="editCats()"><div class="ic">🏷️</div>Kategorien<span class="r">${D.categories.length} ›</span></div>
       <div class="set" onclick="resetRules()"><div class="ic">🧠</div>Gelernte Händler<span class="r">${Object.keys(D.rules).length} ›</span></div>
       <div class="set" onclick="editSound()"><div class="ic">🔔</div>Sound<span class="r">${esc(soundLabel())} ›</span></div>
@@ -1243,9 +1260,24 @@ function openAddMenu(){
 
 /* Einnahmen */
 async function confirmIncomes(){
-  const inc = incomesFor(SEL);
-  D.incomes[SEL] = [...inc.real, ...inc.list.filter(x => x.est).map(x => ({id: uid(), name: x.name, amount: x.amount, note: x.note || "", kind: "gehalt"}))];
+  const inc = incomesFor(SEL), src = inc.src;
+  D.incomes[src] = [...(D.incomes[src] || []), ...inc.list.filter(x => x.est).map(x => ({id: uid(), name: x.name, amount: x.amount, note: x.note || "", kind: "gehalt"}))];
   await persist(); toast("✓ Gehalt übernommen"); render();
+}
+function editSalaryCfg(){
+  const c = salCfg();
+  openSheet(`<h2>💶 Gehaltseingang</h2>
+    <div class="field"><label>Gehalt kommt um den (Tag)</label><input class="inp num" id="sdDay" inputmode="numeric" value="${c.day}" maxlength="2"></div>
+    <div class="field"><label>Das Gehalt zählt für …</label><div class="seg-ctl" id="sdMode"><button data-m="same" class="${c.mode === "same" ? "on" : ""}">denselben Monat</button><button data-m="next" class="${c.mode === "next" ? "on" : ""}">den Folgemonat</button></div></div>
+    <div class="preview" id="sdPrev"></div>
+    <p class="hint">Gespeichert wird das Gehalt immer im Monat des Eingangs (wie auf dem Kontoauszug) – die App rechnet es nur dem richtigen Monat zu. Die Meldung „Gehalt fehlt“ erscheint erst 3 Tage nach dem Zahltag.</p>
+    <button class="btn" id="sdOk">Speichern</button>`);
+  let mode = c.mode;
+  const prev = () => { const d = Math.min(31, Math.max(1, parseInt($("#sdDay").value) || 1)), m = CUR(), nx = addM(m, 1);
+    $("#sdPrev").innerHTML = mode === "next" ? `Beispiel: Das Gehalt vom <b>${d}. ${ymLabel(m)}</b> zählt für <b>${ymLabel(nx)}</b>.` : `Beispiel: Das Gehalt vom <b>${d}. ${ymLabel(m)}</b> zählt für <b>${ymLabel(m)}</b>.`; };
+  $("#sdMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; $("#sdMode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); prev(); };
+  $("#sdDay").addEventListener("input", prev); prev();
+  $("#sdOk").onclick = async () => { D.salaryCfg = {day: Math.min(31, Math.max(1, parseInt($("#sdDay").value) || 1)), mode}; await persist(); closeSheet(); toast("💶 Gehaltseingang gespeichert"); render(); };
 }
 /* Repariert Monate, in die durch einen Fehler (bis 2.6.1) die Vormonats-Einträge mitkopiert wurden */
 function repairIncomeStack(){
@@ -1268,6 +1300,7 @@ function editIncome(id, kindArg){
   openSheet(`<h2>${item && !isEst ? "Eingang bearbeiten" : "Neuer Eingang"} · ${ymLabel(SEL, true)}. ${SEL.slice(0,4)}</h2>
     <div class="seg-ctl" id="kSeg"><button data-k="gehalt" class="${kind==="gehalt"?"on":""}">💶 Gehalt</button><button data-k="sonstig" class="${kind==="sonstig"?"on":""}">🎁 Sonstiges</button><button data-k="zinsen" class="${kind==="zinsen"?"on":""}">📈 Zinsen</button></div>
     ${isEst ? `<p class="hint">Trag den tatsächlichen Betrag für ${ymLabel(SEL)} ein. ${ymLabel(inc.from)}: ${fmt(item.amount)}</p>` : ""}
+    <p class="hint" id="salHint" style="${kind === "gehalt" && salCfg().mode === "next" ? "" : "display:none"}">💶 Zählt für ${ymLabel(SEL)} · wird als Eingang im ${ymLabel(salSource(SEL))} gespeichert</p>
     <div class="field"><input class="inp amount num" id="fAmt" inputmode="decimal" placeholder="0,00 €" value="${item && !isEst ? amtStr(item.amount) : ""}"></div>
     <div class="field"><label>Bezeichnung</label><input class="inp" id="fName" value="${esc(item ? item.name : kind === "gehalt" ? (lastSal?.name || "Gehalt") : "")}" placeholder="${kind === "gehalt" ? "z. B. Gehalt" : "z. B. eBay-Verkauf"}" maxlength="60"></div>
     <div class="chips" id="sugg" style="margin:-4px 0 14px;${kind !== "sonstig" ? "display:none" : ""}">${OTHER_SUGG.map(n => `<button class="chip">${n}</button>`).join("")}</div>
@@ -1278,6 +1311,7 @@ function editIncome(id, kindArg){
     $("#sugg").style.display = kind === "gehalt" ? "none" : "";
     const n = $("#fName"); if (kind !== "gehalt" && /gehalt|lohn/i.test(n.value)) n.value = ""; if (kind === "gehalt" && !n.value) n.value = lastSal?.name || "Gehalt"; if (kind === "zinsen" && !n.value) n.value = "Zinsen Tagesgeld";
     $("#sugg").style.display = kind === "sonstig" ? "" : "none";
+    $("#salHint").style.display = kind === "gehalt" && salCfg().mode === "next" ? "" : "none";
     n.placeholder = kind === "gehalt" ? "z. B. Gehalt" : "z. B. eBay-Verkauf"; };
   $("#sugg").onclick = e => { const b = e.target.closest(".chip"); if (b) $("#fName").value = b.textContent; };
   setTimeout(() => $("#fAmt").focus(), 350);
@@ -1286,12 +1320,14 @@ function editIncome(id, kindArg){
     if (!amount) return shakeEl($("#fAmt")); if (!name) return shakeEl($("#fName"));
     if (amount < 0 && kind !== "zinsen") return toast("❌ Nur bei Zinsen (Steuer) sind Minusbeträge möglich");
     const obj = {id: item && !isEst ? item.id : uid(), name, amount, note: $("#fNote").value.trim(), kind};
-    if (!Array.isArray(D.incomes[SEL])) D.incomes[SEL] = [];
-    const idx = item && !isEst ? D.incomes[SEL].findIndex(i => i.id === item.id) : -1;
-    if (idx >= 0) D.incomes[SEL][idx] = obj; else D.incomes[SEL].push(obj);
+    const target = kind === "gehalt" ? salSource(SEL) : SEL, oldYm = item && !isEst ? item._ym : null;
+    if (oldYm && oldYm !== target && D.incomes[oldYm]) D.incomes[oldYm] = D.incomes[oldYm].filter(i => i.id !== obj.id);
+    if (!Array.isArray(D.incomes[target])) D.incomes[target] = [];
+    const idx = D.incomes[target].findIndex(i => i.id === obj.id);
+    if (idx >= 0) D.incomes[target][idx] = {...D.incomes[target][idx], ...obj}; else D.incomes[target].push(obj);
     await persist(); closeSheet(); celebrate(e); toast(kind === "gehalt" ? "💶 Gehalt " + ymLabel(SEL) + " gespeichert" : kind === "zinsen" ? "📈 Zinsen gespeichert" : "🎁 Eingang gespeichert"); render();
   };
-  if (item && !isEst) confirmBtn($("#fDel"), "Wirklich löschen? Nochmal tippen", async () => { D.incomes[SEL] = D.incomes[SEL].filter(i => i.id !== item.id); await persist(); closeSheet(); toast("🗑️ Gelöscht"); render(); });
+  if (item && !isEst) confirmBtn($("#fDel"), "Wirklich löschen? Nochmal tippen", async () => { D.incomes[item._ym] = (D.incomes[item._ym] || []).filter(i => i.id !== item.id); await persist(); closeSheet(); toast("🗑️ Gelöscht"); render(); });
 }
 
 /* Variable Ausgabe */
@@ -2028,8 +2064,8 @@ function searchIndex(){
   D.loans.forEach(l => out.push({t:"loan", id:l.id, em:"🏦", title:l.name, sub:`Kredit · ${l.lender || "–"} · Rate ${fmt(l.rate)}`, amount:loanPlan(l).bal || 0, sign:"", sort:l.asOf, active:true,
     hay: snorm([l.name, l.lender, "kredit rate", money(l.rate), money(l.balance)].join(" ")), open:`editLoan('${l.id}')`}));
   Object.entries(D.incomes).forEach(([m, list]) => (list || []).forEach(x => out.push({t:"inc", id:x.id, em: isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁", title:x.name,
-    sub:`${kindL[x.kind] || "Eingang"} · ${ymLabel(m)}${x.note ? " · " + x.note : ""}`, ym:m, amount:x.amount, sign: x.amount < 0 ? "−" : "+", sort:m + "-99", kind:x.kind,
-    hay: snorm([x.name, x.note, kindL[x.kind], "eingang", money(Math.abs(x.amount)), ymLabel(m)].join(" ")), open:`SEL='${m}';editIncome('${x.id}')`})));
+    sub:`${kindL[x.kind] || "Eingang"} · ${isSalary(x) && salCfg().mode === "next" ? "Eingang " + ymLabel(m, true) + ". → für " + ymLabel(salTarget(m)) : ymLabel(m)}${x.note ? " · " + x.note : ""}`, ym:m, amount:x.amount, sign: x.amount < 0 ? "−" : "+", sort:m + "-99", kind:x.kind,
+    hay: snorm([x.name, x.note, kindL[x.kind], "eingang", money(Math.abs(x.amount)), ymLabel(m)].join(" ")), open:`SEL='${isSalary(x) ? salTarget(m) : m}';editIncome('${x.id}')`})));
   D.tx.forEach(t => { const c = cat(t.cat), d = new Date(t.date + "T12:00");
     out.push({t:"tx", id:t.id, em:c.emoji, title:t.name, sub:`Alltag · ${c.name} · ${d.toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"numeric"})}${t.src === "pdf" ? " · 📄" : t.src === "ocr" ? " · 📷" : ""}`,
       amount:t.amount, sign:"−", sort:t.date, hay: snorm([t.name, c.name, "alltag ausgabe", money(t.amount), ymLabel(t.date.slice(0, 7)), t.date.split("-").reverse().join(".")].join(" ")), open:`editTx('${t.id}')`}); });
@@ -2038,7 +2074,7 @@ function searchIndex(){
   return out;
 }
 function searchResults(){
-  const toks = snorm(SQ).replace(/€/g, " ").split(/\s+/).filter(Boolean).map(t => t.replace(/\.(\d{2})$/, ",$1"));
+  const toks = snorm(SQ).replace(/€/g, " ").split(/\s+/).filter(Boolean).map(t => t.replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2").replace(/\.(\d{2})$/, ",$1"));
   if (!toks.length) return [];
   return searchIndex().filter(it => toks.every(t => it.hay.includes(t))).sort((a, b) => (b.active === true) - (a.active === true) || b.sort.localeCompare(a.sort));
 }

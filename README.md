@@ -1,11 +1,12 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 3.5.0** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 3.6.0** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
 **Funktionen (v3 – Fixkosten-Analyse)**
 - **Übersicht:** Hauptzahl „Frei nach Fixkosten“ (Eingang − Fixkosten − Kredite − Sparen), Geldfluss, Fixquote, Fixkosten nach Kategorie
+- **Gehaltseingang einstellbar:** Zahltag + „zählt für denselben Monat / den Folgemonat“ (z. B. Gehalt vom 25.11. = Dezember)
 - **Eingänge:** Gehalt pro Monat (schwankt) plus **Sonstige Eingänge** (eBay-Verkauf, Geschenke …) – getrennt vom Gehalt
 - **Jahr:** Gehalt gesamt, Ø, höchster/niedrigster Monat, Diagramm mit Fixkosten, Jahresbilanz, Monatstabelle
 - **Monatsrückblick:** öffnet sich beim ersten Start im neuen Monat; später über Übersicht (Vormonat wählen) oder Jahr → Monat erneut abrufbar
@@ -125,6 +126,11 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 3.6.0 – 01.12.2026
+- 💶 **Gehaltseingang** (*Einstellungen*): Zahltag und ob das Gehalt für denselben oder den **Folgemonat** zählt. Gespeichert wird weiterhin im Monat des Eingangs (passt zum Kontoauszug-Import) – Übersicht, Jahr, Rückblick und Suche rechnen es dem richtigen Monat zu
+- 🔔 „Gehalt fehlt“ erscheint erst 3 Tage nach dem Zahltag (statt am Monatsersten)
+- 🔎 Suche findet Beträge auch mit Tausenderpunkt (z. B. „2.689,50“)
 
 ### 3.5.0 – 29.11.2026
 - ☑️ **Mehrfachauswahl** in Suche, Alltag, Eingängen und Fixkosten: „Auswählen“ → markieren oder „Alle“ → Löschen, mit Rückgängig
