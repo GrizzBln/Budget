@@ -1,6 +1,6 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 4.0.0** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 4.0.1** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
@@ -12,7 +12,7 @@ Web-App fürs iPhone (wie das LadeLog).
 - **Auslagen & Schulden:** Ausgabe für andere aufteilen – dein Anteil ist Ausgabe, der Rest Auslage mit Namen; Rückzahlungen (PayPal, Überweisung, bar) werden mit der ältesten Auslage verrechnet und zählen nicht als Einnahme
 - **Fixkosten mit Unterposten** (z. B. Wohnung = Miete + Strom + Internet), versioniert („neuer Betrag gilt ab“), **Kredite**, **Sparziele**
 - **Planen:** Jahr, Wrapped, Schulden, Sparziele, Fixkosten-Kalender, Abo-Radar mit „Was wäre wenn“, Rücklagen für jährliche Kosten, Wunschliste, CSV-Export
-- **Jahres-Wrapped:** dein Jahr als Story (ab Dezember auf der Übersicht, unter Planen jederzeit)
+- **Jahres-Wrapped:** dein Jahr als Story (ab Januar auf der Übersicht, danach unter Planen jederzeit)
 - **Monatsrückblick**, **Suche**, **Kontoauszüge (PDF)** und **Screenshots** einlesen, **Mehrfachauswahl**, **Importe rückgängig**, **Wiederherstellungspunkte**, **9 Designs**
 - PIN + Touch ID / Face ID, AES-256, verschlüsselter Sync zwischen Geräten
 
@@ -124,6 +124,9 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 4.0.1 – 02.12.2026
+- 🎁 Jahres-Wrapped erst ab Januar (vorher unter Planen nur angekündigt)
 
 ### 4.0.0 – 02.12.2026
 - 🧭 Neue Leiste: Übersicht · Fixkosten · ＋ · Ausgaben · Planen (Jahr, Schulden, Sparziele & Co. unter „Planen“)

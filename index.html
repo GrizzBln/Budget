@@ -501,8 +501,10 @@ body.sheet-open{position:fixed;left:0;right:0;overflow:hidden}
    Alle Daten: AES-256-GCM verschlüsselt im Browser.
    Im Code (und damit auf GitHub) stehen KEINE persönlichen Zahlen.
    ========================================================= */
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.0.1";
 const CHANGELOG = [
+  {v:"4.0.1", d:"02.12.2026", items:[
+    "🎁 Jahres-Wrapped erst ab Januar: Hinweis auf der Übersicht im Januar, unter Planen danach jederzeit erneut abrufbar"]},
   {v:"4.0.0", d:"02.12.2026", items:[
     "🧭 Neue Leiste: Übersicht · Fixkosten · ＋ · Ausgaben · Planen. Jahr, Schulden, Sparziele, Wunschliste & Co. findest du unter „Planen“",
     "📅 Gehaltsmonat: Ausgaben zählen vom Zahltag bis zum Tag vor dem nächsten Gehalt (z. B. 25.11.–24.12. = Dezember) – plus „Noch verfügbar“ mit Tagesbudget",
@@ -779,8 +781,8 @@ function enterApp(first){
   if (soundType() === "katsching") fileBuffer(SOUNDS.katsching.file).catch(() => {});
   let seen = null; try { seen = localStorage.getItem("budget.seenVersion"); localStorage.setItem("budget.seenVersion", APP_VERSION); } catch {}
   const prevM = addM(CURP(), -1);
-  const now = new Date(), wy = now.getMonth() === 11 ? now.getFullYear() : now.getFullYear() - 1;
-  const wrapTime = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() <= 7);
+  const now = new Date(), wy = now.getFullYear() - 1;
+  const wrapTime = now.getMonth() === 0 && now.getDate() <= 7;   // Wrapped erst im Januar
   if (seen && seen !== APP_VERSION) setTimeout(() => showChangelog(true), 600);
   else if (wrapTime && D.settings.wrappedSeen !== wy && yearHasData(wy)){ D.settings.wrappedSeen = wy; persist(false); setTimeout(() => openWrapped(wy), 500); }
   else if (D.settings.reviewSeen !== prevM && monthHasData(prevM)){ D.settings.reviewSeen = prevM; persist(false); setTimeout(() => openReview(prevM), 400); }
@@ -1044,8 +1046,8 @@ function renderHome(){
   const alltag = (s.tx.length || SEL <= CURP()) ? shareCard(`Variable Kosten <span class="num" style="color:var(--text)">${fmt(s.vari + s.savTx, true)}</span>`, s.perCatTx, s.vari + s.savTx, `<a href="#" onclick="go('alltag');return false">${s.tx.length ? "alle ›" : "+ erfassen"}</a>`, {click: () => "go('alltag')", empty: "Noch keine Ausgaben in diesem Gehaltsmonat"}) : "";
   const debt = debtTotals(), open = debt.reduce((a, p) => a + Math.max(0, p.open), 0);
   const debtCard = open > 0.004 ? `<div class="card" onclick="go('debts')" style="cursor:pointer"><div class="ringwrap" style="gap:12px"><div class="emo">🤝</div><div style="flex:1;min-width:0"><div style="font-weight:700">Dir schulden noch</div><div class="hint" style="margin:2px 0 0">${debt.filter(p => p.open > 0.004).map(p => esc(p.name)).slice(0, 4).join(", ")}${debt.filter(p => p.open > 0.004).length > 4 ? " …" : ""}</div></div><b class="num" style="font-size:20px;color:var(--free)">${fmt(open)}</b></div></div>` : "";
-  const nowD = new Date(), wy = nowD.getMonth() === 11 ? nowD.getFullYear() : nowD.getFullYear() - 1;
-  const wrapBanner = (nowD.getMonth() === 11 || nowD.getMonth() === 0) && yearHasData(wy) ? `<div class="banner" onclick="openWrapped(${wy})"><div class="be">🎁</div><div>Dein <b>${wy} Wrapped</b> ist da – dein Jahr als Story ›</div></div>` : "";
+  const nowD = new Date(), wy = nowD.getFullYear() - 1;
+  const wrapBanner = nowD.getMonth() === 0 && yearHasData(wy) ? `<div class="banner" onclick="openWrapped(${wy})"><div class="be">🎁</div><div>Dein <b>${wy} Wrapped</b> ist da – dein Jahr als Story ›</div></div>` : "";
   const loanTotal = D.loans.reduce((a, l) => a + (loanPlan(l).bal || 0), 0);
   const ends = D.loans.map(loanPlan).filter(p => !p.endless && p.months).sort((a,b) => b.end.localeCompare(a.end));
   V.innerHTML = `<div class="view">${monthBar()}
@@ -1468,6 +1470,7 @@ function wrappedSlides(y){
   return W;
 }
 function openWrapped(y){
+  if (y >= new Date().getFullYear()) return toast(`🎁 Dein ${y} Wrapped gibt's ab 1. Januar ${y + 1}`);
   WR = wrappedSlides(y); WI = 0;
   if (!WR.length) return toast(`Für ${y} gibt es noch keine Daten`);
   $("#wrapped").classList.add("on"); lockBody(); drawWrapped();
@@ -1508,7 +1511,7 @@ const isAbo = f => f.cat === "abo" || keywordCategory(f.name) === "abo";
 function renderPlan(){
   const ym = CURP(), s = summary(ym), db = dayBudget(ym, s);
   const debt = debtTotals().reduce((a, e) => a + Math.max(0, e.open), 0);
-  const y = +ym.slice(0, 4), wy = new Date().getMonth() === 11 ? y : (yearHasData(y) && new Date().getMonth() > 0 ? y : y - 1);
+  const y = +ym.slice(0, 4), calY = new Date().getFullYear(), wReady = yearHasData(calY - 1), wy = wReady ? calY - 1 : calY;
   const cal = calendarItems(ym), noDay = activeFixed(ym).filter(f => !f.day && (f.interval || "monthly") === "monthly");
   const today = todayISO();
   const abos = activeFixed(ym).filter(isAbo), aboY = abos.reduce((a, f) => a + monthlyOf(f) * 12, 0), saved = abos.filter(f => ABO_OFF.has(f.id)).reduce((a, f) => a + monthlyOf(f) * 12, 0);
@@ -1522,7 +1525,7 @@ function renderPlan(){
   const wishes = D.wishes.slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || a.price - b.price);
   $("#view").innerHTML = `<div class="view">
     <div class="ptiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <button class="ptile hi" onclick="openWrapped(${wy})"><span class="te">🎁</span><b>${wy} Wrapped</b><span>Dein Jahr als Story</span></button>
+      <button class="ptile ${wReady ? "hi" : ""}" onclick="openWrapped(${wy})"><span class="te">🎁</span><b>${wy} Wrapped</b><span>${wReady ? "Dein Jahr als Story" : "ab 1. Januar " + (wy + 1)}</span></button>
       <button class="ptile" onclick="YEAR=${y};go('year')"><span class="te">📊</span><b>Jahr ${y}</b><span>Gehalt, Bilanz, Monate</span></button>
       <button class="ptile" onclick="go('debts')"><span class="te">🤝</span><b>Schulden</b><span>${debt > 0.004 ? `<b style="color:var(--free);font-size:13px">${fmt(debt)}</b> offen` : "Auslagen & Rückzahlungen"}</span></button>
       <button class="ptile" onclick="go('goals')"><span class="te">🎯</span><b>Sparziele</b><span>${D.goals.length ? D.goals.length + " " + (D.goals.length === 1 ? "Ziel" : "Ziele") : "Wofür sparst du?"}</span></button>
