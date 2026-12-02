@@ -1,21 +1,19 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 3.6.0** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 4.0.0** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
-**Funktionen (v3 – Fixkosten-Analyse)**
-- **Übersicht:** Hauptzahl „Frei nach Fixkosten“ (Eingang − Fixkosten − Kredite − Sparen), Geldfluss, Fixquote, Fixkosten nach Kategorie
-- **Gehaltseingang einstellbar:** Zahltag + „zählt für denselben Monat / den Folgemonat“ (z. B. Gehalt vom 25.11. = Dezember)
-- **Eingänge:** Gehalt pro Monat (schwankt) plus **Sonstige Eingänge** (eBay-Verkauf, Geschenke …) – getrennt vom Gehalt
-- **Jahr:** Gehalt gesamt, Ø, höchster/niedrigster Monat, Diagramm mit Fixkosten, Jahresbilanz, Monatstabelle
-- **Monatsrückblick:** öffnet sich beim ersten Start im neuen Monat; später über Übersicht (Vormonat wählen) oder Jahr → Monat erneut abrufbar
-- **Fixkosten versioniert** (Startmonat, Ende, „neuer Betrag gilt ab“), **Kredite** (auch mit Start in der Zukunft), **Sparziele**
-- **Kontoauszüge (PDF) importieren** – auch ein ganzes Jahr auf einmal, inkl. Zinsen vom Tagesgeld (siehe unten)
-- **Alltagsausgaben optional** – manuell oder per Screenshot, mit Prognose, was am Monatsende übrig bleibt
-- **Suche** (Lupe oben) über alle Einträge – nach Händler, Kategorie, Monat oder Betrag, mit Summe
-- **Mehrfachauswahl & Löschen**, **Importe rückgängig machen**, **Wiederherstellungspunkte**
-- **9 Designs** (Einstellungen → Design), pro Gerät/Person wählbar
+**Funktionen (v4)**
+- **Leiste:** Übersicht · Fixkosten · ＋ · Ausgaben · Planen
+- **Gehaltsmonat:** Zahltag + „zählt für denselben Monat / den Folgemonat“. Ausgaben zählen vom Zahltag bis zum Tag vor dem nächsten Gehalt (z. B. 25.11.–24.12. = Dezember)
+- **Übersicht:** „Frei nach Fixkosten“, Geldfluss, „Noch verfügbar“ mit Tagesbudget, Fixkosten und variable Kosten mit Anteilen in %
+- **Ausgaben:** Kategorie wird beim Tippen vorgeschlagen (Essen gehen, Freizeit, Gaming, Mode, Laden, Tanken …), Kategorie-Budgets mit Warnung ab 80 %, Neu-Einsortieren bestehender Einträge, Erfolge
+- **Auslagen & Schulden:** Ausgabe für andere aufteilen – dein Anteil ist Ausgabe, der Rest Auslage mit Namen; Rückzahlungen (PayPal, Überweisung, bar) werden mit der ältesten Auslage verrechnet und zählen nicht als Einnahme
+- **Fixkosten mit Unterposten** (z. B. Wohnung = Miete + Strom + Internet), versioniert („neuer Betrag gilt ab“), **Kredite**, **Sparziele**
+- **Planen:** Jahr, Wrapped, Schulden, Sparziele, Fixkosten-Kalender, Abo-Radar mit „Was wäre wenn“, Rücklagen für jährliche Kosten, Wunschliste, CSV-Export
+- **Jahres-Wrapped:** dein Jahr als Story (ab Dezember auf der Übersicht, unter Planen jederzeit)
+- **Monatsrückblick**, **Suche**, **Kontoauszüge (PDF)** und **Screenshots** einlesen, **Mehrfachauswahl**, **Importe rückgängig**, **Wiederherstellungspunkte**, **9 Designs**
 - PIN + Touch ID / Face ID, AES-256, verschlüsselter Sync zwischen Geräten
 
 ## Datenschutz – was wo liegt und wer was sehen kann
@@ -80,7 +78,7 @@ Danach lädt die App nach jeder Änderung automatisch hoch und holt beim Entsper
 - Passwortgeschützte PDFs: Die App fragt nach dem Passwort.
 - Automatische Zuordnung, vor dem Übernehmen prüfbar:
   - **Gehalt** → ersetzt/ergänzt das Gehalt des Monats (schon vorhandene gleiche Beträge werden erkannt)
-  - **Zinsen** → pro Monat zu einem Eintrag zusammengefasst (netto, Steuern abgezogen), aus allen Konten/Unterkonten; werden erfasst, aber **nicht als Einnahme** gezählt
+  - **Zinsen** → werden ignoriert (zeigt die Banking-App bereits an)
   - **Abbuchungen, die zu Fixkosten oder Kreditraten passen** → nur bestätigt, nicht doppelt gezählt
   - **Wiederkehrende Abbuchungen** (≥ 3 Monate) → Vorschlag „als neue Fixkosten anlegen“
   - **Umbuchungen** zu Unterkonten/Tagesgeld, Überweisungen an/von dir selbst und ans Gemeinschaftskonto → ignoriert (umstellbar)
@@ -126,6 +124,19 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 4.0.0 – 02.12.2026
+- 🧭 Neue Leiste: Übersicht · Fixkosten · ＋ · Ausgaben · Planen (Jahr, Schulden, Sparziele & Co. unter „Planen“)
+- 📅 Gehaltsmonat: Ausgaben zählen vom Zahltag bis zum Tag vor dem nächsten Gehalt; „Noch verfügbar“ mit Tagesbudget
+- 🥧 Variable Kosten auf der Übersicht mit Anteilen in %; Kategorie-Budgets mit Warnung ab 80 %
+- 🏷️ Detailliertere Kategorien (Essen gehen, Freizeit, Gaming, Mode, Technik, E-Auto laden, Tanken, Geschenke, Reisen) mit Vorschlag beim Tippen; bestehende Einträge neu einsortieren
+- 🤝 Auslagen & Schulden mit Personen, Rückzahlungen (zählen nicht als Einnahme)
+- 🧩 Fixkosten mit Unterposten
+- 🗓️ Planen: Fixkosten-Kalender, Abo-Radar mit „Was wäre wenn“, Rücklagen, Wunschliste, Erfolge, CSV-Export
+- 🎁 Jahres-Wrapped
+- 📈 Zinsen werden nicht mehr erfasst; vorhandene Zinseinträge einmalig entfernt (Wiederherstellungspunkt wird vorher angelegt)
+- 📆 Jahr 2025 erscheint nicht mehr, wenn dort nur das Gehalt für Januar 2026 liegt
+- 🐞 Menüleiste bleibt beim Scrollen und nach der Tastatur fest; Hänger beim Ziehen zum Aktualisieren (abgebrochene Gesten, langsames Netz) und durch die animierte Hintergrund-Unschärfe behoben
 
 ### 3.6.0 – 01.12.2026
 - 💶 **Gehaltseingang** (*Einstellungen*): Zahltag und ob das Gehalt für denselben oder den **Folgemonat** zählt. Gespeichert wird weiterhin im Monat des Eingangs (passt zum Kontoauszug-Import) – Übersicht, Jahr, Rückblick und Suche rechnen es dem richtigen Monat zu

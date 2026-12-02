@@ -393,6 +393,63 @@ body.selmode #view [data-key]:active{opacity:1}
 .tbtn{font:inherit;font-weight:800;font-size:14px;margin-left:10px;padding:6px 10px;border-radius:10px;background:var(--orange);color:var(--on-acc)}
 #toast{pointer-events:auto}
 .hint a,.banner a{color:var(--orange2);font-weight:700;text-decoration:none}
+
+/* ---------- v4.0 ---------- */
+/* Hängen & Menüleiste: kein dauerhaft animierter Weichzeichner mehr (bremste iPhones aus),
+   Leiste ohne translateX auf eigener Ebene – bleibt beim Scrollen und nach der Tastatur am Rand */
+.glow::before,.glow::after{animation:none}
+nav.tabs{left:0;right:0;margin:0 auto;width:max-content;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform}
+#selbar{left:0;right:0;margin:0 auto;width:max-content;transform:translate3d(0,0,0)}
+body.sheet-open{position:fixed;left:0;right:0;overflow:hidden}
+.stackbar{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px;margin:2px 0 14px;background:var(--track)}
+.stackbar i{display:block;height:100%}
+.cdot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.budget .track{height:8px}
+.budget .warn{font-size:12px;font-weight:700;margin-top:4px}
+.tank{height:10px;border-radius:6px;background:rgba(0,0,0,.2);overflow:hidden;margin:12px 0 6px;position:relative;z-index:1}
+.tank i{display:block;height:100%;background:rgba(255,255,255,.9);border-radius:6px}
+.daycard .big2{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.ptile{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ptile .te{font-size:24px}.ptile b{font-size:15px}.ptile span{font-size:12px;color:var(--muted);line-height:1.3}
+.ptile.hi{background:var(--hero);color:var(--hero-ink);border:0}.ptile.hi span{color:inherit;opacity:.85}
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.person .ph{display:flex;align-items:center;gap:12px}
+.person .pav{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,var(--orange2),var(--deep));color:var(--on-btn);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.person .pn{font-weight:700;font-size:17px;flex:1;min-width:0}
+.person .po{font-weight:800;font-size:18px;white-space:nowrap}
+.item.done{opacity:.5}
+.splitbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:-4px 0 14px}
+.srow{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;margin-top:8px}
+.srow input{text-align:right}
+.partrow{display:grid;grid-template-columns:minmax(0,1fr) 104px 40px;gap:8px;margin-bottom:8px}
+.parts{margin:6px 0 0 54px;display:flex;flex-direction:column;gap:3px}
+.parts div{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);gap:8px}
+.parts b{font-weight:600;color:var(--text2);white-space:nowrap}
+.tgl{width:46px;height:28px;border-radius:14px;background:var(--track);position:relative;flex:none;transition:.2s;border:0}
+.tgl::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tgl.on{background:var(--orange)}.tgl.on::after{left:21px}
+.strike{text-decoration:line-through;opacity:.5}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.badge{background:var(--card2);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;line-height:1.3;color:var(--muted)}
+.badge b{display:block;font-size:22px;font-weight:800;color:var(--orange2)}
+.badge.off{opacity:.45}
+.calrow .cd{width:44px;text-align:center;flex:none}
+.calrow .cd b{display:block;font-size:18px;font-weight:800;line-height:1}
+.calrow .cd span{font-size:11px;color:var(--faint);text-transform:uppercase}
+.sugg{font-size:13px;color:var(--muted);margin:-6px 0 12px;min-height:18px}
+/* Wrapped */
+#wrapped{position:fixed;inset:0;z-index:40;color:#fff;display:none;user-select:none;-webkit-user-select:none}
+#wrapped.on{display:block}
+#wrapped .wbar{position:absolute;top:calc(var(--safe-t) + 12px);left:12px;right:12px;display:flex;gap:4px;max-width:536px;margin:0 auto;z-index:2}
+#wrapped .wbar i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3)}
+#wrapped .wbar i.on{background:#fff}
+#wrapped .wx{position:absolute;top:calc(var(--safe-t) + 26px);right:14px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:22px}
+#wrapped .ws{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--safe-t) + 70px) 28px calc(var(--safe-b) + 60px);max-width:560px;margin:0 auto;animation:fadeUp .4s ease}
+#wrapped .wk{font-size:15px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:1px}
+#wrapped .wh{font-size:clamp(40px,13vw,68px);font-weight:900;letter-spacing:-2px;line-height:1;margin:12px 0}
+#wrapped .wp{font-size:19px;line-height:1.45;max-width:32ch}
+#wrapped ol{font-size:21px;line-height:1.75;padding-left:26px;margin:14px 0 0}
+#wrapped .wsmall{font-size:13px;opacity:.75;margin-top:22px}
 </style>
 </head>
 <body>
@@ -423,9 +480,10 @@ body.selmode #view [data-key]:active{opacity:1}
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Übersicht</button>
   <button data-v="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Fixkosten</button>
   <button class="fab" id="fab" aria-label="Neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Jahr</button>
-  <button data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Ziele</button>
+  <button data-v="alltag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Ausgaben</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planen</button>
 </nav>
+<div id="wrapped"></div>
 
 <div id="ptr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div><div id="ptrLbl"></div>
 <div id="scrim"></div>
@@ -443,8 +501,19 @@ body.selmode #view [data-key]:active{opacity:1}
    Alle Daten: AES-256-GCM verschlüsselt im Browser.
    Im Code (und damit auf GitHub) stehen KEINE persönlichen Zahlen.
    ========================================================= */
-const APP_VERSION = "3.6.0";
+const APP_VERSION = "4.0.0";
 const CHANGELOG = [
+  {v:"4.0.0", d:"02.12.2026", items:[
+    "🧭 Neue Leiste: Übersicht · Fixkosten · ＋ · Ausgaben · Planen. Jahr, Schulden, Sparziele, Wunschliste & Co. findest du unter „Planen“",
+    "📅 Gehaltsmonat: Ausgaben zählen vom Zahltag bis zum Tag vor dem nächsten Gehalt (z. B. 25.11.–24.12. = Dezember) – plus „Noch verfügbar“ mit Tagesbudget",
+    "🥧 Variable Kosten auf der Übersicht mit Anteilen in % je Kategorie, Kategorie-Budgets mit Warnung ab 80 %",
+    "🏷️ Detailliertere Kategorien (Essen gehen, Freizeit, Mode, Gaming, Laden, Tanken, Geschenke, Reisen, Technik …) – die App schlägt sie beim Tippen vor; bestehende Einträge lassen sich neu einsortieren",
+    "🤝 Auslagen & Schulden: Ausgabe für andere aufteilen – dein Anteil zählt als Ausgabe, der Rest als Auslage mit Namen. Rückzahlungen (z. B. PayPal) abhaken, zählen nicht als Einnahme",
+    "🧩 Fixkosten mit Unterposten (z. B. Wohnung 700 € = Miete, Strom, Internet …)",
+    "🗓️ Planen: Fixkosten-Kalender, Abo-Radar mit „Was wäre wenn“, Rücklagen für jährliche Kosten, Wunschliste, Erfolge, CSV-Export",
+    "🎁 Jahres-Wrapped: dein Jahr als Story",
+    "📈 Zinsen werden nicht mehr erfasst (zeigt die Banking-App) – bisherige Zinseinträge wurden entfernt (Wiederherstellungspunkt vorhanden)",
+    "🐞 Menüleiste bleibt beim Scrollen und nach der Tastatur fest am Rand; Hänger beim Ziehen zum Aktualisieren und durch Hintergrund-Animationen behoben"]},
   {v:"3.6.0", d:"01.12.2026", items:[
     "💶 Gehaltseingang einstellbar (Einstellungen): Zahltag und ob das Gehalt für denselben oder den Folgemonat zählt – z. B. Gehalt vom 25.11. zählt für Dezember",
     "🔔 Hinweis „Gehalt fehlt“ erst 3 Tage nach dem Zahltag statt am Monatsanfang"]},
@@ -552,13 +621,26 @@ const DEFAULT_CATS = [
   {id:"mobil",  name:"Mobilität",         emoji:"🚗"},
   {id:"vers",   name:"Versicherungen",    emoji:"🛡️"},
   {id:"abo",    name:"Abos & Medien",     emoji:"📺"},
-  {id:"frei",   name:"Freizeit & Essen gehen", emoji:"🎮"},
+  {id:"gastro", name:"Essen gehen",       emoji:"🍽️"},
+  {id:"frei",   name:"Freizeit",          emoji:"🎟️"},
+  {id:"gaming", name:"Gaming",            emoji:"🎮"},
+  {id:"mode",   name:"Mode",              emoji:"👕"},
   {id:"shop",   name:"Shopping",          emoji:"🛍️"},
+  {id:"technik",name:"Technik",           emoji:"💻"},
+  {id:"laden",  name:"E-Auto laden",      emoji:"⚡"},
+  {id:"tanken", name:"Tanken",            emoji:"⛽"},
   {id:"gesund", name:"Drogerie & Gesundheit", emoji:"💊"},
+  {id:"geschenke", name:"Geschenke",      emoji:"🎁"},
+  {id:"reisen", name:"Reisen",            emoji:"✈️"},
   {id:"sparen", name:"Sparen",            emoji:"🐷", saving:true},
   {id:"sonst",  name:"Sonstiges",         emoji:"📦"},
 ];
-const emptyData = () => ({v:2, updatedAt:0, name:"", categories:structuredClone(DEFAULT_CATS), incomes:{}, fixed:[], loans:[], tx:[], goals:[], rules:{}, deleted:{}, settings:{sync:null, sound:true}});
+/* Neue, detailliertere Kategorien ab 4.0 (werden bestehenden Daten einmalig hinzugefügt) */
+const CATS_V4 = ["gastro","gaming","mode","technik","laden","tanken","geschenke","reisen"];
+/* Grobe Kategorien, die beim Neu-Einsortieren durch eine genauere ersetzt werden dürfen */
+const BROAD_CATS = new Set(["sonst","frei","shop","mobil","essen"]);
+const CAT_COLORS = ["#FF7A1A","#4F8CFF","#2BB585","#B157E0","#F2C94C","#FF5A8A","#22C3E6","#8BC34A","#E5520A","#9B8CFF","#D9A066","#5ED8C2","#FF9E80","#A1A1AA"];
+const emptyData = () => ({v:2, updatedAt:0, name:"", categories:structuredClone(DEFAULT_CATS), catsV4:true, incomes:{}, fixed:[], loans:[], tx:[], goals:[], people:[], repay:[], wishes:[], budgets:{}, rules:{}, deleted:{}, settings:{sync:null, sound:true}});
 
 /* Bringt alte (v1) oder unvollständige Daten auf v2 */
 function normalize(o){
@@ -570,7 +652,15 @@ function normalize(o){
     d.incomes = Array.isArray(o?.incomes) && o.incomes.length ? {[m0]: o.incomes.map(x => ({id:x.id || uid(), name:x.name, amount:monthlyOf({interval:"monthly", ...x})}))} : (o?.incomes && !Array.isArray(o.incomes) ? o.incomes : {});
     delete d.expenses; delete d.savings; d.v = 2;
   }
-  for (const k of ["fixed","loans","tx","goals"]) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ["fixed","loans","tx","goals","people","repay","wishes"]) if (!Array.isArray(d[k])) d[k] = [];
+  if (!d.budgets || typeof d.budgets !== "object" || Array.isArray(d.budgets)) d.budgets = {};
+  if (o && !o.catsV4 && Array.isArray(d.categories) && d.categories.length){
+    const fr = d.categories.find(c => c.id === "frei");
+    if (fr && fr.name === "Freizeit & Essen gehen"){ fr.name = "Freizeit"; fr.emoji = "🎟️"; }
+    let at = d.categories.findIndex(c => c.id === "sparen"); if (at < 0) at = d.categories.length;
+    CATS_V4.forEach(id => { if (!d.categories.find(c => c.id === id)) d.categories.splice(at++, 0, structuredClone(DEFAULT_CATS.find(c => c.id === id))); });
+  }
+  d.catsV4 = true;
   if (!d.incomes || Array.isArray(d.incomes)) d.incomes = {};
   for (const list of Object.values(d.incomes)) (list || []).forEach(x => { if (!x.kind) x.kind = /gehalt|lohn|bezüge|entgelt|salary/i.test(x.name || "") ? "gehalt" : /zins/i.test(x.name || "") ? "zinsen" : "sonstig"; });
   if (!d.rules) d.rules = {};
@@ -601,7 +691,7 @@ let D = null, KEY = null, SALT = null, hiddenAt = 0, syncTimer = null, syncState
 let SEL = CUR(), current = "home", fixTab = "fix";
 /* Zeitstempel je Eintrag + Löschmarker – Grundlage für das Zusammenführen beim Sync */
 let SNAP = new Map();
-const COLLS = ["fixed","loans","tx","goals","categories"];
+const COLLS = ["fixed","loans","tx","goals","categories","people","repay","wishes"];
 function collect(d){
   const m = new Map();
   for (const c of COLLS) (d[c] || []).forEach(it => m.set(c + ":" + it.id, it));
@@ -662,7 +752,7 @@ function showLock(mode){
   pinMode = mode; pinBuf = ""; drawDots();
   $("#lockMsg").textContent = mode === "unlock" ? "PIN eingeben" : "Wähle eine 6-stellige PIN";
   $("#lockNote").textContent = mode === "unlock" ? "Deine Daten liegen verschlüsselt nur auf diesem Gerät." : "Mit dieser PIN werden deine Daten auf diesem Gerät verschlüsselt. Ohne PIN kommt niemand an deine Zahlen – auch du nicht. Merk sie dir gut.";
-  $("#lock").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); closeSheet();
+  $("#lock").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#wrapped")?.classList.remove("on"); closeSheet();
   const bioKey = document.querySelector('.key[data-k="bio"]');
   if (bioKey) bioKey.classList.toggle("hidden", !(mode === "unlock" && bioEnabled()));
   if (mode === "unlock" && bioEnabled()){ $("#lockMsg").textContent = "Touch ID / Face ID oder PIN"; setTimeout(() => bioUnlock(false), 350); }
@@ -671,17 +761,28 @@ function lockNow(){ if (SELMODE){ SELMODE = false; SELSET.clear(); document.body
 function enterApp(first){
   $("#lock").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   if (D.settings?.theme) applyTheme(D.settings.theme);
-  SEL = CUR(); go("home"); if (first) toast("🔐 Tresor angelegt");
+  SEL = CURP(); go("home"); if (first) toast("🔐 Tresor angelegt");
   lastRemote = null;
   if (!D.repairs?.incomeStack){
     const n = repairIncomeStack(); D.repairs = {...(D.repairs || {}), incomeStack: true};
     persist(n > 0).then(() => { if (n){ render(); setTimeout(() => toast(`🧹 ${n} doppelte Gehaltseinträge bereinigt`), 900); } });
   }
+  if (!D.repairs?.noInterest){
+    const zin = Object.values(D.incomes).flat().filter(x => x && x.kind === "zinsen").length;
+    (zin ? snapshot("Vor 4.0: Zinsen entfernt") : Promise.resolve()).then(async () => {
+      for (const m of Object.keys(D.incomes)) D.incomes[m] = (D.incomes[m] || []).filter(x => x.kind !== "zinsen");
+      D.repairs = {...(D.repairs || {}), noInterest: true};
+      await persist(zin > 0); if (zin){ render(); setTimeout(() => toast(`📈 ${zin} Zinseinträge entfernt`), 1200); }
+    }).catch(() => {});
+  }
   if (D.settings?.sync) pullSync(true);
   if (soundType() === "katsching") fileBuffer(SOUNDS.katsching.file).catch(() => {});
   let seen = null; try { seen = localStorage.getItem("budget.seenVersion"); localStorage.setItem("budget.seenVersion", APP_VERSION); } catch {}
-  const prevM = addM(CUR(), -1);
+  const prevM = addM(CURP(), -1);
+  const now = new Date(), wy = now.getMonth() === 11 ? now.getFullYear() : now.getFullYear() - 1;
+  const wrapTime = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() <= 7);
   if (seen && seen !== APP_VERSION) setTimeout(() => showChangelog(true), 600);
+  else if (wrapTime && D.settings.wrappedSeen !== wy && yearHasData(wy)){ D.settings.wrappedSeen = wy; persist(false); setTimeout(() => openWrapped(wy), 500); }
   else if (D.settings.reviewSeen !== prevM && monthHasData(prevM)){ D.settings.reviewSeen = prevM; persist(false); setTimeout(() => openReview(prevM), 400); }
 }
 document.addEventListener("visibilitychange", () => {
@@ -770,8 +871,8 @@ function bioSettings(){
 }
 
 /* ---------- Navigation ---------- */
-const TITLES = {home:"Übersicht", fix:"Fixkosten", year:"Jahr", goals:"Sparziele", set:"Einstellungen", inc:"Eingänge", alltag:"Alltag", review:"Rückblick", search:"Suche"};
-const SUBVIEWS = {inc:"home", alltag:"home", review:"home", search:"home"};
+const TITLES = {home:"Übersicht", fix:"Fixkosten", year:"Jahr", goals:"Sparziele", set:"Einstellungen", inc:"Eingänge", alltag:"Ausgaben", review:"Rückblick", search:"Suche", plan:"Planen", debts:"Schulden"};
+const SUBVIEWS = {inc:"home", review:"home", search:"home", year:"plan", goals:"plan", debts:"plan"};
 function go(v){
   if (SELMODE && v !== current){ SELMODE = false; SELSET.clear(); document.body.classList.remove("selmode"); $("#selbar")?.remove(); }
   current = v;
@@ -779,7 +880,7 @@ function go(v){
   document.querySelectorAll("nav.tabs button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
   $("#vtitle").textContent = TITLES[v];
   const h = new Date().getHours();
-  if (SUBVIEWS[v]) $("#hello").innerHTML = `<button class="backlink" onclick="go('home')">‹ Übersicht</button>`;
+  if (SUBVIEWS[v]) $("#hello").innerHTML = `<button class="backlink" onclick="go('${SUBVIEWS[v]}')">‹ ${TITLES[SUBVIEWS[v]]}</button>`;
   else $("#hello").textContent = (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend") + (D.name ? ", " + D.name : "");
   render(); window.scrollTo({top:0});
 }
@@ -790,8 +891,9 @@ $("#searchBtn").onclick = () => { if (current === "search") $("#sq")?.focus(); e
 $("#fab").onclick = openAddMenu;
 function setMonth(ym){ SEL = ym; render(); }
 function monthBar(){
-  const isCur = SEL === CUR();
-  return `<div class="monthbar"><button onclick="setMonth(addM(SEL,-1))" aria-label="Vormonat">‹</button><div class="ml" onclick="setMonth(CUR())">${ymLabel(SEL)}<small>${isCur ? "Tag " + new Date().getDate() + " von " + dim(SEL) : ymDiff(CUR(), SEL) > 0 ? "Zukunft · Planung" : "Historie · tippen für heute"}</small></div><button onclick="setMonth(addM(SEL,1))" aria-label="Folgemonat">›</button></div>`;
+  const isCur = SEL === CURP(), p = periodOf(SEL), custom = p.start.slice(8) !== "01";
+  const dayN = Math.round((new Date(todayISO() + "T12:00") - new Date(p.start + "T12:00")) / 864e5) + 1;
+  return `<div class="monthbar"><button onclick="setMonth(addM(SEL,-1))" aria-label="Vormonat">‹</button><div class="ml" onclick="setMonth(CURP())">${ymLabel(SEL)}<small>${isCur ? (custom ? periodLabel(SEL) + " · " : "") + "Tag " + dayN + " von " + p.days : ymDiff(CURP(), SEL) > 0 ? "Zukunft · Planung" : (custom ? periodLabel(SEL) + " · " : "") + "Historie"}</small></div><button onclick="setMonth(addM(SEL,1))" aria-label="Folgemonat">›</button></div>`;
 }
 
 /* ---------- Berechnungen ---------- */
@@ -821,7 +923,14 @@ function incomesFor(ym){
   const real = [...sal, ...others], list = [...est, ...real], sum = a => a.reduce((t, x) => t + (x.amount || 0), 0);
   return {list, real, src, est: est.length > 0, from: from ? salTarget(from) : null, salary: sum(list.filter(isSalary)), other: sum(list.filter(x => x.kind === "sonstig")), interest: sum(list.filter(x => x.kind === "zinsen"))};
 }
-const txFor = ym => D.tx.filter(t => t.date.slice(0,7) === ym);
+/* Gehaltsmonat (ab 4.0): vom Zahltag bis zum Tag vor dem nächsten Zahltag.
+   Beispiel Zahltag 25., zählt für Folgemonat: Dezember = 25.11.–24.12.  Ohne Einstellung = Kalendermonat. */
+const isoD = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+function periodOf(ym){ const s = salDue(ym), e = salDue(addM(ym, 1)); e.setDate(e.getDate() - 1); return {start: isoD(s), end: isoD(e), s, e, days: Math.round((e - s) / 864e5) + 1}; }
+function periodYm(iso){ const m = iso.slice(0, 7), p = periodOf(m); return iso < p.start ? addM(m, -1) : iso > p.end ? addM(m, 1) : m; }
+const CURP = () => periodYm(todayISO());
+const periodLabel = ym => { const p = periodOf(ym), f = d => d.toLocaleDateString("de-DE", {day:"numeric", month:"numeric"}); return `${f(p.s)} – ${f(p.e)}`; };
+const txFor = ym => { const p = periodOf(ym); return D.tx.filter(t => t.date >= p.start && t.date <= p.end); };
 
 /* Kredit: Restschuld & Rate je Monat (Annuität, Zins monatlich) */
 function loanCalc(l, ym){
@@ -876,7 +985,7 @@ function goalInfo(g){
 
 /* ---------- Rendering (v3: Fixkosten-Analyse) ---------- */
 let YEAR = null, REVIEW = null;
-function render(){ ({home:renderHome, fix:renderFix, year:renderYear, goals:renderGoals, set:renderSet, inc:renderInc, alltag:renderAlltag, review:renderReview, search:renderSearch})[current](); if (SELMODE) selBar(); }
+function render(){ ({home:renderHome, fix:renderFix, year:renderYear, goals:renderGoals, set:renderSet, inc:renderInc, alltag:renderAlltag, review:renderReview, search:renderSearch, plan:renderPlan, debts:renderDebts})[current](); if (SELMODE) selBar(); }
 const hasAnyData = () => Object.keys(D.incomes).length || D.fixed.length || D.tx.length || D.loans.length;
 const monthHasData = m => (D.incomes[m] || []).length || txFor(m).length || activeFixed(m).length || D.loans.some(l => loanCalc(l, m).pay > 0);
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -894,8 +1003,8 @@ const ICON = {
 };
 /* Prognose für Alltagsausgaben bis Monatsende (nur aktueller Monat) */
 function forecast(ym, s){
-  if (ym !== CUR() || !s.tx.length) return null;
-  const day = new Date().getDate(), days = dim(ym);
+  if (ym !== CURP() || !s.tx.length) return null;
+  const p = periodOf(ym), days = p.days, day = Math.max(1, Math.round((new Date(todayISO() + "T12:00") - new Date(p.start + "T12:00")) / 864e5) + 1);
   const proj = s.vari / Math.max(day, 1) * days;
   return {day, days, proj, left: s.freeFix - proj - s.savTx};
 }
@@ -910,7 +1019,7 @@ function renderHome(){
       <button class="btn sec" onclick="importFile()">📥 Backup importieren</button></div>`;
     return;
   }
-  const s = summary(SEL), isCur = SEL === CUR(), prev = addM(CUR(), -1), fc = forecast(SEL, s);
+  const s = summary(SEL), isCur = SEL === CURP(), prev = addM(CURP(), -1), fc = forecast(SEL, s);
   const fixQuote = pct(s.fixTotal, s.income);
   const flowRows = [
     ["Gehalt", s.salary, "+", s.est ? '<span class="tag o">geschätzt</span>' : ""],
@@ -930,22 +1039,20 @@ function renderHome(){
     if (list.length) upcoming = `<div class="card"><h3>Demnächst fällig <small>31 Tage</small></h3><div class="list">${list.map(({x,kind,em,d}) => { const dd = daysUntil(d);
       return `<div class="item" onclick="${kind==="loan" ? `editLoan('${x.id}')` : `editFixed('${x.id}')`}"><div class="emo">${em}</div><div class="meta"><div class="n">${esc(x.name)}</div><div class="s">${d.toLocaleDateString("de-DE",{weekday:"short", day:"numeric", month:"short"})}</div></div><div style="text-align:right"><div class="a num">${fmt(x.amount)}</div><span class="due ${dd===0?"today":""}">${dd===0?"heute":dd===1?"morgen":"in "+dd+" Tagen"}</span></div></div>`; }).join("")}</div></div>`;
   }
-  // Alltag (optional)
-  const showAlltag = s.tx.length || SEL <= CUR();
-  const alltag = !showAlltag ? "" : `<div class="card opt">
-    <h3>Alltagsausgaben <small>optional · <a href="#" onclick="go('alltag');return false">${s.tx.length ? "alle ›" : "+ erfassen"}</a></small></h3>
-    ${s.tx.length ? `<div class="lg"><span style="color:var(--muted)">${isCur ? "Bisher erfasst" : "Erfasst"} (${s.tx.length} ${s.tx.length === 1 ? "Eintrag" : "Einträge"})</span><span class="v num">${fmt(s.vari + s.savTx)}</span></div>
-      ${fc ? `<div class="prog" style="margin:8px 0 12px"><div style="width:${Math.round(fc.day / fc.days * 100)}%;background:var(--var)"></div></div>
-      <div class="fcbox"><span style="color:var(--free)">${ICON.trend}</span><div>Prognose Monatsende: <b>~${fmt(fc.proj, true)} Alltag</b><br>voraussichtlich übrig: <b style="color:${fc.left >= 0 ? "var(--free)" : "var(--danger)"}">~${fmt(fc.left, true)}</b></div></div>`
-      : `<div class="lg" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><b>Übrig nach Alltag</b><span class="v num" style="color:${s.free >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(s.free)}</span></div>`}`
-    : `<p class="hint" style="margin:0">Nichts erfasst – das ist völlig okay. Wenn du Lust hast, erfasse Einkäufe & Co. und ich rechne hoch, was am Monatsende übrig bleibt.</p>`}
-  </div>`;
+  // Variable Kosten (ab 4.0 auf der Übersicht mit Anteilen)
+  const db = dayBudget(SEL, s);
+  const alltag = (s.tx.length || SEL <= CURP()) ? shareCard(`Variable Kosten <span class="num" style="color:var(--text)">${fmt(s.vari + s.savTx, true)}</span>`, s.perCatTx, s.vari + s.savTx, `<a href="#" onclick="go('alltag');return false">${s.tx.length ? "alle ›" : "+ erfassen"}</a>`, {click: () => "go('alltag')", empty: "Noch keine Ausgaben in diesem Gehaltsmonat"}) : "";
+  const debt = debtTotals(), open = debt.reduce((a, p) => a + Math.max(0, p.open), 0);
+  const debtCard = open > 0.004 ? `<div class="card" onclick="go('debts')" style="cursor:pointer"><div class="ringwrap" style="gap:12px"><div class="emo">🤝</div><div style="flex:1;min-width:0"><div style="font-weight:700">Dir schulden noch</div><div class="hint" style="margin:2px 0 0">${debt.filter(p => p.open > 0.004).map(p => esc(p.name)).slice(0, 4).join(", ")}${debt.filter(p => p.open > 0.004).length > 4 ? " …" : ""}</div></div><b class="num" style="font-size:20px;color:var(--free)">${fmt(open)}</b></div></div>` : "";
+  const nowD = new Date(), wy = nowD.getMonth() === 11 ? nowD.getFullYear() : nowD.getFullYear() - 1;
+  const wrapBanner = (nowD.getMonth() === 11 || nowD.getMonth() === 0) && yearHasData(wy) ? `<div class="banner" onclick="openWrapped(${wy})"><div class="be">🎁</div><div>Dein <b>${wy} Wrapped</b> ist da – dein Jahr als Story ›</div></div>` : "";
   const loanTotal = D.loans.reduce((a, l) => a + (loanPlan(l).bal || 0), 0);
   const ends = D.loans.map(loanPlan).filter(p => !p.endless && p.months).sort((a,b) => b.end.localeCompare(a.end));
   V.innerHTML = `<div class="view">${monthBar()}
     ${pdfPending && pdfRows.length ? `<div class="banner" onclick="renderPDFReview()"><div class="be">📄</div><div>Kontoauszug-Prüfung offen (${pdfRows.filter(pdfVisible).length} Buchungen) – <b>fortsetzen ›</b></div></div>` : ""}
     ${isCur && new Date().getDate() <= 10 && monthHasData(prev) ? `<div class="banner" onclick="openReview('${prev}')"><div class="be" style="color:var(--orange2)">${ICON.cal}</div><div>Dein <b>${ymLabel(prev, true)}.-Rückblick</b> ist fertig – ansehen ›</div></div>` : ""}
-    ${SEL < CUR() && monthHasData(SEL) ? `<div class="banner" onclick="openReview('${SEL}')"><div class="be" style="color:var(--orange2)">${ICON.cal}</div><div><b>Rückblick ${ymLabel(SEL)}</b> ansehen ›</div></div>` : ""}
+    ${SEL < CURP() && monthHasData(SEL) ? `<div class="banner" onclick="openReview('${SEL}')"><div class="be" style="color:var(--orange2)">${ICON.cal}</div><div><b>Rückblick ${ymLabel(SEL)}</b> ansehen ›</div></div>` : ""}
+    ${wrapBanner}
     ${s.est && salOverdue(SEL) ? `<div class="banner" onclick="incomeBanner()"><div class="be">💶</div><div>Gehalt für <b>${ymLabel(SEL)}</b>${salCfg().day > 1 || salCfg().mode === "next" ? ` (fällig um den ${salDueLabel(SEL)})` : ""} fehlt noch – ich rechne vorerst mit ${ymLabel(s.estFrom)}. <b>Jetzt eintragen ›</b>${!D.salaryCfg ? `<br><a href="#" onclick="event.stopPropagation();editSalaryCfg();return false" style="font-size:13px">Kommt dein Gehalt später? Zahltag einstellen ›</a>` : ""}</div></div>` : ""}
     <div class="card hero">
       <div class="lbl">${s.freeFix >= 0 ? "Frei nach Fixkosten" : "Fixkosten übersteigen Eingang"}</div>
@@ -963,9 +1070,10 @@ function renderHome(){
       <div class="flow">
         ${flowRows.map(([n, v, sg, tag, col]) => `<div class="lg" ${sg === "+" ? `onclick="go('inc')" style="cursor:pointer"` : ""}>${col ? `<i style="background:${col}"></i>` : ""}${n}${tag}<span class="v num" style="${sg === "+" ? "color:var(--free)" : ""}">${sg}${fmt(v)}</span></div>`).join("")}
         <div class="lg total"><i style="background:${s.freeFix >= 0 ? "var(--free)" : "var(--danger)"}"></i><b>Frei verfügbar</b><span class="v num">${fmt(s.freeFix)}</span></div>
-        ${Math.abs(s.interest) > 0.004 ? `<div class="lg info" onclick="go('inc')">📈 Zinsen erhalten <small>· nicht eingerechnet</small><span class="v num">+${fmt(s.interest)}</span></div>` : ""}
       </div>
     </div>
+    ${db ? dayCard(db) : ""}
+    ${debtCard}
     <div class="card">
       <h3>Fixkosten nach Kategorie <small><a href="#" onclick="go('fix');return false">alle ›</a></small></h3>
       <div class="bars">${topCats.map(g => `<div class="bar" onclick="${g.c.id==="_loan" ? "fixTab='loan';go('fix')" : "go('fix')"}" title="${esc(g.c.name)}: ${fmt(g.sum)}"><div class="bt"><span>${g.c.emoji} ${esc(g.c.name)}<em>${g.n}×</em></span><b class="num">${fmt(g.sum)}<em>${pct(g.sum, s.fixTotal)}%</em></b></div><div class="track"><div class="fill" data-w="${g.sum / maxC * 100}" ${g.c.saving ? 'style="background:var(--save)"' : g.c.id==="_loan" ? 'style="background:var(--loan)"' : ""}></div></div></div>`).join("") || '<div class="empty">Keine Fixkosten in diesem Monat</div>'}
@@ -1007,38 +1115,180 @@ function renderInc(){
       <p class="hint" style="margin-top:0">eBay-Verkäufe, Geschenke, Erstattungen … zählen zum Eingang, aber nicht zum Gehalt.</p>
       <div class="list">${oth.map(row).join("")}</div>
       <button class="addrow" onclick="editIncome(null,'sonstig')">＋ Sonstiger Eingang</button></div>
-    <div class="card"><h3>Zinsen <small class="num">${fmt(s.interest)}</small></h3>
-      <p class="hint" style="margin-top:0">Zinsen vom Tagesgeld (netto) – werden erfasst und angezeigt, aber <b>nicht als Einnahme</b> gezählt.</p>
-      <div class="list">${zin.map(row).join("")}</div>
-      <button class="addrow" onclick="editIncome(null,'zinsen')">＋ Zinsen</button></div>
     <button class="btn sec" onclick="startPDF()">📄 Kontoauszüge (PDF) importieren</button>
   </div>`;
 }
 
-/* Alltagsausgaben (optional) */
+/* ---------- Ausgaben (variable Kosten) ---------- */
+const catColor = id => { const i = D.categories.findIndex(c => c.id === id); return CAT_COLORS[(i < 0 ? D.categories.length : i) % CAT_COLORS.length]; };
+/* Anteile je Kategorie als Balken + Liste (wie bei den Fixkosten) */
+function shareCard(title, groups, total, link, opts = {}){
+  const top = groups.slice(0, opts.max || 5), rest = groups.slice(opts.max || 5), maxC = groups[0]?.sum || 1;
+  return `<div class="card"><h3>${title} ${link ? `<small>${link}</small>` : ""}</h3>
+    ${groups.length ? `<div class="stackbar">${groups.map(g => `<i style="flex:${g.sum.toFixed(2)};background:${catColor(g.c.id)}"></i>`).join("")}</div>
+    <div class="bars">${top.map(g => `<div class="bar" ${opts.click ? `onclick="${opts.click(g)}"` : ""}><div class="bt"><span><i class="cdot" style="background:${catColor(g.c.id)};margin-right:6px"></i>${g.c.emoji} ${esc(g.c.name)}<em>${g.n}×</em></span><b class="num">${fmt(g.sum)}<em>${pct(g.sum, total)} %</em></b></div><div class="track"><div class="fill" data-w="${g.sum / maxC * 100}" style="background:${catColor(g.c.id)}"></div></div></div>`).join("")}</div>
+    ${rest.length ? `<div class="hint" style="margin:10px 0 0">+ ${rest.length} weitere ${rest.length === 1 ? "Kategorie" : "Kategorien"} · ${fmt(rest.reduce((a, g) => a + g.sum, 0))}</div>` : ""}`
+    : `<div class="empty" style="padding:10px">${opts.empty || "Noch nichts erfasst"}</div>`}</div>`;
+}
+/* Noch verfügbar bis zum nächsten Gehalt (nur laufender Gehaltsmonat) */
+function dayBudget(ym, s){
+  if (ym !== CURP()) return null;
+  const p = periodOf(ym), today = new Date(todayISO() + "T12:00");
+  const left = Math.max(1, Math.round((new Date(p.end + "T12:00") - today) / 864e5) + 1);
+  return {left, days: p.days, free: s.free, perDay: s.free / left, end: p.e};
+}
+function dayCard(db){
+  if (!db) return "";
+  return `<div class="card hero daycard" style="padding:18px 20px">
+    <div class="lbl">${db.free >= 0 ? "Noch verfügbar" : "Über dem Budget"}</div>
+    <div class="big2 num">${fmt(db.free)}</div>
+    <div class="sub">${db.free >= 0 ? `≈ <b>${fmt(db.perDay)}</b> pro Tag` : "Fixkosten, Kredite, Sparen und Ausgaben sind höher als dein Eingang"} · bis ${db.end.toLocaleDateString("de-DE", {day:"numeric", month:"numeric"})}</div>
+    <div class="tank"><i style="width:${Math.round(db.left / db.days * 100)}%"></i></div>
+    <div class="sub" style="font-size:12px">noch ${db.left} von ${db.days} Tagen bis zum nächsten Gehalt</div></div>`;
+}
+function budgetCard(s, compact){
+  const ids = Object.keys(D.budgets).filter(id => D.budgets[id] > 0 && catExists(id));
+  if (!ids.length) return compact ? "" : `<div class="card opt"><h3>Kategorie-Budgets</h3><p class="hint" style="margin:0 0 10px">Lege fest, wie viel du z. B. fürs Essen gehen ausgeben willst – die App warnt ab 80 %.</p><button class="btn sec" onclick="editBudgets()" style="margin:0">Budgets festlegen</button></div>`;
+  const spent = id => s.tx.filter(t => t.cat === id).reduce((a, t) => a + t.amount, 0);
+  return `<div class="card"><h3>Kategorie-Budgets <small><a href="#" onclick="editBudgets();return false">bearbeiten</a></small></h3><div class="bars">${ids.map(id => { const v = spent(id), b = D.budgets[id], q = v / b, col = q >= 1 ? "var(--danger)" : q >= 0.8 ? "#F2C94C" : catColor(id);
+    return `<div class="budget"><div class="bt" style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${cat(id).emoji} ${esc(cat(id).name)}</span><b class="num">${fmt(v, true)} <span style="color:var(--faint);font-weight:500">/ ${fmt(b, true)}</span></b></div><div class="track"><div class="fill" data-w="${Math.min(100, q * 100)}" style="background:${col}"></div></div>${q >= 0.8 ? `<div class="warn" style="color:${col}">${q >= 1 ? `${fmt(v - b, true)} über dem Budget` : `${Math.round(q * 100)} % erreicht – noch ${fmt(b - v, true)}`}</div>` : ""}</div>`; }).join("")}</div></div>`;
+}
+function editBudgets(){
+  const cats = D.categories.filter(c => !c.saving);
+  openSheet(`<h2>🎯 Kategorie-Budgets</h2><p class="hint" style="margin-top:-6px">Betrag pro Gehaltsmonat. Leer lassen = kein Budget.</p>
+    <div id="bList">${cats.map(c => `<div class="srow" style="grid-template-columns:1fr 120px"><span>${c.emoji} ${esc(c.name)}</span><input class="inp num" data-b="${c.id}" inputmode="decimal" placeholder="–" value="${D.budgets[c.id] ? amtStr(D.budgets[c.id]) : ""}"></div>`).join("")}</div>
+    <button class="btn" id="bOk" style="margin-top:16px">Speichern</button>`);
+  $("#bOk").onclick = async () => { const b = {}; $("#bList").querySelectorAll("[data-b]").forEach(i => { const v = parseAmt(i.value); if (v > 0) b[i.dataset.b] = v; }); D.budgets = b; await persist(); closeSheet(); toast("🎯 Budgets gespeichert"); render(); };
+}
+/* Bestehende Einträge genauer einsortieren */
+function recatCandidates(){
+  const out = [];
+  const better = (cur, kw) => kw && kw !== cur && (cur === "sonst" || !catExists(cur) || BROAD_CATS.has(cur));
+  D.tx.forEach(t => { const kw = keywordCategory(t.name); if (better(t.cat, kw)) out.push({kind:"tx", it:t, from:t.cat, to:kw}); });
+  D.fixed.forEach(f => { const kw = keywordCategory(f.name); if ((f.cat === "sonst" || !catExists(f.cat)) && kw && kw !== f.cat) out.push({kind:"fix", it:f, from:f.cat, to:kw}); });
+  return out;
+}
+function openRecat(){
+  const list = recatCandidates();
+  if (!list.length){ openSheet(`<h2>🏷️ Neu einsortieren</h2><div class="empty"><span class="e">✅</span>Alles passt – keine genaueren Kategorien gefunden.</div><button class="btn" onclick="closeSheet()">Schließen</button>`); return; }
+  const groups = {}; list.forEach(x => { const k = x.from + ">" + x.to; (groups[k] = groups[k] || []).push(x); });
+  openSheet(`<h2>🏷️ ${list.length} Einträge genauer einsortieren</h2><p class="hint" style="margin-top:-6px">Anhand von Betreff und Schlagwörtern. Haken weg = bleibt wie es ist. Vorher wird ein Wiederherstellungspunkt angelegt.</p>
+    <div id="rcList">${Object.entries(groups).map(([k, g]) => { const [f, t] = k.split(">");
+      return `<details class="pdfsec"><summary><label style="display:flex;gap:8px;align-items:center" onclick="event.stopPropagation()"><input type="checkbox" data-rc="${k}" checked style="width:20px;height:20px;accent-color:var(--orange)"> ${cat(f).emoji} ${esc(cat(f).name)} → ${cat(t).emoji} ${esc(cat(t).name)}</label><small>${g.length}</small></summary>
+        <div class="list">${g.slice(0, 40).map(x => `<div class="lg" style="padding:5px 0;font-size:14px">${esc(x.it.name)}<span class="v num" style="font-weight:600">${x.kind === "fix" ? "Fix · " : ""}${fmt(x.it.amount)}</span></div>`).join("")}${g.length > 40 ? `<p class="hint">… und ${g.length - 40} weitere</p>` : ""}</div></details>`; }).join("")}</div>
+    <button class="btn" id="rcOk" style="margin-top:14px">Übernehmen</button><button class="btn sec" onclick="closeSheet()">Abbrechen</button>`);
+  $("#rcOk").onclick = async () => {
+    const on = new Set([...$("#rcList").querySelectorAll("[data-rc]:checked")].map(i => i.dataset.rc));
+    await snapshot("Vor Neu-Einsortieren"); let n = 0;
+    list.forEach(x => { if (!on.has(x.from + ">" + x.to)) return; x.it.cat = x.to; if (x.kind === "tx") learn(x.it.name, x.to); n++; });
+    D.settings.recatDone = true; await persist(); closeSheet(); toastAction(`🏷️ ${n} Einträge neu einsortiert`, "Rückgängig", () => restoreSnapshot(snapList()[0]?.id)); render();
+  };
+}
+function badgesCard(){
+  const lastG = D.tx.filter(t => t.cat === "gastro").map(t => t.date).sort().pop();
+  const noGastro = lastG ? Math.max(0, Math.round((new Date(todayISO() + "T12:00") - new Date(lastG + "T12:00")) / 864e5)) : null;
+  const y = CURP().slice(0, 4), months = Array.from({length: +CURP().slice(5) - 1}, (_, i) => `${y}-${pad2(i + 1)}`).filter(m => realSalary(m) > 0);
+  const plus = months.filter(m => summary(m).free >= 0).length;
+  const prev = addM(CURP(), -1), ps = summary(prev), bIds = Object.keys(D.budgets).filter(id => D.budgets[id] > 0 && catExists(id));
+  const kept = bIds.filter(id => ps.tx.filter(t => t.cat === id).reduce((a, t) => a + t.amount, 0) <= D.budgets[id]).length;
+  return `<div class="card"><h3>Erfolge</h3><div class="badges">
+    <div class="badge ${noGastro == null ? "off" : ""}"><b>${noGastro ?? "–"}</b>Tage ohne Essen gehen</div>
+    <div class="badge ${months.length ? "" : "off"}"><b>${months.length ? plus + "/" + months.length : "–"}</b>Monate ${y} im Plus</div>
+    <div class="badge ${bIds.length ? "" : "off"}"><b>${bIds.length ? kept + "/" + bIds.length : "–"}</b>Budgets im ${ymLabel(prev, true)}. gehalten</div></div></div>`;
+}
+const txSub = t => `${esc(cat(t.cat).name)}${t.split ? ` · 🤝 ${fmt(t.split.total)} ausgelegt, dein Teil` : ""}${t.src === "ocr" ? " · 📷" : t.src === "pdf" ? " · 📄" : ""}`;
 function renderAlltag(){
-  const s = summary(SEL), fc = forecast(SEL, s);
+  const s = summary(SEL), fc = forecast(SEL, s), db = dayBudget(SEL, s);
   const groups = {}; s.tx.slice().sort((a,b) => b.date.localeCompare(a.date)).forEach(t => (groups[t.date] = groups[t.date] || []).push(t));
-  const byCat = {}; s.tx.forEach(t => { byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
+  const recat = !D.settings.recatDone ? recatCandidates().length : 0;
   $("#view").innerHTML = `<div class="view">${monthBar()}
-    <div class="card"><h3>Alltag ${ymLabel(SEL, true)}. <small class="num">${s.tx.length ? selBtn() : ""} ${fmt(s.vari + s.savTx)}</small></h3>
-      ${fc ? `<div class="fcbox" style="margin-bottom:12px"><span style="color:var(--free)">${ICON.trend}</span><div>Tag ${fc.day} von ${fc.days} · Prognose: <b>~${fmt(fc.proj, true)}</b><br>Frei nach Fixkosten ${fmt(s.freeFix, true)} → übrig ca. <b style="color:${fc.left >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(fc.left, true)}</b></div></div>`
-        : s.tx.length ? `<div class="lg" style="margin-bottom:10px"><span>Übrig nach Alltag</span><span class="v num" style="color:${s.free >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(s.free)}</span></div>` : ""}
-      <div class="btnrow" style="margin-top:0"><button class="btn" onclick="editTx()">＋ Ausgabe</button><button class="btn sec" onclick="startOCR()">📷 Screenshot</button></div>
-      ${Object.keys(byCat).length ? `<div class="chips" style="margin:12px 0 2px">${Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,v]) => `<span class="chip">${cat(c).emoji} <b class="num">${fmt(v, true)}</b></span>`).join("")}</div>` : ""}
-      ${Object.entries(groups).map(([d, list]) => `<div class="datehead">${new Date(d + "T12:00").toLocaleDateString("de-DE", {weekday:"long", day:"numeric", month:"long"})}</div><div class="list">${list.map(t => `<div class="item" data-key="tx:${t.id}" onclick="editTx('${t.id}')"><div class="emo">${cat(t.cat).emoji}</div><div class="meta"><div class="n">${esc(t.name)}</div><div class="s">${esc(cat(t.cat).name)}${t.src === "ocr" ? " · 📷" : ""}</div></div><div class="a num">${fmt(t.amount)}</div></div>`).join("")}</div>`).join("") || '<div class="empty"><span class="e">🧾</span>Noch nichts erfasst.<br><small>Ganz optional – tippe auf „Ausgabe“ oder lies einen Screenshot ein.</small></div>'}
+    ${recat ? `<div class="banner" onclick="openRecat()"><div class="be">🏷️</div><div><b>${recat} Einträge</b> lassen sich genauer einsortieren (z. B. Essen gehen, Gaming, Mode) – <b>ansehen ›</b></div></div>` : ""}
+    ${dayCard(db)}
+    <div class="btnrow" style="margin:0 0 14px"><button class="btn" onclick="editTx()">＋ Ausgabe</button><button class="btn sec" onclick="editTx(null,{split:true})">🤝 Auslage</button><button class="btn sec" onclick="startOCR()" aria-label="Screenshot einlesen" style="flex:0 0 56px">📷</button></div>
+    ${shareCard(`Ausgaben ${ymLabel(SEL, true)}. <span class="num" style="color:var(--text)">${fmt(s.vari + s.savTx)}</span>`, s.perCatTx, s.vari + s.savTx, "", {max: 8, empty: "Noch keine Ausgaben in diesem Gehaltsmonat"})}
+    ${fc && !db ? `<div class="fcbox" style="margin-bottom:14px"><span style="color:var(--free)">${ICON.trend}</span><div>Prognose: <b>~${fmt(fc.proj, true)}</b> · übrig ca. <b>${fmt(fc.left, true)}</b></div></div>` : ""}
+    ${fc && db ? `<div class="fcbox" style="margin-bottom:14px"><span style="color:var(--free)">${ICON.trend}</span><div>Bei deinem bisherigen Tempo gibst du bis zum Gehalt ~<b>${fmt(fc.proj, true)}</b> aus – übrig wären ca. <b style="color:${fc.left >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(fc.left, true)}</b>.</div></div>` : ""}
+    ${budgetCard(s)}
+    <div class="card"><h3>Einträge <small class="num">${s.tx.length ? selBtn() : ""}</small></h3>
+      ${Object.entries(groups).map(([d, list]) => `<div class="datehead">${new Date(d + "T12:00").toLocaleDateString("de-DE", {weekday:"long", day:"numeric", month:"long"})}</div><div class="list">${list.map(t => `<div class="item" data-key="tx:${t.id}" onclick="editTx('${t.id}')"><div class="emo">${cat(t.cat).emoji}</div><div class="meta"><div class="n">${esc(t.name)}</div><div class="s">${txSub(t)}</div></div><div class="a num">${fmt(t.amount)}</div></div>`).join("")}</div>`).join("") || '<div class="empty"><span class="e">🧾</span>Noch nichts erfasst.<br><small>Tippe auf „Ausgabe“ – die Kategorie schlage ich anhand des Betreffs vor.</small></div>'}
     </div>
+    ${badgesCard()}
+    <button class="btn sec" onclick="openRecat()" style="margin-bottom:14px">🏷️ Einträge neu einsortieren</button>
   </div>`;
+  animate(0);
+}
+
+/* ---------- Auslagen & Schulden ----------
+   Ausgelegt wird über eine Ausgabe mit Aufteilung (tx.split). Rückzahlungen (D.repay) werden je Person
+   automatisch mit der ältesten offenen Auslage verrechnet und zählen nicht als Einnahme. */
+function debtTotals(){
+  const map = new Map(), get = pid => { if (!map.has(pid)) map.set(pid, {pid, name: personName(pid), items: [], owed: 0, paid: 0, repays: []}); return map.get(pid); };
+  D.people.forEach(p => get(p.id));
+  D.tx.forEach(t => (t.split?.shares || []).forEach(sh => { if (sh.amount > 0.004){ const e = get(sh.pid); e.items.push({t, amount: sh.amount}); e.owed += sh.amount; } }));
+  D.repay.forEach(r => { const e = get(r.pid); e.paid += r.amount; e.repays.push(r); });
+  for (const e of map.values()){
+    e.items.sort((a, b) => a.t.date.localeCompare(b.t.date));
+    let left = e.paid; e.items.forEach(it => { it.paid = Math.min(it.amount, Math.max(0, left)); left -= it.paid; it.open = r2(it.amount - it.paid); });
+    e.open = r2(e.owed - e.paid);
+  }
+  return [...map.values()].filter(e => e.items.length || e.paid).sort((a, b) => b.open - a.open || a.name.localeCompare(b.name));
+}
+function renderDebts(){
+  const all = debtTotals(), open = all.filter(e => e.open > 0.004), done = all.filter(e => e.open <= 0.004);
+  const total = open.reduce((a, e) => a + e.open, 0), lent = all.reduce((a, e) => a + e.owed, 0), back = all.reduce((a, e) => a + e.paid, 0);
+  const itemRow = it => `<div class="item ${it.open > 0.004 ? "" : "done"}" onclick="editTx('${it.t.id}')"><div class="emo">${cat(it.t.cat).emoji}</div><div class="meta"><div class="n">${esc(it.t.name)}</div><div class="s">${new Date(it.t.date + "T12:00").toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"2-digit"})} · Anteil ${fmt(it.amount)}${it.paid > 0.004 && it.open > 0.004 ? ` · ${fmt(it.paid)} erhalten` : ""}</div></div><div class="a num">${it.open > 0.004 ? fmt(it.open) : "✓"}</div></div>`;
+  const personCard = e => `<div class="card person"><div class="ph"><div class="pav">${esc(e.name.slice(0, 1).toUpperCase())}</div><div class="pn" onclick="editPerson('${e.pid}')" style="cursor:pointer">${esc(e.name)} <span style="color:var(--faint);font-size:13px;font-weight:600">✎</span></div><div class="po num" style="color:${e.open > 0.004 ? "var(--free)" : e.open < -0.004 ? "var(--orange2)" : "var(--muted)"}">${e.open > 0.004 ? fmt(e.open) : e.open < -0.004 ? "+" + fmt(-e.open) + " Guthaben" : "beglichen"}</div></div>
+    <div class="list" style="margin-top:6px">${e.items.filter(it => it.open > 0.004).map(itemRow).join("")}${e.items.filter(it => it.open <= 0.004).slice(-3).map(itemRow).join("")}</div>
+    <div class="btnrow">${e.open > 0.004 ? `<button class="btn" onclick="repaySheet('${e.pid}')">Zahlung erhalten</button>` : ""}<button class="btn sec" onclick="editTx(null,{split:true,pid:'${e.pid}'})">＋ Auslage</button></div></div>`;
+  $("#view").innerHTML = `<div class="view">
+    <div class="card hero green"><div class="lbl">Dir schulden noch</div><div class="big num" id="heroNum">${fmt(0)}</div>
+      <div class="sub">${lent ? `insgesamt ${fmt(lent, true)} ausgelegt · ${fmt(back, true)} zurückbekommen` : "Noch keine Auslagen"}</div></div>
+    ${open.map(personCard).join("") || `<div class="card"><div class="empty"><span class="e">🤝</span>Niemand schuldet dir gerade etwas.<br><small>Konzertkarten für alle gekauft? Tippe auf „Auslage“ – dein Anteil zählt als Ausgabe, der Rest landet hier.</small></div></div>`}
+    <button class="addrow" onclick="editTx(null,{split:true})">＋ Neue Auslage</button>
+    ${done.length ? `<details class="card" style="margin-top:14px"><summary style="font-weight:700;cursor:pointer;list-style:none">Beglichen · ${done.length} ${done.length === 1 ? "Person" : "Personen"} ›</summary><div style="margin-top:12px">${done.map(personCard).join("")}</div></details>` : ""}
+    ${D.repay.length ? `<div class="card" style="margin-top:14px"><h3>Erhaltene Rückzahlungen <small>zählen nicht als Einnahme</small></h3><div class="list">${D.repay.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(r => `<div class="item" onclick="repaySheet('${r.pid}','${r.id}')"><div class="emo">${r.via === "PayPal" ? "🅿️" : r.via === "Bar" ? "💵" : "🏦"}</div><div class="meta"><div class="n">${esc(personName(r.pid))}</div><div class="s">${new Date(r.date + "T12:00").toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"2-digit"})} · ${esc(r.via || "")}${r.note ? " · " + esc(r.note) : ""}</div></div><div class="a num" style="color:var(--free)">+${fmt(r.amount)}</div></div>`).join("")}</div></div>` : ""}
+  </div>`;
+  animate(total);
+}
+function repaySheet(pid, rid){
+  const r = rid ? D.repay.find(x => x.id === rid) : null, e = debtTotals().find(x => x.pid === pid), open = Math.max(0, e?.open || 0);
+  let via = r?.via || "PayPal";
+  openSheet(`<h2>${r ? "Rückzahlung bearbeiten" : "Zahlung von " + esc(personName(pid))}</h2>
+    ${r ? "" : `<p class="hint" style="margin-top:-8px">Offen: <b>${fmt(open)}</b> · wird mit der ältesten Auslage verrechnet</p>`}
+    <div class="field"><input class="inp amount num" id="rAmt" inputmode="decimal" placeholder="0,00 €" value="${amtStr((r ? r.amount : open).toFixed(2))}"></div>
+    <div class="field"><label>Über</label><div class="chips" id="rVia">${["PayPal", "Überweisung", "Bar"].map(v => `<button class="chip ${v === via ? "on" : ""}" data-id="${v}">${v}</button>`).join("")}</div></div>
+    <div class="two"><div class="field"><label>Datum</label><input class="inp" type="date" id="rDate" value="${r ? r.date : todayISO()}"></div><div class="field"><label>Notiz</label><input class="inp" id="rNote" value="${esc(r?.note || "")}" placeholder="optional" maxlength="60"></div></div>
+    <p class="hint">Rückzahlungen zählen nicht als Einnahme – sie gleichen nur die Auslage aus.</p>
+    <button class="btn" id="rOk">${r ? "Speichern" : "Verbuchen"}</button>${r ? '<button class="btn del" id="rDel">Löschen</button>' : ""}`);
+  chipPick("#rVia", () => { via = $("#rVia .chip.on")?.dataset.id || "PayPal"; });
+  if (!r) setTimeout(() => $("#rAmt").select(), 350);
+  $("#rOk").onclick = async ev => {
+    const a = parseAmt($("#rAmt").value); if (a <= 0) return shakeEl($("#rAmt"));
+    const obj = {id: r?.id || uid(), pid, amount: a, via, date: $("#rDate").value || todayISO(), note: $("#rNote").value.trim()};
+    if (r) D.repay = D.repay.map(x => x.id === r.id ? obj : x); else D.repay.push(obj);
+    await persist(); closeSheet(); celebrate(ev, 0.7);
+    const left = debtTotals().find(x => x.pid === pid)?.open || 0;
+    toast(left > 0.004 ? `✅ Verbucht · noch ${fmt(left)} offen` : `🎉 ${personName(pid)} hat alles beglichen`); render();
+  };
+  if (r) confirmBtn($("#rDel"), "Wirklich löschen? Nochmal tippen", async () => { D.repay = D.repay.filter(x => x.id !== r.id); await persist(); closeSheet(); toast("🗑️ Gelöscht"); render(); });
+}
+function editPerson(pid){
+  const p = D.people.find(x => x.id === pid), used = D.tx.some(t => t.split?.shares?.some(s => s.pid === pid)) || D.repay.some(r => r.pid === pid);
+  openSheet(`<h2>Person</h2><div class="field"><label>Name</label><input class="inp" id="pnName" value="${esc(p?.name || personName(pid))}" maxlength="30"></div>
+    <button class="btn" id="pnOk">Speichern</button>${used ? `<p class="hint">Hat noch Auslagen oder Rückzahlungen – deshalb nicht löschbar.</p>` : `<button class="btn del" id="pnDel">Löschen</button>`}`);
+  $("#pnOk").onclick = async () => { const n = $("#pnName").value.trim(); if (!n) return shakeEl($("#pnName")); if (p) p.name = n; else D.people.push({id: pid, name: n}); await persist(); closeSheet(); render(); };
+  if (!used) confirmBtn($("#pnDel"), "Wirklich löschen? Nochmal tippen", async () => { D.people = D.people.filter(x => x.id !== pid); await persist(); closeSheet(); render(); });
 }
 
 /* Jahresübersicht */
 function realSalary(m){ return (D.incomes[salSource(m)] || []).filter(isSalary).reduce((a, x) => a + (x.amount || 0), 0); }
 function renderYear(){
-  const curY = +CUR().slice(0,4); YEAR = YEAR || curY;
-  const years = [...new Set([...Object.keys(D.incomes), ...D.fixed.map(f => f.from), ...D.tx.map(t => t.date.slice(0,7))].filter(Boolean).map(m => +m.slice(0,4)))];
+  const curY = +CURP().slice(0,4); YEAR = YEAR || curY;
+  /* Jahre mit echten Daten – ein Gehalt, das für den Folgemonat zählt, gehört ins Folgejahr (z. B. Dez. 2025 → Jan. 2026) */
+  const years = [...new Set([...Object.entries(D.incomes).flatMap(([m, l]) => (l || []).map(x => isSalary(x) ? salTarget(m) : m)), ...D.tx.map(t => periodYm(t.date))].filter(Boolean).map(m => +m.slice(0,4)))];
   const yMin = Math.min(curY, ...years), yMax = Math.max(curY + 1, ...years);
   const months = Array.from({length:12}, (_, i) => `${YEAR}-${pad2(i+1)}`);
-  const upto = YEAR < curY ? 12 : YEAR === curY ? +CUR().slice(5) : 0;
+  const upto = YEAR < curY ? 12 : YEAR === curY ? +CURP().slice(5) : 0;
   const data = months.map((m, i) => ({m, i, s: summary(m), sal: realSalary(m), past: i < upto}));
   const got = data.filter(d => d.past && d.sal > 0);
   const salSum = got.reduce((a, d) => a + d.sal, 0), avg = got.length ? salSum / got.length : 0;
@@ -1062,7 +1312,7 @@ function renderYear(){
     <div class="card"><h3>Gehalt pro Monat <small>Strich = Fixkosten gesamt</small></h3>
       <div class="ychart" style="height:${H}px">${data.map(d => { const v = d.past ? d.sal : d.s.salary, h = Math.round(v / max * H), fh = Math.round(d.s.fixTotal / max * H), sel = d.m === SEL;
         return `<button class="ycol ${sel ? "sel" : ""}" onclick="SEL='${d.m}';go('home')" aria-label="${ymLabel(d.m)}: Gehalt ${fmt(v)}, Fixkosten ${fmt(d.s.fixTotal)}" title="${ymLabel(d.m)} – Gehalt ${fmt(v)}${d.past ? "" : " (geschätzt)"} · Fix ${fmt(d.s.fixTotal)}"><i class="ybar" style="height:${h}px;${d.past ? "" : "opacity:.35"}"></i><i class="yfix" style="bottom:${fh}px"></i></button>`; }).join("")}</div>
-      <div class="ylbl">${data.map(d => `<span class="${d.m === CUR() ? "now" : ""}">${MONTHS[d.i][0]}</span>`).join("")}</div>
+      <div class="ylbl">${data.map(d => `<span class="${d.m === CURP() ? "now" : ""}">${MONTHS[d.i][0]}</span>`).join("")}</div>
     </div>
     ${upto ? `<div class="card"><h3>Bilanz ${YEAR} <small>${upto === 12 ? "ganzes Jahr" : "Jan – " + MONTHS[upto-1].slice(0,3) + "."}</small></h3><div class="flow">
       <div class="lg">Gehalt<span class="v num" style="color:var(--free)">+${fmt(salSum)}</span></div>
@@ -1072,12 +1322,11 @@ function renderYear(){
       ${sum("sav") > 0 ? `<div class="lg"><i style="background:var(--save)"></i>Gespart<span class="v num">−${fmt(sum("sav"))}</span></div>` : ""}
       ${sum("vari") > 0 ? `<div class="lg" style="color:var(--muted)">Alltag (erfasst, optional)<span class="v num">−${fmt(sum("vari"))}</span></div>` : ""}
       <div class="lg total"><b>Übrig</b><span class="v num" style="color:${sum("free") >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(salSum + sum("other") - sum("fix") - sum("loans") - sum("sav") - sum("vari"))}</span></div>
-      ${Math.abs(sum("interest")) > 0.004 ? `<div class="lg info">📈 Zinsen erhalten ${YEAR} <small>· nicht eingerechnet</small><span class="v num">+${fmt(sum("interest"))}</span></div>` : ""}
     </div><p class="hint" style="margin:10px 0 0">Fixkosten inkl. Kredite & Sparen fürs ganze Jahr ${YEAR}: <b>${fmt(fixYear, true)}</b></p></div>` : ""}
     <button class="btn sec" style="margin-bottom:14px" onclick="startPDF()">📄 Kontoauszüge (PDF) importieren</button>
     <div class="card"><h3>Monate <small>tippen für Details</small></h3>
       <div class="ytab"><span>Monat</span><span>Eingang</span><span>Fix</span><span>Frei</span>
-      ${data.filter(d => upto ? d.past : true).reverse().map(d => `<button class="ytrow" onclick="${d.m < CUR() ? `openReview('${d.m}')` : `SEL='${d.m}';go('home')`}"><span>${MONTHS[d.i].slice(0,3)}.${d.s.est ? " *" : ""} ›</span><span class="num">${fmt(d.s.income, true)}</span><span class="num">${fmt(d.s.fixTotal, true)}</span><b class="num" style="color:${d.s.freeFix >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(d.s.freeFix, true)}</b></button>`).join("")}</div>
+      ${data.filter(d => upto ? d.past : true).reverse().map(d => `<button class="ytrow" onclick="${d.m < CURP() ? `openReview('${d.m}')` : `SEL='${d.m}';go('home')`}"><span>${MONTHS[d.i].slice(0,3)}.${d.s.est ? " *" : ""} ›</span><span class="num">${fmt(d.s.income, true)}</span><span class="num">${fmt(d.s.fixTotal, true)}</span><b class="num" style="color:${d.s.freeFix >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(d.s.freeFix, true)}</b></button>`).join("")}</div>
       ${data.some(d => d.s.est && (upto ? d.past : true)) ? `<p class="hint" style="margin:8px 0 0">* Gehalt geschätzt (noch nicht eingetragen)</p>` : ""}
     </div>
   </div>`;
@@ -1087,7 +1336,7 @@ function renderYear(){
 /* Monatsrückblick */
 function openReview(m){ REVIEW = m; go("review"); }
 function renderReview(){
-  const M = REVIEW || addM(CUR(), -1), P = addM(M, -1), N = addM(M, 1);
+  const M = REVIEW || addM(CURP(), -1), P = addM(M, -1), N = addM(M, 1);
   const s = summary(M), p = summary(P), y = M.slice(0,4);
   const dFree = s.free - p.free, dSal = s.salary - p.salary, dFixQ = pct(s.fixTotal, s.income) - pct(p.fixTotal, p.income);
   const ins = [];
@@ -1097,7 +1346,6 @@ function renderReview(){
     ins.push([dSal > 0 ? "up" : "down", dSal > 0 ? "var(--free)" : "var(--danger)", `Gehalt <b>${fmt(Math.abs(dSal))} ${dSal > 0 ? "höher" : "niedriger"}</b> als im ${ymLabel(P, true)}.${rank > 0 && rank <= 3 && yearSal.length > 3 ? ` ${["Höchster", "Zweithöchster", "Dritthöchster"][rank-1]} Monat ${y}.` : ""}`]);
   }
   if (s.other > 0) ins.push(["plus", "var(--free)", `Sonstige Eingänge: <b>${fmt(s.other)}</b> (${(D.incomes[M] || []).filter(x => x.kind === "sonstig").map(x => esc(x.name)).join(", ")}).`]);
-  if (Math.abs(s.interest) > 0.004) ins.push(["up", "var(--free)", `Zinsen vom Tagesgeld: <b>${fmt(s.interest)}</b> netto (nicht als Einnahme gezählt).`]);
   const big = s.perCatFix.filter(g => !g.c.saving)[0];
   if (big) ins.push(["house", "var(--orange2)", `Größter Fixposten: <b>${esc(big.c.name)}</b> mit ${fmt(big.sum, true)} (${pct(big.sum, s.fixTotal)} % der Fixkosten).`]);
   const prevNames = new Map(activeFixed(P).map(f => [f.name, f])), curNames = new Map(s.fixed.map(f => [f.name, f]));
@@ -1110,7 +1358,7 @@ function renderReview(){
   const tile = (lbl, val, sub, col) => `<div class="rtile"><span>${lbl}</span><b class="num">${val}</b><small style="color:${col || "var(--faint)"}">${sub}</small></div>`;
   const diffTxt = (v, unit = "€") => Math.abs(v) < 0.5 ? "unverändert" : (v > 0 ? "+" : "−") + (unit === "€" ? fmt(Math.abs(v)) : Math.abs(v) + " Punkte") + ` ggü. ${ymLabel(P, true)}.`;
   $("#view").innerHTML = `<div class="view">
-    <div class="hint" style="margin:0 0 10px">Abgeschlossen am ${dim(M)}.${M.slice(5)}.${M.slice(0,4)}</div>
+    <div class="hint" style="margin:0 0 10px">Gehaltsmonat ${periodLabel(M)}${M.slice(0,4)} · abgeschlossen</div>
     <div class="card hero ${s.free >= 0 ? "green" : ""}">
       <div class="lbl">${ymLabel(M)} · am Monatsende übrig</div>
       <div class="big num" id="heroNum">${fmt(0)}</div>
@@ -1130,21 +1378,25 @@ function renderReview(){
       ${s.sav > 0 ? `<div class="lg"><i style="background:var(--save)"></i>Sparen<span class="v num">−${fmt(s.sav)}</span></div>` : ""}
       ${s.vari > 0 ? `<div class="lg" style="color:var(--muted)">Alltag (${s.tx.length} Einträge, optional)<span class="v num">−${fmt(s.vari)}</span></div>` : ""}
       <div class="lg total"><b>Übrig</b><span class="v num" style="color:${s.free >= 0 ? "var(--free)" : "var(--danger)"}">${fmt(s.free)}</span></div>
-      ${Math.abs(s.interest) > 0.004 ? `<div class="lg info">📈 Zinsen erhalten <small>· nicht eingerechnet</small><span class="v num">+${fmt(s.interest)}</span></div>` : ""}
     </div></div>
     ${ins.length ? `<div class="card"><h3>Aufgefallen</h3><div class="ins">${ins.slice(0, 7).map(([ic, col, txt]) => `<div><span style="color:${col};background:color-mix(in srgb, ${col} 16%, transparent)">${ICON[ic]}</span><p>${txt}</p></div>`).join("")}</div></div>` : ""}
     <div class="card opt"><h3>Ausblick ${ymLabel(N)}</h3><p class="hint" style="margin:0;color:var(--text2)">Fixkosten gesamt <b style="color:var(--text)">${fmt(n.fixTotal, true)}</b>${Math.abs(n.fixTotal - s.fixTotal) > 0.5 ? ` (${n.fixTotal > s.fixTotal ? "+" : "−"}${fmt(Math.abs(n.fixTotal - s.fixTotal), true)})` : ""}. Bei einem Gehalt wie im ${ymLabel(M, true)}. bleiben dir rund <b style="color:var(--free)">${fmt(nextFree, true)}</b> frei.</p></div>
-    <button class="btn" onclick="SEL='${N > CUR() ? CUR() : N}';go('home')">Weiter zum ${ymLabel(N > CUR() ? CUR() : N, true)}.</button>
+    <button class="btn" onclick="SEL='${N > CURP() ? CURP() : N}';go('home')">Weiter zum ${ymLabel(N > CURP() ? CURP() : N, true)}.</button>
   </div>`;
   animate(s.free);
 }
 
 /* Fixkosten & Kredite */
+function partsHTML(x){
+  if (!x.parts?.length) return "";
+  const sum = x.parts.reduce((a, p) => a + p.amount, 0), rest = r2(x.amount - sum);
+  return `<div class="parts" style="margin:6px 0 0">${x.parts.map(p => `<div><span>${esc(p.name)}</span><b class="num">${fmt(p.amount)} · ${pct(p.amount, x.amount)} %</b></div>`).join("")}${rest > 0.004 ? `<div><span>Sonstiges</span><b class="num">${fmt(rest)}</b></div>` : ""}</div>`;
+}
 function fixRow(x){
   const iv = INTERVALS[x.interval] || INTERVALS.monthly;
   const when = x.day ? ` · am ${x.day}.${x.interval !== "monthly" ? " " + MONTHS[(x.month||1)-1].slice(0,3) + "." : ""}` : "";
   const ver = x.from > (D.fixed.filter(f => f.name === x.name).map(f => f.from).sort()[0] || x.from) ? `<span class="tag">seit ${ymLabel(x.from, true)}.</span>` : "";
-  return `<div class="item" data-key="fix:${x.id}" onclick="editFixed('${x.id}')"><div class="emo">${cat(x.cat).emoji}</div><div class="meta"><div class="n">${esc(x.name)}${ver}</div><div class="s">${iv.label}${when}${x.until ? " · endet " + ymLabel(x.until, true) + "." : ""}${x.note ? " · " + esc(x.note) : ""}</div></div><div class="a num">${fmt(x.amount)}${x.interval !== "monthly" ? `<small>${fmt(monthlyOf(x))} / Monat</small>` : ""}</div></div>`;
+  return `<div class="item" data-key="fix:${x.id}" onclick="editFixed('${x.id}')"><div class="emo">${cat(x.cat).emoji}</div><div class="meta"><div class="n">${esc(x.name)}${ver}</div><div class="s">${iv.label}${when}${x.until ? " · endet " + ymLabel(x.until, true) + "." : ""}${x.note ? " · " + esc(x.note) : ""}</div>${partsHTML(x)}</div><div class="a num">${fmt(x.amount)}${x.interval !== "monthly" ? `<small>${fmt(monthlyOf(x))} / Monat</small>` : ""}</div></div>`;
 }
 function loanCard(l){
   const c = loanCalc(l, SEL), p = loanPlan(l), bal = p.bal;
@@ -1174,6 +1426,160 @@ function renderFix(){
   animate(0);
 }
 
+/* ---------- Jahres-Wrapped ---------- */
+function yearHasData(y){
+  const Y = String(y);
+  return Object.entries(D?.incomes || {}).some(([m, l]) => (l || []).some(x => (isSalary(x) ? salTarget(m) : m).startsWith(Y))) || (D?.tx || []).some(t => periodYm(t.date).startsWith(Y));
+}
+let WR = [], WI = 0;
+function wrappedSlides(y){
+  const last = CURP(), months = Array.from({length: 12}, (_, i) => `${y}-${pad2(i + 1)}`).filter(m => m <= last && monthHasData(m));
+  if (!months.length) return [];
+  const S = months.map(m => ({m, s: summary(m)})), sum = k => S.reduce((a, x) => a + (x.s[k] || 0), 0);
+  const salary = months.reduce((a, m) => a + realSalary(m), 0), other = sum("other"), income = salary + other;
+  const fixAll = sum("fix") + sum("loans") + sum("savFix"), vari = sum("vari"), sav = sum("sav"), left = sum("free");
+  const cats = {}; S.forEach(x => x.s.perCatTx.forEach(g => { if (!g.c.saving){ const c = cats[g.c.id] || (cats[g.c.id] = {c: g.c, sum: 0, n: 0}); c.sum += g.sum; c.n += g.n; } }));
+  const topCats = Object.values(cats).sort((a, b) => b.sum - a.sum).slice(0, 3);
+  const maxM = S.slice().sort((a, b) => b.s.vari - a.s.vari)[0], avgV = vari / months.length;
+  const tx = S.flatMap(x => x.s.tx), mer = {};
+  tx.forEach(t => { const k = merchantKey(t.name); if (!k) return; const e = mer[k] || (mer[k] = {name: t.name, n: 0, sum: 0}); e.n++; e.sum += t.amount; });
+  const topMer = Object.values(mer).sort((a, b) => b.n - a.n || b.sum - a.sum)[0];
+  const lent = tx.filter(t => t.split).reduce((a, t) => a + t.split.total - t.amount, 0), back = D.repay.filter(r => r.date.startsWith(String(y))).reduce((a, r) => a + r.amount, 0);
+  const abo = months.reduce((a, m) => a + activeFixed(m).filter(isAbo).reduce((b, f) => b + monthlyOf(f), 0), 0);
+  const charge = tx.filter(t => t.cat === "laden"), fuel = tx.filter(t => t.cat === "tanken");
+  const parts = {}; months.forEach(m => activeFixed(m).forEach(f => (f.parts || []).forEach(p => { parts[p.name] = (parts[p.name] || 0) + p.amount * (INTERVALS[f.interval]?.f ?? 1); })));
+  const topPart = Object.entries(parts).sort((a, b) => b[1] - a[1])[0];
+  const salM = months.map(m => ({m, v: realSalary(m)})).filter(x => x.v > 0).sort((a, b) => b.v - a.v)[0];
+  const plus = S.filter(x => x.s.free >= 0).length;
+  const quote = income > 0 ? Math.round((sav + Math.max(0, left)) / income * 100) : 0;
+  const W = [];
+  W.push({bg: "linear-gradient(160deg,#FF8A2B,#B83A06 70%,#3A1405)", h: `<div class="wk">Dein Budget-Jahr</div><div class="wh">${y}</div><div class="wp">${months.length} ${months.length === 1 ? "Monat" : "Monate"} mit Gehalt, Fixkosten und ${tx.length} Ausgaben. Tippe rechts für weiter.</div>`});
+  if (income) W.push({bg: "linear-gradient(160deg,#2FC08F,#14704F)", h: `<div class="wk">Eingenommen</div><div class="wh num">${fmt(income, true)}</div><div class="wp">${fmt(salary, true)} Gehalt${other > 0.5 ? ` und ${fmt(other, true)} sonstige Eingänge (eBay, Geschenke …)` : ""}.${salM ? `<br>Stärkster Gehaltsmonat: <b>${ymLabel(salM.m)}</b> mit ${fmt(salM.v, true)}.` : ""}</div>`});
+  W.push({bg: "linear-gradient(160deg,#3A2418,#120A06)", h: `<div class="wk">Ausgegeben</div><div class="wh num">${fmt(fixAll + vari + sum("savTx"), true)}</div><div class="wp">${fmt(fixAll, true)} Fixkosten (inkl. Kredite & Sparen) und ${fmt(vari, true)} variabel.${income ? `<br>Übrig: <b>${fmt(left, true)}</b>${sav > 0.5 ? ` – plus ${fmt(sav, true)} bewusst gespart` : ""}.` : ""}</div>`});
+  if (income) W.push({bg: "linear-gradient(160deg,#4F8CFF,#1E3F99)", h: `<div class="wk">Spar- & Restquote</div><div class="wh">${quote} %</div><div class="wp">So viel von deinem Eingang ist gespart oder übrig geblieben. ${plus}/${months.length} Monate im Plus.</div>`});
+  if (topCats.length) W.push({bg: "linear-gradient(160deg,#B157E0,#4A1A70)", h: `<div class="wk">Deine Top-Kategorien</div><ol>${topCats.map(c => `<li>${c.c.emoji} ${esc(c.c.name)} · <b>${fmt(c.sum, true)}</b></li>`).join("")}</ol><div class="wp" style="margin-top:14px">Platz 1 macht ${pct(topCats[0].sum, vari)} % deiner variablen Kosten aus.</div>`});
+  if (maxM && maxM.s.vari > 0 && months.length > 1) W.push({bg: "linear-gradient(160deg,#FF5A8A,#8A1A45)", h: `<div class="wk">Teuerster Monat</div><div class="wh">${MONTHS[+maxM.m.slice(5) - 1]}</div><div class="wp">${fmt(maxM.s.vari, true)} variable Ausgaben – im Schnitt waren es ${fmt(avgV, true)}.</div>`});
+  if (topMer && topMer.n >= 2) W.push({bg: "linear-gradient(160deg,#F2A900,#8A5A00)", h: `<div class="wk">Lieblingsort</div><div class="wh" style="font-size:clamp(34px,11vw,56px)">${esc(topMer.name)}</div><div class="wp">${topMer.n}× bezahlt, zusammen ${fmt(topMer.sum, true)}.</div>`});
+  if (lent > 0.5) W.push({bg: "linear-gradient(160deg,#22C3E6,#0B4A85)", h: `<div class="wk">Für andere ausgelegt</div><div class="wh num">${fmt(lent, true)}</div><div class="wp">${fmt(back, true)} kamen ${y} zurück.${lent - back > 0.5 ? ` Noch offen: ${fmt(Math.max(0, debtTotals().reduce((a, e) => a + Math.max(0, e.open), 0)), true)}.` : " Alles beglichen – stark!"}</div>`});
+  if (abo > 0.5) W.push({bg: "linear-gradient(160deg,#7B2CF0,#2A0C63)", h: `<div class="wk">Abos</div><div class="wh num">${fmt(abo, true)}</div><div class="wp">Das sind ${fmt(abo / (months.length * 30.4), false)} pro Tag. Im Abo-Radar unter „Planen“ rechnest du durch, was eine Kündigung bringt.</div>`});
+  if (topPart) W.push({bg: "linear-gradient(160deg,#A0522D,#3A1A0A)", h: `<div class="wk">Größter Unterposten</div><div class="wh" style="font-size:clamp(34px,11vw,56px)">${esc(topPart[0])}</div><div class="wp">hat dich ${y} <b>${fmt(topPart[1], true)}</b> gekostet.</div>`});
+  if (charge.length || fuel.length) W.push({bg: "linear-gradient(160deg,#8BC34A,#2E5A10)", h: `<div class="wk">Unterwegs</div><div class="wh num">${fmt(charge.reduce((a, t) => a + t.amount, 0), true)}</div><div class="wp">${charge.length ? `für ${charge.length}× Laden des E-Autos` : "kein Laden erfasst"}${fuel.length ? ` · dazu ${fmt(fuel.reduce((a, t) => a + t.amount, 0), true)} für ${fuel.length}× Tanken` : ""}.</div>`});
+  W.push({bg: "linear-gradient(160deg,#FF8A2B,#B83A06 70%,#3A1405)", h: `<div class="wk">Fazit ${y}</div><div class="wh">${plus}/${months.length}</div><div class="wp">Monate im Plus. ${plus === months.length ? "Jeden Monat – Wahnsinn!" : plus >= months.length / 2 ? "Mehr als die Hälfte – weiter so!" : "Da geht nächstes Jahr noch was."}<br>Auf ein starkes ${y + 1}! 🎉</div><div class="wsmall">Alle Zahlen aus deinen Einträgen · Gehaltsmonate ${ymLabel(months[0], true)}.–${ymLabel(months[months.length - 1], true)}.</div>`});
+  return W;
+}
+function openWrapped(y){
+  WR = wrappedSlides(y); WI = 0;
+  if (!WR.length) return toast(`Für ${y} gibt es noch keine Daten`);
+  $("#wrapped").classList.add("on"); lockBody(); drawWrapped();
+}
+function closeWrapped(){ $("#wrapped").classList.remove("on"); if (!$("#sheet").classList.contains("on")) unlockBody(); }
+function drawWrapped(){
+  const w = WR[WI];
+  $("#wrapped").style.background = w.bg;
+  $("#wrapped").innerHTML = `<div class="wbar">${WR.map((_, i) => `<i class="${i <= WI ? "on" : ""}"></i>`).join("")}</div><button class="wx" aria-label="Schließen">×</button><div class="ws">${w.h}</div>`;
+}
+$("#wrapped").addEventListener("click", e => {
+  if (e.target.closest(".wx")) return closeWrapped();
+  if (e.clientX < innerWidth / 3){ if (WI > 0){ WI--; drawWrapped(); } }
+  else if (WI < WR.length - 1){ WI++; drawWrapped(); }
+  else closeWrapped();
+});
+document.addEventListener("keydown", e => { if (!$("#wrapped").classList.contains("on")) return; if (e.key === "Escape") closeWrapped(); if (e.key === "ArrowRight" && WI < WR.length - 1){ WI++; drawWrapped(); } if (e.key === "ArrowLeft" && WI > 0){ WI--; drawWrapped(); } });
+
+/* ---------- Planen ---------- */
+const ABO_OFF = new Set();   // „Was wäre wenn“ – nur zum Durchrechnen, wird nicht gespeichert
+function calendarItems(ym){
+  const p = periodOf(ym), out = [];
+  const inPeriod = (f, day, interval, month) => {
+    for (const base of [p.s, p.e]){
+      const y = base.getFullYear(), m = base.getMonth(), d = new Date(y, m, Math.min(day, new Date(y, m + 1, 0).getDate()));
+      const iso = isoD(d); if (iso < p.start || iso > p.end) continue;
+      const step = INTERVALS[interval]?.step ?? 1;
+      if (step > 1 && ((((m - ((month || 1) - 1)) % step) + step) % step) !== 0) continue;
+      return d;
+    }
+    return null;
+  };
+  activeFixed(ym).forEach(f => { if (!f.day) return; const d = inPeriod(f, f.day, f.interval, f.month); if (d) out.push({d, name: f.name, amount: f.amount, em: cat(f.cat).emoji, open: `editFixed('${f.id}')`}); });
+  D.loans.filter(l => loanCalc(l, ym).pay > 0 && l.day).forEach(l => { const d = inPeriod(l, l.day, "monthly"); if (d) out.push({d, name: l.name, amount: loanCalc(l, ym).pay, em: "🏦", open: `editLoan('${l.id}')`}); });
+  return out.sort((a, b) => a.d - b.d);
+}
+const isAbo = f => f.cat === "abo" || keywordCategory(f.name) === "abo";
+function renderPlan(){
+  const ym = CURP(), s = summary(ym), db = dayBudget(ym, s);
+  const debt = debtTotals().reduce((a, e) => a + Math.max(0, e.open), 0);
+  const y = +ym.slice(0, 4), wy = new Date().getMonth() === 11 ? y : (yearHasData(y) && new Date().getMonth() > 0 ? y : y - 1);
+  const cal = calendarItems(ym), noDay = activeFixed(ym).filter(f => !f.day && (f.interval || "monthly") === "monthly");
+  const today = todayISO();
+  const abos = activeFixed(ym).filter(isAbo), aboY = abos.reduce((a, f) => a + monthlyOf(f) * 12, 0), saved = abos.filter(f => ABO_OFF.has(f.id)).reduce((a, f) => a + monthlyOf(f) * 12, 0);
+  const res = activeFixed(ym).filter(f => (f.interval || "monthly") !== "monthly").map(f => {
+    const step = INTERVALS[f.interval].step, nd = nextDue({...f, day: f.day || 1}), months = nd ? Math.max(0, ymDiff(ymOf(new Date()), ymOf(nd))) : 0;
+    const have = Math.max(0, (step - months) * monthlyOf(f));
+    return {f, nd, perM: monthlyOf(f), have: Math.min(f.amount, have)};
+  }).sort((a, b) => (a.nd || 0) - (b.nd || 0));
+  const past = [1, 2, 3].map(i => addM(ym, -i)).filter(monthHasData).map(m => summary(m).free).filter(v => v > 0);
+  const avgFree = past.length ? past.reduce((a, v) => a + v, 0) / past.length : Math.max(0, s.freeFix - s.vari);
+  const wishes = D.wishes.slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || a.price - b.price);
+  $("#view").innerHTML = `<div class="view">
+    <div class="ptiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <button class="ptile hi" onclick="openWrapped(${wy})"><span class="te">🎁</span><b>${wy} Wrapped</b><span>Dein Jahr als Story</span></button>
+      <button class="ptile" onclick="YEAR=${y};go('year')"><span class="te">📊</span><b>Jahr ${y}</b><span>Gehalt, Bilanz, Monate</span></button>
+      <button class="ptile" onclick="go('debts')"><span class="te">🤝</span><b>Schulden</b><span>${debt > 0.004 ? `<b style="color:var(--free);font-size:13px">${fmt(debt)}</b> offen` : "Auslagen & Rückzahlungen"}</span></button>
+      <button class="ptile" onclick="go('goals')"><span class="te">🎯</span><b>Sparziele</b><span>${D.goals.length ? D.goals.length + " " + (D.goals.length === 1 ? "Ziel" : "Ziele") : "Wofür sparst du?"}</span></button>
+    </div>
+    <div class="card"><h3>Fixkosten-Kalender <small>${periodLabel(ym)}</small></h3>
+      <div class="list">${cal.map(c => { const iso = isoD(c.d), done = iso < today, isT = iso === today;
+        return `<div class="item calrow ${done ? "done" : ""}" onclick="${c.open}"><div class="cd"><b>${c.d.getDate()}.</b><span>${c.d.toLocaleDateString("de-DE", {month:"short"}).replace(".", "")}</span></div><div class="meta"><div class="n">${c.em} ${esc(c.name)}</div><div class="s">${done ? "abgebucht" : isT ? "heute" : "in " + daysUntil(c.d) + " " + (daysUntil(c.d) === 1 ? "Tag" : "Tagen")}</div></div><div class="a num">${fmt(c.amount)}</div></div>`; }).join("") || '<div class="empty" style="padding:10px">Trag bei deinen Fixkosten den Abbuchungstag ein, dann erscheinen sie hier.</div>'}</div>
+      ${noDay.length ? `<p class="hint" style="margin:8px 0 0">Ohne Abbuchungstag: ${noDay.map(f => esc(f.name)).join(", ")}</p>` : ""}</div>
+    <div class="card"><h3>Abo-Radar <small class="num">${fmt(aboY, true)} / Jahr</small></h3>
+      ${abos.length ? `<p class="hint" style="margin:-4px 0 6px">Was wäre wenn … Schalter aus = gekündigt (nur zum Durchrechnen)</p>
+      <div class="list">${abos.sort((a, b) => monthlyOf(b) - monthlyOf(a)).map(f => `<div class="item" style="cursor:default"><div class="emo">${cat(f.cat).emoji}</div><div class="meta"><div class="n ${ABO_OFF.has(f.id) ? "strike" : ""}">${esc(f.name)}</div><div class="s">${fmt(monthlyOf(f))} / Monat · ${fmt(monthlyOf(f) * 12)} / Jahr</div></div><button class="tgl ${ABO_OFF.has(f.id) ? "" : "on"}" onclick="ABO_OFF.has('${f.id}') ? ABO_OFF.delete('${f.id}') : ABO_OFF.add('${f.id}'); render()" aria-label="${esc(f.name)} behalten"></button></div>`).join("")}</div>
+      ${saved ? `<div class="preview" style="margin:10px 0 0">Gekündigt würdest du <b style="color:var(--free)">${fmt(saved)} im Jahr</b> sparen – das sind ${fmt(saved / 12)} im Monat.</div>` : ""}`
+      : `<p class="hint" style="margin:0">Keine Abos gefunden. Fixkosten in der Kategorie „Abos & Medien“ (oder Netflix, Spotify, PS Plus …) erscheinen hier.</p>`}</div>
+    <div class="card"><h3>Rücklagen <small class="num">${fmt(res.reduce((a, r) => a + r.perM, 0))} / Monat</small></h3>
+      ${res.length ? `<p class="hint" style="margin:-4px 0 6px">Jährliche, halb- und vierteljährliche Kosten – monatlich zurücklegen, dann tut die Abbuchung nicht weh. Sind in „Frei nach Fixkosten“ schon anteilig eingerechnet.</p>
+      <div class="list">${res.map(r => `<div class="item" onclick="editFixed('${r.f.id}')"><div class="emo">${cat(r.f.cat).emoji}</div><div class="meta"><div class="n">${esc(r.f.name)}</div><div class="s">${fmt(r.f.amount)} ${INTERVALS[r.f.interval].label}${r.nd ? " · fällig " + r.nd.toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"2-digit"}) : ""}</div><div class="track" style="height:6px;margin-top:6px"><div class="fill" data-w="${r.f.amount ? Math.round(r.have / r.f.amount * 100) : 0}"></div></div></div><div class="a num">${fmt(r.perM)}<small>/ Monat</small></div></div>`).join("")}</div>`
+      : `<p class="hint" style="margin:0">Lege jährliche Kosten (z. B. Kfz-Versicherung) als Fixkosten mit Turnus „jährlich“ an – hier siehst du, was du monatlich dafür zurücklegen solltest.</p>`}</div>
+    <div class="card"><h3>Wunschliste <small><a href="#" onclick="editWish();return false">＋ Wunsch</a></small></h3>
+      ${wishes.length ? `<div class="list">${wishes.map(w => { const now = db && w.price <= db.free - 100, m = avgFree > 0 ? Math.ceil(w.price / avgFree) : null;
+        return `<div class="item ${w.done ? "done" : ""}" onclick="editWish('${w.id}')"><div class="emo">${w.done ? "✅" : "⭐"}</div><div class="meta"><div class="n">${esc(w.name)}</div><div class="s">${w.done ? "gekauft" : now ? '<span style="color:var(--free)">passt jetzt ins Budget</span>' : m ? `bei deinem Schnitt in ca. ${m} ${m === 1 ? "Monat" : "Monaten"} drin` : "erst wieder Luft schaffen"}</div></div><div class="a num">${fmt(w.price)}</div></div>`; }).join("")}</div>
+      <p class="hint" style="margin:8px 0 0">„Passt jetzt“ = es bleiben bis zum Gehalt noch mindestens 100 € übrig.</p>`
+      : `<p class="hint" style="margin:0">Parke geplante Käufe mit Preis – ich zeige dir, ab wann sie ins Budget passen.</p>`}</div>
+    <div class="card"><h3>Daten</h3>
+      <div class="set" onclick="exportCSV()"><div class="ic">📊</div>Als Tabelle exportieren (CSV für Excel)<span class="r">›</span></div>
+      <div class="set" onclick="exportFile()"><div class="ic">📤</div>Verschlüsseltes Backup<span class="r">›</span></div></div>
+  </div>`;
+  animate(0);
+}
+function editWish(id){
+  const w = id ? D.wishes.find(x => x.id === id) : {};
+  openSheet(`<h2>${id ? "Wunsch bearbeiten" : "Neuer Wunsch"}</h2>
+    <div class="field"><input class="inp amount num" id="wPrice" inputmode="decimal" placeholder="0,00 €" value="${amtStr(w.price)}"></div>
+    <div class="field"><label>Was?</label><input class="inp" id="wName" value="${esc(w.name)}" placeholder="z. B. neues Spiel, Parfum, Deko" maxlength="50"></div>
+    <button class="btn" id="wOk">Speichern</button>
+    ${id && !w.done ? `<button class="btn sec" id="wBuy">✅ Gekauft – als Ausgabe erfassen</button>` : ""}${id ? '<button class="btn del" id="wDel">Löschen</button>' : ""}`);
+  if (!id) setTimeout(() => $("#wPrice").focus(), 350);
+  $("#wOk").onclick = async () => { const price = parseAmt($("#wPrice").value), name = $("#wName").value.trim(); if (!price) return shakeEl($("#wPrice")); if (!name) return shakeEl($("#wName"));
+    if (id) D.wishes = D.wishes.map(x => x.id === id ? {...x, price, name} : x); else D.wishes.push({id: uid(), name, price, done: false});
+    await persist(); closeSheet(); toast("⭐ Auf der Wunschliste"); if (current !== "plan") go("plan"); else render(); };
+  if (id && !w.done) $("#wBuy").onclick = async () => { w.done = true; await persist(); editTx(); setTimeout(() => { $("#fAmt").value = amtStr(w.price); $("#fName").value = w.name; $("#fName").dispatchEvent(new Event("input")); }, 50); };
+  if (id) confirmBtn($("#wDel"), "Wirklich löschen? Nochmal tippen", async () => { D.wishes = D.wishes.filter(x => x.id !== id); await persist(); closeSheet(); render(); });
+}
+/* CSV (Semikolon, deutsches Zahlenformat) – zum Öffnen in Excel/Numbers. Achtung: unverschlüsselt. */
+async function exportCSV(){
+  const q = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const n = v => (Math.round((v || 0) * 100) / 100).toFixed(2).replace(".", ",");
+  const rows = [["Art","Datum/Monat","Bezeichnung","Kategorie","Betrag","Hinweis"]];
+  Object.entries(D.incomes).sort().forEach(([m, l]) => (l || []).forEach(x => rows.push([isSalary(x) ? "Gehalt" : "Sonstiger Eingang", isSalary(x) ? salTarget(m) : m, x.name, "", n(x.amount), x.note || ""])));
+  D.fixed.forEach(f => rows.push(["Fixkosten", f.from + (f.until ? " bis " + f.until : ""), f.name, cat(f.cat).name, n(-f.amount), INTERVALS[f.interval]?.label + (f.parts?.length ? " · " + f.parts.map(p => p.name + " " + n(p.amount)).join(", ") : "")]));
+  D.tx.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(t => rows.push(["Ausgabe", t.date, t.name, cat(t.cat).name, n(-t.amount), t.split ? `ausgelegt ${n(t.split.total)} – ` + t.split.shares.map(s => personName(s.pid) + " " + n(s.amount)).join(", ") : ""]));
+  D.repay.forEach(r => rows.push(["Rückzahlung", r.date, personName(r.pid), "", n(r.amount), r.via || ""]));
+  const csv = "﻿" + rows.map(r => r.map(q).join(";")).join("\n"), name = `budget-${todayISO()}.csv`;
+  const blob = new Blob([csv], {type: "text/csv"}), file = new File([blob], name, {type: "text/csv"});
+  if (navigator.canShare && navigator.canShare({files: [file]})){ try { await navigator.share({files: [file], title: name}); return; } catch(e){ if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("📊 CSV erstellt – Achtung: unverschlüsselt");
+}
+
 /* Sparziele */
 function goalRow(g){
   const gi = goalInfo(g), C = 2 * Math.PI * 25;
@@ -1201,6 +1607,8 @@ function renderSet(){
       <div class="set" onclick="editTheme()"><div class="ic">🎨</div>Design<span class="r">${(THEMES.find(t => t.id === currentTheme()) || THEMES[0]).name} ›</span></div>
       <div class="set" onclick="editSalaryCfg()"><div class="ic">💶</div>Gehaltseingang<span class="r">${salCfg().day}. · ${salCfg().mode === "next" ? "Folgemonat" : "selber Monat"} ›</span></div>
       <div class="set" onclick="editCats()"><div class="ic">🏷️</div>Kategorien<span class="r">${D.categories.length} ›</span></div>
+      <div class="set" onclick="openRecat()"><div class="ic">🪄</div>Einträge neu einsortieren<span class="r">›</span></div>
+      <div class="set" onclick="editBudgets()"><div class="ic">🎯</div>Kategorie-Budgets<span class="r">${Object.keys(D.budgets).length || ""} ›</span></div>
       <div class="set" onclick="resetRules()"><div class="ic">🧠</div>Gelernte Händler<span class="r">${Object.keys(D.rules).length} ›</span></div>
       <div class="set" onclick="editSound()"><div class="ic">🔔</div>Sound<span class="r">${esc(soundLabel())} ›</span></div>
       <div class="set" onclick="shareApp()"><div class="ic">📲</div>Für eine andere Person einrichten<span class="r">›</span></div>
@@ -1214,6 +1622,7 @@ function renderSet(){
       <div class="set" onclick="bioSettings()"><div class="ic">🔓</div>Touch ID / Face ID<span class="toggle ${bioEnabled() ? "on" : ""}"></span></div>
       <div class="set" onclick="changePin()"><div class="ic">🔑</div>PIN ändern</div>
       <div class="set" onclick="exportFile()"><div class="ic">📤</div>Verschlüsseltes Backup exportieren</div>
+      <div class="set" onclick="exportCSV()"><div class="ic">📊</div>Als Tabelle exportieren (CSV, unverschlüsselt)</div>
       <div class="set" onclick="importFile()"><div class="ic">📥</div>Backup importieren</div>
       <div class="set" onclick="startPDF()"><div class="ic">📄</div>Kontoauszüge (PDF) importieren</div>
       <div class="set" onclick="editImports()"><div class="ic">🕘</div>Importe verwalten / rückgängig<span class="r">${(D.imports || []).length || ""} ›</span></div>
@@ -1227,8 +1636,17 @@ function renderSet(){
 /* ---------- Sheet ---------- */
 /* sticky: Tippen daneben / Wischen schließt NICHT (z. B. Prüflisten mit vielen Haken) */
 let sheetSticky = false;
-function openSheet(html, opts = {}){ sheetSticky = !!opts.sticky; $("#sheetBody").innerHTML = html; $("#scrim").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop = 0; }
-function closeSheet(){ sheetSticky = false; $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); }
+/* Während ein Fenster offen ist, steht der Hintergrund still (sonst verschob iOS beim Tippen die Seite
+   und die Menüleiste blieb danach an der falschen Stelle stehen) */
+let sheetScrollY = 0;
+function lockBody(){ if (document.body.classList.contains("sheet-open")) return; sheetScrollY = window.scrollY; document.body.style.top = -sheetScrollY + "px"; document.body.classList.add("sheet-open"); }
+function unlockBody(){ if (!document.body.classList.contains("sheet-open")) return; document.body.classList.remove("sheet-open"); document.body.style.top = ""; window.scrollTo(0, sheetScrollY); }
+function openSheet(html, opts = {}){ sheetSticky = !!opts.sticky; $("#sheetBody").innerHTML = html; $("#scrim").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop = 0; lockBody(); }
+function closeSheet(){ sheetSticky = false; $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); unlockBody(); }
+/* Nach dem Schließen der Tastatur die Leiste neu ausrichten */
+function fixBars(){ const t = $("#tabs"); if (!t) return; t.style.bottom = "calc(var(--safe-b) + 12.01px)"; requestAnimationFrame(() => { t.style.bottom = ""; }); }
+window.visualViewport?.addEventListener("resize", () => { if (!document.activeElement || !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) fixBars(); });
+document.addEventListener("focusout", () => setTimeout(() => { if (!document.body.classList.contains("sheet-open") && window.scrollY < 0) window.scrollTo(0, 0); fixBars(); }, 120));
 function sheetNudge(){ const sh = $("#sheet"); sh.animate([{transform:"translateY(0)"}, {transform:"translateY(14px)"}, {transform:"translateY(0)"}], {duration:260, easing:"ease-out"}); toast("🔒 Zum Schließen unten „Abbrechen“ tippen"); }
 function tryCloseSheet(){ if (ocrBusy) return; if (sheetSticky) sheetNudge(); else closeSheet(); }
 $("#scrim").onclick = tryCloseSheet;
@@ -1241,21 +1659,29 @@ function shakeEl(el){ el.focus(); el.classList.add("shake"); setTimeout(() => el
 function confirmBtn(btn, label, fn){ btn.onclick = () => { if (btn.dataset.sure !== "1"){ btn.dataset.sure = "1"; btn.textContent = label; return; } fn(); }; }
 
 function openAddMenu(){
-  openSheet(`<h2>Was möchtest du erfassen?</h2><p class="hint" style="margin-top:-8px">für ${ymLabel(SEL)}</p>
-    <div class="grp">Fix & Eingänge</div>
+  const owed = debtTotals().filter(e => e.open > 0.004);
+  openSheet(`<h2>Was möchtest du erfassen?</h2><p class="hint" style="margin-top:-8px">für ${ymLabel(SEL)}${periodOf(SEL).start.slice(8) !== "01" ? " · " + periodLabel(SEL) : ""}</p>
     <div class="tiles">
-      <button class="tile hi" onclick="editIncome(null,'gehalt')"><span class="te">💶</span><b>Gehalt</b><span>Gehalt ${ymLabel(SEL, true)}. eintragen</span></button>
-      <button class="tile hi" onclick="editFixed()"><span class="te">🏠</span><b>Fixkosten</b><span>Miete, Abos, Sparrate …</span></button>
-      <button class="tile" onclick="editLoan()"><span class="te">🏦</span><b>Kredit</b><span>Abzahlung mit Laufzeit</span></button>
-      <button class="tile" onclick="editGoal()"><span class="te">🎯</span><b>Sparziel</b><span>Wofür sparst du?</span></button>
+      <button class="tile hi" onclick="editTx()"><span class="te">🧾</span><b>Ausgabe</b><span>Einkauf, Essen gehen, Laden … Kategorie kommt automatisch</span></button>
+      <button class="tile hi" onclick="editTx(null,{split:true})"><span class="te">🤝</span><b>Auslage</b><span>Für andere bezahlt – dein Anteil zählt als Ausgabe</span></button>
+      <button class="tile" onclick="editIncome(null,'gehalt')"><span class="te">💶</span><b>Gehalt</b><span>Gehalt ${ymLabel(SEL, true)}. eintragen</span></button>
+      <button class="tile" onclick="editFixed()"><span class="te">🏠</span><b>Fixkosten</b><span>Miete, Abos, Sparrate – auch mit Unterposten</span></button>
     </div>
-    <button class="optrow" style="margin-top:10px" onclick="startPDF()"><span>📄</span><div><b>Kontoauszüge (PDF)</b><small>Ganze Monate oder ein Jahr auf einmal einlesen</small></div>›</button>
-    <div class="grp">Sonstiges & optional</div>
+    <div class="grp">Weitere</div>
     <div class="list">
+      ${owed.length ? `<button class="optrow" onclick="pickRepay()"><span>✅</span><div><b>Rückzahlung erhalten</b><small>${owed.map(e => esc(e.name)).slice(0, 3).join(", ")} schulden dir noch etwas</small></div>›</button>` : ""}
       <button class="optrow" onclick="editIncome(null,'sonstig')"><span>🎁</span><div><b>Sonstiger Eingang</b><small>eBay-Verkauf, Geschenk …</small></div>›</button>
-      <button class="optrow" onclick="editTx()"><span>🧾</span><div><b>Alltagsausgabe</b><small>Einkauf, Tanken, Essen gehen</small></div>›</button>
       <button class="optrow" onclick="startOCR()"><span>📷</span><div><b>Screenshot einlesen</b><small>Umsätze aus der Banking-App</small></div>›</button>
+      <button class="optrow" onclick="startPDF()"><span>📄</span><div><b>Kontoauszüge (PDF)</b><small>Ganze Monate oder ein Jahr auf einmal</small></div>›</button>
+      <button class="optrow" onclick="editLoan()"><span>🏦</span><div><b>Kredit</b><small>Abzahlung mit Laufzeit</small></div>›</button>
+      <button class="optrow" onclick="editGoal()"><span>🎯</span><div><b>Sparziel</b><small>Wofür sparst du?</small></div>›</button>
+      <button class="optrow" onclick="editWish()"><span>⭐</span><div><b>Wunsch</b><small>Auf die Wunschliste setzen</small></div>›</button>
     </div>`);
+}
+function pickRepay(){
+  const owed = debtTotals().filter(e => e.open > 0.004);
+  if (owed.length === 1) return repaySheet(owed[0].pid);
+  openSheet(`<h2>Von wem kam Geld?</h2><div class="list">${owed.map(e => `<button class="optrow" onclick="repaySheet('${e.pid}')"><span>👤</span><div><b>${esc(e.name)}</b><small>offen ${fmt(e.open)}</small></div>›</button>`).join("")}</div>`);
 }
 
 /* Einnahmen */
@@ -1298,7 +1724,7 @@ function editIncome(id, kindArg){
   let kind = item ? (item.kind || "gehalt") : (kindArg || "gehalt");
   const lastSal = inc.list.filter(isSalary).slice(-1)[0] || Object.values(D.incomes).flat().filter(isSalary).slice(-1)[0];
   openSheet(`<h2>${item && !isEst ? "Eingang bearbeiten" : "Neuer Eingang"} · ${ymLabel(SEL, true)}. ${SEL.slice(0,4)}</h2>
-    <div class="seg-ctl" id="kSeg"><button data-k="gehalt" class="${kind==="gehalt"?"on":""}">💶 Gehalt</button><button data-k="sonstig" class="${kind==="sonstig"?"on":""}">🎁 Sonstiges</button><button data-k="zinsen" class="${kind==="zinsen"?"on":""}">📈 Zinsen</button></div>
+    <div class="seg-ctl" id="kSeg"><button data-k="gehalt" class="${kind==="gehalt"?"on":""}">💶 Gehalt</button><button data-k="sonstig" class="${kind==="sonstig"?"on":""}">🎁 Sonstiges</button></div>
     ${isEst ? `<p class="hint">Trag den tatsächlichen Betrag für ${ymLabel(SEL)} ein. ${ymLabel(inc.from)}: ${fmt(item.amount)}</p>` : ""}
     <p class="hint" id="salHint" style="${kind === "gehalt" && salCfg().mode === "next" ? "" : "display:none"}">💶 Zählt für ${ymLabel(SEL)} · wird als Eingang im ${ymLabel(salSource(SEL))} gespeichert</p>
     <div class="field"><input class="inp amount num" id="fAmt" inputmode="decimal" placeholder="0,00 €" value="${item && !isEst ? amtStr(item.amount) : ""}"></div>
@@ -1330,27 +1756,79 @@ function editIncome(id, kindArg){
   if (item && !isEst) confirmBtn($("#fDel"), "Wirklich löschen? Nochmal tippen", async () => { D.incomes[item._ym] = (D.incomes[item._ym] || []).filter(i => i.id !== item.id); await persist(); closeSheet(); toast("🗑️ Gelöscht"); render(); });
 }
 
-/* Variable Ausgabe */
-function editTx(id){
-  const x = id ? D.tx.find(t => t.id === id) : {date: SEL === CUR() ? todayISO() : SEL + "-01", cat:"essen"};
-  openSheet(`<h2>${id ? "Ausgabe bearbeiten" : "Neue Ausgabe"}</h2>
-    <div class="field"><input class="inp amount num" id="fAmt" inputmode="decimal" placeholder="0,00 €" value="${amtStr(x.amount)}"></div>
-    <div class="field"><label>Wofür / Wo</label><input class="inp" id="fName" value="${esc(x.name)}" placeholder="z. B. REWE" maxlength="60"></div>
-    <div class="field"><label>Kategorie</label><div class="chips" id="fCat">${catChips(x.cat)}</div></div>
+/* Variable Ausgabe – optional als Auslage für andere (dein Anteil = Ausgabe, Rest = Auslage mit Namen) */
+const r2 = v => Math.round(v * 100) / 100;
+function personId(name){
+  const n = name.trim(); if (!n) return null;
+  const ex = D.people.find(p => p.name.toLowerCase() === n.toLowerCase()); if (ex) return ex.id;
+  const p = {id: uid(), name: n.slice(0, 30)}; D.people.push(p); return p.id;
+}
+const personName = id => D.people.find(p => p.id === id)?.name || "Unbekannt";
+function editTx(id, opts = {}){
+  const x = id ? D.tx.find(t => t.id === id) : {date: SEL === CURP() ? todayISO() : periodOf(SEL).start, cat: null};
+  const sp = x.split ? structuredClone(x.split) : null;
+  const st = {on: !!sp || !!opts.split, me: sp ? x.amount > 0.004 : true, manual: !!sp, sel: sp ? sp.shares.map(s => s.pid) : (opts.pid ? [opts.pid] : []), amt: {}};
+  if (sp) sp.shares.forEach(s => st.amt[s.pid] = s.amount);
+  let catSel = x.cat, touchedCat = !!id;
+  openSheet(`<h2>${id ? "Ausgabe bearbeiten" : opts.split ? "Neue Auslage" : "Neue Ausgabe"}</h2>
+    <div class="field"><input class="inp amount num" id="fAmt" inputmode="decimal" placeholder="0,00 €" value="${amtStr(sp ? sp.total : x.amount)}"></div>
+    <div class="field"><label>Wofür / Wo</label><input class="inp" id="fName" value="${esc(x.name)}" placeholder="z. B. Pizza, PSN, Konzertkarten" maxlength="60" autocomplete="off"></div>
+    <div class="sugg" id="fSugg"></div>
+    <div class="field"><label>Kategorie</label><div class="chips" id="fCat">${catChips(catSel)}</div></div>
     <div class="field"><label>Datum</label><input class="inp" type="date" id="fDate" value="${x.date}"></div>
+    <div class="set" id="spTog" style="border:0;padding:6px 2px 12px"><div class="ic">🤝</div><div style="flex:1">Für andere ausgelegt<div style="font-size:12px;color:var(--muted)">Dein Anteil zählt als Ausgabe, der Rest als Auslage</div></div><button class="tgl ${st.on ? "on" : ""}" aria-label="Für andere ausgelegt"></button></div>
+    <div id="spBox"></div>
     <button class="btn" id="fSave">Speichern</button>${id ? '<button class="btn del" id="fDel">Löschen</button>' : ""}`);
-  chipPick("#fCat");
-  let touchedCat = !!id;
-  $("#fCat").addEventListener("click", () => touchedCat = true);
-  $("#fName").addEventListener("input", () => { if (touchedCat) return; const g = guessCategory($("#fName").value, D.rules); if (g !== "sonst") $("#fCat").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.id === g)); });
+  const total = () => parseAmt($("#fAmt").value);
+  const shares = () => { const T = total(), n = st.sel.length + (st.me ? 1 : 0);
+    if (!st.manual) st.sel.forEach(pid => st.amt[pid] = n ? r2(T / n) : 0);
+    const others = st.sel.reduce((a, pid) => a + (st.amt[pid] || 0), 0); return {T, others: r2(others), mine: r2(T - others)}; };
+  const drawSplit = () => {
+    $("#spTog .tgl").classList.toggle("on", st.on);
+    if (!st.on){ $("#spBox").innerHTML = ""; return; }
+    const sh = shares();
+    $("#spBox").innerHTML = `<div class="splitbox">
+      <div class="chips" id="spPeople">${D.people.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => `<button class="chip ${st.sel.includes(p.id) ? "on" : ""}" data-pid="${p.id}">${esc(p.name)}</button>`).join("")}</div>
+      <div class="srow" style="grid-template-columns:1fr auto"><input class="inp" id="spNew" placeholder="Neue Person" maxlength="30" autocomplete="off"><button class="btn sec" id="spAdd" style="margin:0;padding:12px 14px;width:auto">＋</button></div>
+      ${st.sel.length ? `<div class="set" id="spMe" style="border:0;padding:10px 2px 0;font-size:15px">Ich bin selbst beteiligt<button class="tgl ${st.me ? "on" : ""}" style="margin-left:auto" aria-label="Ich bin beteiligt"></button></div>
+        ${st.sel.map(pid => `<div class="srow"><span>${esc(personName(pid))}</span><input class="inp num" data-share="${pid}" inputmode="decimal" value="${amtStr((st.amt[pid] || 0).toFixed(2))}"></div>`).join("")}
+        <div class="preview" style="margin:12px 0 0">${sh.mine < -0.004 ? `<b style="color:var(--danger)">Die Anteile sind größer als der Betrag.</b>` : `Dein Anteil <b>${fmt(sh.mine)}</b> → Ausgabe<br>Auslage <b>${fmt(sh.others)}</b> → ${st.sel.map(p => esc(personName(p))).join(", ")}`}
+        ${st.manual ? `<br><a href="#" id="spEq" style="color:var(--orange2);font-weight:700;text-decoration:none">Gleich aufteilen</a>` : ""}</div>`
+      : `<p class="hint" style="margin:10px 0 0">Wähle, für wen du ausgelegt hast.</p>`}</div>`;
+  };
+  const suggest = () => { const n = $("#fName").value; if (!n.trim()){ $("#fSugg").innerHTML = ""; return; }
+    const g = guessCategory(n, D.rules);
+    if (!touchedCat){ catSel = g; $("#fCat").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.id === g)); }
+    $("#fSugg").innerHTML = g !== "sonst" ? `Vorschlag: <b>${cat(g).emoji} ${esc(cat(g).name)}</b>${touchedCat && catSel !== g ? ` · <a href="#" id="fUse" style="color:var(--orange2);font-weight:700;text-decoration:none">übernehmen</a>` : ""}` : "Keine passende Kategorie erkannt – bitte wählen"; };
+  $("#fCat").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; touchedCat = true; catSel = b.dataset.id; $("#fCat").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); suggest(); };
+  $("#fSugg").onclick = e => { if (e.target.id !== "fUse") return; e.preventDefault(); touchedCat = false; suggest(); };
+  $("#fName").addEventListener("input", suggest);
+  $("#fAmt").addEventListener("input", () => { if (st.on) drawSplit(); });
+  $("#spTog").onclick = () => { st.on = !st.on; drawSplit(); };
+  $("#spBox").onclick = e => {
+    const c = e.target.closest("[data-pid]");
+    if (c){ const pid = c.dataset.pid; st.sel = st.sel.includes(pid) ? st.sel.filter(p => p !== pid) : [...st.sel, pid]; st.manual = false; drawSplit(); return; }
+    if (e.target.id === "spAdd"){ const v = $("#spNew").value; const pid = personId(v); if (pid && !st.sel.includes(pid)) st.sel.push(pid); st.manual = false; drawSplit(); return; }
+    if (e.target.closest("#spMe")){ st.me = !st.me; st.manual = false; drawSplit(); return; }
+    if (e.target.id === "spEq"){ e.preventDefault(); st.manual = false; drawSplit(); }
+  };
+  $("#spBox").addEventListener("keydown", e => { if (e.target.id === "spNew" && e.key === "Enter"){ e.preventDefault(); $("#spAdd").click(); } });
+  $("#spBox").addEventListener("change", e => { const pid = e.target.dataset.share; if (!pid) return; st.amt[pid] = Math.max(0, parseAmt(e.target.value)); st.manual = true; drawSplit(); });
+  drawSplit(); if (x.name) suggest();
   if (!id) setTimeout(() => $("#fAmt").focus(), 350);
   $("#fSave").onclick = async e => {
-    const amount = parseAmt($("#fAmt").value), name = $("#fName").value.trim(), date = $("#fDate").value || todayISO();
-    if (!amount) return shakeEl($("#fAmt")); if (!name) return shakeEl($("#fName"));
-    const obj = {...x, id: x.id || uid(), amount: Math.abs(amount), name, date, cat: $("#fCat .chip.on")?.dataset.id || "sonst", src: x.src || "manual"};
+    const T = total(), name = $("#fName").value.trim(), date = $("#fDate").value || todayISO();
+    if (!T) return shakeEl($("#fAmt")); if (!name) return shakeEl($("#fName"));
+    const catId = catSel || guessCategory(name, D.rules) || "sonst";
+    const obj = {...x, id: x.id || uid(), amount: Math.abs(T), name, date, cat: catId, src: x.src || "manual"};
+    delete obj.split;
+    if (st.on && st.sel.length){
+      const sh = shares(); if (sh.mine < -0.004) return toast("❌ Anteile größer als der Betrag");
+      obj.amount = Math.max(0, sh.mine); obj.split = {total: Math.abs(T), shares: st.sel.map(pid => ({pid, amount: r2(st.amt[pid] || 0)}))};
+    }
     learn(name, obj.cat);
     if (id) D.tx = D.tx.map(t => t.id === id ? obj : t); else D.tx.push(obj);
-    await persist(); closeSheet(); celebrate(e); toast("🧾 Gespeichert"); SEL = date.slice(0,7); render();
+    await persist(); closeSheet(); celebrate(e); toast(obj.split ? `🤝 Gespeichert · ${fmt(obj.split.total - obj.amount)} ausgelegt` : "🧾 Gespeichert in " + cat(obj.cat).name); SEL = periodYm(date); render();
   };
   if (id) confirmBtn($("#fDel"), "Wirklich löschen? Nochmal tippen", async () => { D.tx = D.tx.filter(t => t.id !== id); await persist(); closeSheet(); toast("🗑️ Gelöscht"); render(); });
 }
@@ -1362,7 +1840,8 @@ function editFixed(id){
   const startDefault = id ? x.from : SEL;
   openSheet(`<h2>${id ? "Fixkosten bearbeiten" : "Neue Fixkosten"}</h2>
     <div class="field"><input class="inp amount num" id="fAmt" inputmode="decimal" placeholder="0,00 €" value="${amtStr(x.amount)}"></div>
-    <div class="field"><label>Bezeichnung</label><input class="inp" id="fName" placeholder="z. B. Miete, Spotify, ETF-Sparplan" value="${esc(x.name)}" maxlength="60"></div>
+    <div class="field"><label>Bezeichnung</label><input class="inp" id="fName" placeholder="z. B. Wohnung, Spotify, ETF-Sparplan" value="${esc(x.name)}" maxlength="60"></div>
+    <div class="field"><label>Aufteilung (optional)</label><div id="fParts"></div><button class="addrow" id="fPartAdd" type="button" style="margin-top:0">＋ Unterposten, z. B. Miete, Strom, Internet</button><p class="hint" id="fPartHint" style="margin:8px 0 0"></p></div>
     <div class="field"><label>Kategorie</label><div class="chips" id="fCat">${catChips(x.cat)}</div></div>
     <div class="field"><label>Turnus</label><div class="chips" id="fInt">${Object.entries(INTERVALS).map(([k,v]) => `<button class="chip ${k===x.interval?"on":""}" data-id="${k}">${v.label}</button>`).join("")}</div></div>
     <div class="two">
@@ -1379,6 +1858,31 @@ function editFixed(id){
     ${id ? `<button class="btn sec" id="fEnd">Ab ${ymLabel(SEL)} beenden</button><button class="btn del" id="fDel">Komplett löschen (auch Historie)</button>` : ""}`);
   const upd = () => $("#fMonthWrap").style.visibility = $("#fInt .chip.on")?.dataset.id === "monthly" ? "hidden" : "visible";
   chipPick("#fCat"); chipPick("#fInt", upd); upd();
+  /* Unterposten: Ändert sich ein Unterposten, passt sich die Gesamtsumme an; ändert sich die Summe, wächst „nicht zugeordnet“ */
+  let parts = structuredClone(x.parts || []);
+  const pSum = () => r2(parts.reduce((a, p) => a + (p.amount || 0), 0));
+  let rest = r2((x.amount || 0) - pSum());
+  const partHint = () => { if (!parts.length){ $("#fPartHint").textContent = "Z. B. Wohnung 700 € = Miete + Strom + Internet – jeder Posten einzeln sichtbar."; return; }
+    const total = parseAmt($("#fAmt").value), r = r2(total - pSum());
+    $("#fPartHint").innerHTML = r < -0.004 ? `<b style="color:var(--danger)">Unterposten (${fmt(pSum())}) sind höher als der Betrag.</b>` : `Unterposten ${fmt(pSum())}${Math.abs(r) > 0.004 ? ` · nicht zugeordnet <b>${fmt(r)}</b> (läuft als „Sonstiges“)` : " · passt genau ✓"}`; };
+  const drawParts = () => { $("#fParts").innerHTML = parts.map((p, i) => `<div class="partrow"><input class="inp" data-pn="${i}" value="${esc(p.name)}" placeholder="z. B. Strom" maxlength="40"><input class="inp num" data-pa="${i}" inputmode="decimal" value="${amtStr(p.amount)}" placeholder="0,00" style="text-align:right"><button class="iconbtn" data-px="${i}" type="button" aria-label="Unterposten entfernen">✕</button></div>`).join(""); partHint(); };
+  $("#fPartAdd").onclick = () => { if (!parts.length) rest = parseAmt($("#fAmt").value); parts.push({name: "", amount: 0}); drawParts(); $("#fParts").lastElementChild?.querySelector("input")?.focus(); };
+  const updChgSafe = () => { try { updChg(); } catch {} };
+  $("#fParts").addEventListener("input", e => { const i = e.target.dataset.pn ?? e.target.dataset.pa; if (i == null) return;
+    if (e.target.dataset.pn != null) parts[i].name = e.target.value;
+    else {
+      // Mehr: erst aus „nicht zugeordnet“ nehmen, darüber hinaus wächst die Summe. Weniger: Summe sinkt.
+      const old = parts[i].amount || 0, nw = parseAmt(e.target.value), delta = r2(nw - old); parts[i].amount = nw;
+      const total = parseAmt($("#fAmt").value);
+      let newTotal = total;
+      if (delta > 0){ const take = Math.min(delta, Math.max(0, rest)); rest = r2(rest - take); newTotal = r2(total + delta - take); }
+      else newTotal = r2(total + delta);
+      $("#fAmt").value = amtStr(newTotal.toFixed(2)); updChgSafe();
+    }
+    partHint(); });
+  $("#fParts").addEventListener("click", e => { const i = e.target.closest("[data-px]")?.dataset.px; if (i == null) return; rest = r2(rest + (parts[+i].amount || 0)); parts.splice(+i, 1); drawParts(); });
+  $("#fAmt").addEventListener("input", () => { if (parts.length) rest = r2(parseAmt($("#fAmt").value) - pSum()); partHint(); });
+  drawParts();
   if (!id) setTimeout(() => $("#fAmt").focus(), 350);
   const moneyChanged = () => id && (parseAmt($("#fAmt").value) !== x.amount || ($("#fInt .chip.on")?.dataset.id || "monthly") !== x.interval || ($("#fCat .chip.on")?.dataset.id) !== x.cat);
   const updChg = () => { if ($("#fChgWrap")) $("#fChgWrap").classList.toggle("hidden", !(moneyChanged() && $("#fChg").value > $("#fFrom").value)); };
@@ -1388,7 +1892,9 @@ function editFixed(id){
     if (!amount) return shakeEl($("#fAmt")); if (!name) return shakeEl($("#fName"));
     const from = $("#fFrom").value, until = $("#fUntil").value || null;
     if (until && until < from) return toast("❌ Ende liegt vor dem Start");
-    const obj = {name, amount, interval: $("#fInt .chip.on")?.dataset.id || "monthly", cat: $("#fCat .chip.on")?.dataset.id || "sonst", day: Math.min(31, parseInt($("#fDay").value) || 0) || null, month: parseInt($("#fMonth").value) || 1, note: $("#fNote").value.trim()};
+    const cleanParts = parts.map(p => ({name: (p.name || "").trim(), amount: r2(p.amount || 0)})).filter(p => p.name && p.amount > 0);
+    if (cleanParts.reduce((a, p) => a + p.amount, 0) > amount + 0.004) return toast("❌ Unterposten sind höher als der Betrag");
+    const obj = {name, amount, interval: $("#fInt .chip.on")?.dataset.id || "monthly", cat: $("#fCat .chip.on")?.dataset.id || "sonst", day: Math.min(31, parseInt($("#fDay").value) || 0) || null, month: parseInt($("#fMonth").value) || 1, note: $("#fNote").value.trim(), parts: cleanParts.length ? cleanParts : undefined};
     if (!id) D.fixed.push({...obj, id: uid(), from, until});
     else {
       const chg = $("#fChg")?.value;
@@ -1540,26 +2046,38 @@ function parseBankText(text, today = new Date()){
   return out;
 }
 
+/* Schlagwörter → Kategorie (genauere Kategorien zuerst). Gilt für Eingabe, Screenshot und Kontoauszug. */
 const CAT_HINTS = [
-  ["essen", /rewe|edeka|aldi|lidl|penny|netto|kaufland|norma|globus|tegut|marktkauf|nahkauf|bäcker|baecker|backhaus|metzger|getränke|getraenke|hellofresh|flink|picnic|karls markt/i],
-  ["gesund", /\bdm\b|dm-drogerie|dm drogerie|rossmann|müller|apotheke|arzt|zahnarzt|optiker|fielmann/i],
-  ["mobil", /üstra|uestra|riverty|bvg|stacja paliw|kfz-zulassung|kfz zulassung|aral|shell|esso|\bjet\b|totalenergies|\btotal\b|tankstelle|agip|\bavia\b|star tank|ionity|enbw|ladestation|tesla supercharger|\bdb\b|deutsche bahn|bahn\.de|bvg|mvg|hvv|rmv|flixbus|parken|parkhaus|easypark|uber|bolt|waschstraße|waschanlage|atu|werkstatt/i],
-  ["abo", /netflix|spotify|disney|apple\.com|itunes|icloud|youtube|dazn|sky\b|waipu|prime video|amazon prime|playstation plus|ps plus|xbox game|nintendo online|audible|chatgpt|openai|claude|anthropic/i],
-  ["frei", /backwerk|döner|doener|imbiss|schnitzel|burger|ali baba|kabarett|kabaret|theater|konzert|podimo|eneba|restaurant|pizzeria|mcdonald|burger king|kfc|subway|starbucks|cafe|café|bar\b|kino|cinemaxx|steam|playstation store|nintendo|lieferando|wolt|uber eats|eventim|ticket/i],
-  ["shop", /amazon|amzn|zalando|otto\b|ebay|mediamarkt|media markt|saturn|ikea|h&m|primark|decathlon|about you|shein|temu|paypal|galaxus|cyberport|alternate/i],
-  ["wohnen", /ikea|modulor|obi\b|miete|stadtwerke|vodafone|telekom|\bo2\b|1&1|rundfunk|ard zdf|strom|gaswerk|wasser|obi\b|bauhaus|hornbach|toom/i],
-  ["vers", /versicherung|allianz|huk|ergo|axa|devk|r\+v|generali|hdi|signal iduna|barmenia/i],
-  ["sparen", /trade republic|scalable|comdirect depot|sparplan|tagesgeld|etf|isin\b/i],
+  ["mobil",   /deutschlandticket|bahncard|db fernverkehr|bahn\.de|deutsche bahn/i],
+  ["laden",   /ionity|enbw|ladestation|ladesäule|ladesaeule|\bladen\b|aufladen|wallbox|supercharger|allego|fastned|ewe go|mer germany|elli\b|chargepoint|plugsurfing|aral pulse|shell recharge|maingau|e-auto|eauto/i],
+  ["tanken",  /tanken|tankstelle|aral|shell|esso|\bjet\b|totalenergies|\btotal\b|agip|\bavia\b|star tank|\bhem\b|orlen|benzin|diesel|stacja paliw/i],
+  ["gaming",  /playstation|\bpsn\b|ps store|ps5|steam|nintendo|eshop|xbox|epic games|eneba|mmoga|instant gaming|g2a|riot|blizzard|battle\.net|ubisoft|ea app|game|gaming|\bspiel/i],
+  ["gastro",  /restaurant|pizzeria|pizza|döner|doener|kebab|imbiss|burger|mcdonald|mc donald|burger king|kfc|subway|starbucks|backwerk|café|cafe\b|kaffee|bistro|sushi|ramen|asia|thai|vapiano|lieferando|wolt|uber eats|domino|schnitzel|ali baba|essen gehen|mittagessen|abendessen|frühstück|brunch|\bbar\b|kneipe|biergarten|\beis\b|eiscafe|bäckerei.*café/i],
+  ["frei",    /kino|cinemaxx|cineplex|uci\b|konzert|ticket|eventim|festival|theater|kabarett|kabaret|museum|zoo|freizeitpark|therme|schwimmbad|bowling|minigolf|escape|club\b|party|podimo|sport|fitness|kletter|bouldern|tickets/i],
+  ["mode",    /zalando|about you|h&m|\bhm\b|primark|zara|bershka|pull&bear|c&a|tk maxx|snipes|nike|adidas|puma|new yorker|deichmann|shein|asos|uniqlo|mango|jack & jones|only\b|esprit|tommy|levi|schuhe|sneaker|jacke|hose|shirt|kleid|mode\b|vinted/i],
+  ["technik", /mediamarkt|media markt|saturn|cyberport|alternate|notebooksbilliger|apple store|gravis|conrad|galaxus|mindfactory|caseking|technik|kopfhörer|headset|ladekabel|handyhülle/i],
+  ["reisen",  /hotel|booking\.com|airbnb|expedia|check24 reise|ryanair|eurowings|lufthansa|easyjet|condor|flug|flughafen|ferienwohnung|hostel|urlaub|reise/i],
+  ["geschenke",/geschenk|geburtstag|blumen|fleurop|gutschein|weihnacht|präsent/i],
+  ["essen",   /rewe|edeka|aldi|lidl|penny|netto|kaufland|norma|globus|tegut|marktkauf|nahkauf|bäcker|baecker|backhaus|metzger|getränke|getraenke|hellofresh|flink|picnic|karls markt|supermarkt|einkauf|lebensmittel/i],
+  ["gesund",  /\bdm\b|dm-drogerie|dm drogerie|rossmann|müller|apotheke|arzt|zahnarzt|optiker|fielmann|drogerie/i],
+  ["abo",     /netflix|spotify|disney|apple\.com|itunes|icloud|youtube|dazn|sky\b|waipu|prime video|amazon prime|playstation plus|ps plus|xbox game|game pass|nintendo online|audible|chatgpt|openai|claude|anthropic|\babo\b|abonnement/i],
+  ["mobil",   /üstra|uestra|bvg|mvg|hvv|rmv|kvb|vbb|\bdb\b|deutsche bahn|bahn\.de|deutschlandticket|flixbus|parken|parkhaus|easypark|park now|uber\b|bolt|free now|taxi|waschstraße|waschanlage|atu|werkstatt|kfz-zulassung|kfz zulassung|tüv|dekra|riverty/i],
+  ["shop",    /amazon|amzn|otto\b|ebay|ikea|decathlon|temu|kaufhaus|galeria|thalia|action\b|tedi|kik\b/i],
+  ["wohnen",  /modulor|obi\b|miete|stadtwerke|vodafone|telekom|\bo2\b|1&1|rundfunk|ard zdf|strom|gaswerk|wasser|bauhaus|hornbach|toom|nebenkosten|internet/i],
+  ["vers",    /versicherung|allianz|huk|ergo|axa|devk|r\+v|generali|hdi|signal iduna|barmenia/i],
+  ["sparen",  /trade republic|scalable|comdirect depot|sparplan|tagesgeld|etf|isin\b/i],
 ];
 function merchantKey(name){ return name.toLowerCase().replace(/[^a-zäöüß0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 1).slice(0, 2).join(" "); }
+const catExists = id => !!D?.categories?.find(c => c.id === id);
+/* Nur Schlagwörter (ohne Gelerntes) – liefert null, wenn nichts passt */
+function keywordCategory(name){ for (const [c, re] of CAT_HINTS) if (re.test(name || "") && catExists(c)) return c; return null; }
 function guessCategory(name, rules = {}){
-  const k = merchantKey(name);
-  if (rules[k]) return rules[k];
-  const first = k.split(" ")[0];
-  const hit = Object.keys(rules).find(r => r.split(" ")[0] === first && first.length >= 4);
-  if (hit) return rules[hit];
-  for (const [cat, re] of CAT_HINTS) if (re.test(name)) return cat;
-  return "sonst";
+  const k = merchantKey(name || ""), kw = keywordCategory(name);
+  let learned = rules[k];
+  if (!learned){ const first = k.split(" ")[0]; const hit = Object.keys(rules).find(r => r.split(" ")[0] === first && first.length >= 4); if (hit) learned = rules[hit]; }
+  // Gelerntes gewinnt – außer es ist eine grobe Kategorie und ein Schlagwort kennt eine genauere
+  if (learned && catExists(learned) && !(kw && kw !== learned && BROAD_CATS.has(learned))) return learned;
+  return kw || "sonst";
 }
 
 let ocrBusy = false;
@@ -1790,19 +2308,19 @@ function stName(tx){
 function stTokens(s){ return (s || "").toLowerCase().replace(/[^a-zäöüß0-9 ]/g, " ").split(/\s+/).filter(w => w.length >= 3 && !/^(inkl|und|der|die|das|gmbh|bank|sepa|von|fuer|für|mit|kto|nr)$/.test(w)); }
 function classifyStatementTx(tx, ctx){
   const f = tx.full, ym = tx.date.slice(0, 7);
-  if (/netto-zinsen|zinsen gezahlt|zinsgutschrift|habenzins/i.test(f) && tx.credit) return {type:"zinsen", note:"Zinsen"};
+  if (/netto-zinsen|zinsen gezahlt|zinsgutschrift|habenzins/i.test(f) && tx.credit) return {type:"ignore", note:"Zinsen – zeigt die Banking-App"};
   if (/^(an|von) eur\b/i.test(tx.desc)) return {type:"ignore", note:"Umbuchung Unterkonto"};
   const own = tx.owner || [], nTok = stTokens(tx.name).filter(w => !/^(gmbh|von|an)$/.test(w));
   if (own.length && /&|\bund\b/i.test(tx.name) && own.filter(w => tx.name.toLowerCase().includes(w)).length >= 2) return {type:"ignore", note:"Gemeinschaftskonto"};
   if (own.length && nTok.length >= 2 && nTok.every(w => own.includes(w))) return {type:"ignore", note: tx.credit && tx.amount >= 1000 ? "von deinem anderen Konto – evtl. Gehalt?" : "Überweisung an/von dir selbst"};
   if (tx.credit){
-    if (/zins|zinsgutschrift|habenzins|kapitalertrag.*gutschrift|ausschüttung|dividende/i.test(f) && !/sollzins|dispo/i.test(f)) return {type:"zinsen", note:"Zinsen"};
+    if (/zins|zinsgutschrift|habenzins|kapitalertrag.*gutschrift|ausschüttung|dividende/i.test(f) && !/sollzins|dispo/i.test(f)) return {type:"ignore", note:"Zinsen – zeigt die Banking-App"};
     const salTok = new Set(ctx.salaryTokens || []);
     if (/lohn|gehalt|bezüge|bezuege|entgelt|salary|besoldung/i.test(f) || stTokens(f).some(w => salTok.has(w))) return {type:"gehalt"};
     if (/umbuchung|übertrag|uebertrag|eigene[rn]? konto|kontoübertrag|vom tagesgeld|von tagesgeld|sparkonto/i.test(f)) return {type:"ignore", note:"Umbuchung zwischen eigenen Konten?"};
     return {type:"sonstig"};
   }
-  if (/kapitalertrag|solidarit|kirchenst|abgeltung/i.test(f)) return {type:"zinsen", note:"Steuer auf Zinsen", negative:true};
+  if (/kapitalertrag|solidarit|kirchenst|abgeltung/i.test(f)) return {type:"ignore", note:"Steuer auf Zinsen"};
   // Abgleich mit Fixkosten / Krediten des Monats
   const tTok = new Set(stTokens(tx.name + " " + tx.desc + " " + tx.extra.filter(e => !/^karte:/i.test(e)).join(" ")));
   const card = /karte:|kartenzahlung|girocard|debitkarte/i.test(f);
@@ -1906,7 +2424,7 @@ $("#pdfIn").onchange = async e => {
     openSheet(`<h2>Hat nicht geklappt 😕</h2><p class="hint">${esc(err.message || err)}</p><button class="btn" onclick="startPDF()">Nochmal versuchen</button>`);
   }
 };
-const PDF_TYPES = [["gehalt","💶 Gehalt"], ["sonstig","🎁 Sonstiger Eingang"], ["zinsen","📈 Zinsen (keine Einnahme)"], ["fix","✓ Fixkosten (schon erfasst)"], ["newfix","🔁 Als neue Fixkosten anlegen"]];
+const PDF_TYPES = [["gehalt","💶 Gehalt"], ["sonstig","🎁 Sonstiger Eingang"], ["fix","✓ Fixkosten (schon erfasst)"], ["newfix","🔁 Als neue Fixkosten anlegen"]];
 let pdfAccounts = {};
 function reviewPDF(found, failed, keepEdits){
   // Bei „Weitere PDFs“: bisherige Haken/Änderungen merken und danach wieder anwenden
@@ -1936,7 +2454,7 @@ function reviewPDF(found, failed, keepEdits){
   pdfRows.sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
     const ym = r.date.slice(0, 7), real = D.incomes[ym] || [];
     if (r.credit && r.type === "alltag") r.type = "sonstig";
-    r.on = ["gehalt", "sonstig", "zinsen", "newfix"].includes(r.type);
+    r.on = ["gehalt", "sonstig", "newfix"].includes(r.type);
     if (r.type === "gehalt"){
       const ex = real.filter(isSalary);
       if (ex.some(x => Math.abs(x.amount - r.amount) < 0.01)){ r.on = false; r.note = "schon eingetragen"; }
@@ -1971,12 +2489,11 @@ function renderPDFReview(){
   const months = [...new Set(pdfRows.map(r => r.date.slice(0, 7)))].sort();
   const sec = [
     ["gehalt", "💶 Gehalt", "Ersetzt oder ergänzt dein Gehalt im jeweiligen Monat."],
-    ["sonstig", "🎁 Sonstige Eingänge", "eBay, PayPal, Erstattungen … zählen als Eingang – bitte prüfen."],
+    ["sonstig", "🎁 Sonstige Eingänge", "eBay, Geschenke, Erstattungen … zählen als Eingang – bitte prüfen. Rückzahlungen für Auslagen (z. B. PayPal von Freunden) nicht übernehmen, sondern unter Planen → Schulden abhaken."],
     ["newfix", "🔁 Wiederkehrend – als neue Fixkosten anlegen?", "Kommt regelmäßig vor, ist aber noch nicht als Fixkosten erfasst."],
-    ["zinsen", "📈 Zinsen", "Pro Monat zusammengefasst (netto). Werden erfasst, aber nicht als Einnahme gezählt."],
     ["alltag", "🧾 Alltagsausgaben", "Optional – nur Angehaktes wird übernommen."],
     ["fix", "✓ Fixkosten bestätigt", "Passt zu deinen Fixkosten bzw. Kreditraten – wird nicht doppelt gezählt."],
-    ["ignore", "🚫 Ignoriert", "Umbuchungen zu Unterkonten, an/von dir selbst, Gemeinschaftskonto … Bei Bedarf umstellen."],
+    ["ignore", "🚫 Ignoriert", "Zinsen, Umbuchungen zu Unterkonten, an/von dir selbst, Gemeinschaftskonto … Bei Bedarf umstellen."],
   ];
   const row = r => `<div class="ocr-row pdfrow ${r.on ? "" : "dup"} ${r.credit ? "inc" : ""}" data-id="${r.id}">
       <input type="checkbox" ${r.on ? "checked" : ""} ${["fix", "ignore"].includes(r.type) ? "disabled" : ""} aria-label="übernehmen">
@@ -1988,7 +2505,7 @@ function renderPDFReview(){
   const accts = Object.keys(pdfAccounts);
   openSheet(`<h2>📄 ${vis.length} Buchungen erkannt</h2>
     <p class="hint" style="margin-top:-6px">${ymLabel(months[0])}${months.length > 1 ? " – " + ymLabel(months[months.length - 1]) : ""}${pdfFailed.length ? ` · ⚠️ nicht lesbar: ${esc(pdfFailed.join(", "))}` : ""}</p>
-    ${accts.length > 1 ? `<div class="grp" style="margin-top:4px">Welche Konten berücksichtigen?</div><div class="acctbar" id="pdfAccts">${accts.map(n => `<label class="acct"><input type="checkbox" data-acct="${esc(n)}" ${pdfAccounts[n] ? "checked" : ""}>${esc(n)} <small style="color:var(--faint)">${pdfRows.filter(r => r.section === n).length}</small></label>`).join("")}</div><p class="hint" style="margin-top:-4px">Zinsen werden aus allen Konten erfasst.</p>` : ""}
+    ${accts.length > 1 ? `<div class="grp" style="margin-top:4px">Welche Konten berücksichtigen?</div><div class="acctbar" id="pdfAccts">${accts.map(n => `<label class="acct"><input type="checkbox" data-acct="${esc(n)}" ${pdfAccounts[n] ? "checked" : ""}>${esc(n)} <small style="color:var(--faint)">${pdfRows.filter(r => r.section === n).length}</small></label>`).join("")}</div>` : ""}
     <div class="chips" style="margin-bottom:6px">${sec.filter(([k]) => counts[k]).map(([k, t]) => `<span class="chip">${t.split(" ")[0]} ${counts[k]}</span>`).join("")}</div>
     <div id="pdfList">${sec.filter(([k]) => counts[k]).map(([k, t, hint]) => {
       const rows = vis.filter(r => r.type === k), selectable = !["fix", "ignore"].includes(k), collapse = !selectable || (k === "alltag" && rows.length > 12);
@@ -2053,14 +2570,14 @@ async function importPDFRows(e){
 /* ---------- Suche (über alle Daten, nur lokal) ---------- */
 let SQ = "", SF = "all";
 const snorm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
-const STYPES = [["all","Alles"], ["fix","Fixkosten"], ["inc","Eingänge"], ["tx","Alltag"], ["loan","Kredite"], ["goal","Ziele"]];
+const STYPES = [["all","Alles"], ["fix","Fixkosten"], ["inc","Eingänge"], ["tx","Ausgaben"], ["loan","Kredite"], ["goal","Ziele"]];
 function searchIndex(){
   const out = [], kindL = {gehalt:"Gehalt", sonstig:"Sonstiger Eingang", zinsen:"Zinsen"};
   const money = v => [amtStr((Math.round(v * 100) / 100).toFixed(2)), String(Math.floor(v))].join(" ");
   D.fixed.forEach(f => { const c = cat(f.cat), iv = INTERVALS[f.interval] || INTERVALS.monthly;
     const range = `seit ${ymLabel(f.from, true)}. ${f.from.slice(2, 4)}` + (f.until ? ` bis ${ymLabel(f.until, true)}. ${f.until.slice(2, 4)}` : "");
     out.push({t:"fix", id:f.id, em:c.emoji, title:f.name, sub:`Fixkosten · ${c.name} · ${iv.label} · ${range}`, amount:f.amount, sign:"−", sort:f.from, active: !f.until || f.until >= CUR(),
-      hay: snorm([f.name, f.note, c.name, iv.label, "fixkosten", money(f.amount), ymLabel(f.from)].join(" ")), open:`editFixed('${f.id}')`}); });
+      hay: snorm([f.name, f.note, c.name, iv.label, "fixkosten", money(f.amount), ymLabel(f.from), ...(f.parts || []).map(p => p.name + " " + money(p.amount))].join(" ")), open:`editFixed('${f.id}')`}); });
   D.loans.forEach(l => out.push({t:"loan", id:l.id, em:"🏦", title:l.name, sub:`Kredit · ${l.lender || "–"} · Rate ${fmt(l.rate)}`, amount:loanPlan(l).bal || 0, sign:"", sort:l.asOf, active:true,
     hay: snorm([l.name, l.lender, "kredit rate", money(l.rate), money(l.balance)].join(" ")), open:`editLoan('${l.id}')`}));
   Object.entries(D.incomes).forEach(([m, list]) => (list || []).forEach(x => out.push({t:"inc", id:x.id, em: isSalary(x) ? "💶" : x.kind === "zinsen" ? "📈" : "🎁", title:x.name,
@@ -2068,7 +2585,7 @@ function searchIndex(){
     hay: snorm([x.name, x.note, kindL[x.kind], "eingang", money(Math.abs(x.amount)), ymLabel(m)].join(" ")), open:`SEL='${isSalary(x) ? salTarget(m) : m}';editIncome('${x.id}')`})));
   D.tx.forEach(t => { const c = cat(t.cat), d = new Date(t.date + "T12:00");
     out.push({t:"tx", id:t.id, em:c.emoji, title:t.name, sub:`Alltag · ${c.name} · ${d.toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"numeric"})}${t.src === "pdf" ? " · 📄" : t.src === "ocr" ? " · 📷" : ""}`,
-      amount:t.amount, sign:"−", sort:t.date, hay: snorm([t.name, c.name, "alltag ausgabe", money(t.amount), ymLabel(t.date.slice(0, 7)), t.date.split("-").reverse().join(".")].join(" ")), open:`editTx('${t.id}')`}); });
+      amount:t.amount, sign:"−", sort:t.date, hay: snorm([t.name, c.name, "alltag ausgabe", money(t.amount), ymLabel(t.date.slice(0, 7)), t.date.split("-").reverse().join("."), ...(t.split ? ["ausgelegt auslage", money(t.split.total), ...t.split.shares.map(x => personName(x.pid))] : [])].join(" ")), open:`editTx('${t.id}')`}); });
   D.goals.forEach(g => out.push({t:"goal", id:g.id, em:g.emoji || "🎯", title:g.name, sub:`Sparziel · ${fmt(g.saved, true)} von ${fmt(g.target, true)}`, amount:g.target, sign:"", sort:"9999",
     hay: snorm([g.name, "sparziel ziel", money(g.target)].join(" ")), open:`editGoal('${g.id}')`}));
   return out;
@@ -2627,6 +3144,7 @@ function moneyRain(e, power = 1){
   const r = (e?.target?.getBoundingClientRect?.() && e.target.isConnected) ? e.target.getBoundingClientRect() : {left: innerWidth / 2 - 40, top: innerHeight * 0.6, width: 80, height: 0};
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.querySelectorAll(".bill").length > 50) return; // nicht stapeln, wenn schnell hintereinander gespeichert wird
   const burst = Math.round((reduce ? 6 : 24) * power), rain = Math.round((reduce ? 4 : 22) * power);
   const scale = Math.min(0.72, Math.max(0.55, innerWidth / 640));
   // 1) Schwall nach oben vom Knopf
@@ -2663,7 +3181,7 @@ function celebrate(e, power = 1){ kaching(); moneyRain(e, power); }
 /* Ziehen zum Aktualisieren */
 let ptrY = null, ptrD = 0, ptrBusy = false;
 const PTR_MAX = 70;
-function ptrAllowed(){ return KEY && !$("#app").classList.contains("hidden") && !$("#sheet").classList.contains("on") && window.scrollY <= 0 && !ptrBusy; }
+function ptrAllowed(){ return KEY && !$("#app").classList.contains("hidden") && !$("#sheet").classList.contains("on") && !$("#wrapped").classList.contains("on") && window.scrollY <= 0 && !ptrBusy; }
 function ptrShow(d){
   const p = Math.min(1, d / PTR_MAX);
   $("#ptr").style.opacity = p; $("#ptr").style.transform = `translateY(${Math.min(d, PTR_MAX + 20) - 50}px) scale(${0.6 + 0.4 * p}) rotate(${d * 3}deg)`;
@@ -2681,18 +3199,21 @@ window.addEventListener("touchmove", e => {
   if (e.cancelable) e.preventDefault();
 }, {passive:false});
 window.addEventListener("touchend", () => { if (ptrY === null) return; ptrY = null; if (ptrD >= PTR_MAX) refreshNow(); else ptrReset(); ptrD = 0; });
+/* iOS bricht Gesten manchmal ab (touchcancel) – vorher blieb die Ansicht dann verschoben hängen */
+window.addEventListener("touchcancel", () => { if (ptrY === null) return; ptrY = null; ptrD = 0; ptrReset(); });
 async function refreshNow(){
   ptrBusy = true; $("#ptr").classList.add("spin"); $("#ptrLbl").textContent = "Aktualisiere …"; $("#ptrLbl").style.opacity = 1;
   $("#ptr").style.transition = "transform .25s"; $("#ptr").style.transform = "translateY(20px) scale(1)"; $("#ptrLbl").style.transform = "translateY(20px)"; $("#app").style.transition = "transform .25s"; $("#app").style.transform = "translateY(30px)";
   const started = Date.now();
   let newVersion = null;
+  const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   try{
-    const html = await fetch("index.html?ts=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "");
+    const html = await timeout(fetch("index.html?ts=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : ""), 8000) || "";
     const m = html.match(/const APP_VERSION = "([\d.]+)"/); if (m && m[1] !== APP_VERSION) newVersion = m[1];
+    if (D?.settings?.sync) await timeout(pullSync(false, true), 12000);
+    await new Promise(r => setTimeout(r, Math.max(0, 700 - (Date.now() - started))));
   }catch{}
-  if (D?.settings?.sync) await pullSync(false, true);
-  await new Promise(r => setTimeout(r, Math.max(0, 700 - (Date.now() - started))));
-  $("#ptr").classList.remove("spin"); ptrBusy = false; ptrReset();
+  finally { $("#ptr").classList.remove("spin"); ptrBusy = false; ptrReset(); }
   if (newVersion){
     toast(`✨ Version ${newVersion} wird geladen …`);
     try { const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update(); } catch {}
