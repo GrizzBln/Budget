@@ -1,6 +1,6 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 4.0.1** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 4.0.2** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
@@ -124,6 +124,10 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 4.0.2 – 02.12.2026
+- 🏷️ Neu einsortieren: einzelne Einträge auswählen und pro Eintrag eine andere Kategorie wählen
+- 🧠 Gelernte Händler: Kategorie ändern (optional auch für bestehende Einträge), einzeln vergessen, Suche
 
 ### 4.0.1 – 02.12.2026
 - 🎁 Jahres-Wrapped erst ab Januar (vorher unter Planen nur angekündigt)

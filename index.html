@@ -438,6 +438,12 @@ body.sheet-open{position:fixed;left:0;right:0;overflow:hidden}
 .calrow .cd span{font-size:11px;color:var(--faint);text-transform:uppercase}
 .sugg{font-size:13px;color:var(--muted);margin:-6px 0 12px;min-height:18px}
 /* Wrapped */
+.rcrow{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,46%);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rcrow:last-child{border-bottom:0}
+#rrList .rcrow{grid-template-columns:minmax(0,1fr) minmax(0,48%) 40px}
+.rcrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);margin:0}
+.rcm{min-width:0}.rcm .n{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcm .s{font-size:12px;color:var(--muted)}
+.rcsel{padding:10px 8px;font-size:14px;min-height:44px}
 #wrapped{position:fixed;inset:0;z-index:40;color:#fff;display:none;user-select:none;-webkit-user-select:none}
 #wrapped.on{display:block}
 #wrapped .wbar{position:absolute;top:calc(var(--safe-t) + 12px);left:12px;right:12px;display:flex;gap:4px;max-width:536px;margin:0 auto;z-index:2}
@@ -501,8 +507,11 @@ body.sheet-open{position:fixed;left:0;right:0;overflow:hidden}
    Alle Daten: AES-256-GCM verschlüsselt im Browser.
    Im Code (und damit auf GitHub) stehen KEINE persönlichen Zahlen.
    ========================================================= */
-const APP_VERSION = "4.0.1";
+const APP_VERSION = "4.0.2";
 const CHANGELOG = [
+  {v:"4.0.2", d:"02.12.2026", items:[
+    "🏷️ Neu einsortieren: einzelne Einträge an- und abhaken und pro Eintrag eine andere Kategorie wählen",
+    "🧠 Gelernte Händler: Kategorie je Händler ändern (auf Wunsch auch für bestehende Einträge), einzelne Händler vergessen, Suche"]},
   {v:"4.0.1", d:"02.12.2026", items:[
     "🎁 Jahres-Wrapped erst ab Januar: Hinweis auf der Übersicht im Januar, unter Planen danach jederzeit erneut abrufbar"]},
   {v:"4.0.0", d:"02.12.2026", items:[
@@ -1170,19 +1179,35 @@ function recatCandidates(){
   D.fixed.forEach(f => { const kw = keywordCategory(f.name); if ((f.cat === "sonst" || !catExists(f.cat)) && kw && kw !== f.cat) out.push({kind:"fix", it:f, from:f.cat, to:kw}); });
   return out;
 }
+const catOptions = sel => D.categories.map(c => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${c.emoji} ${esc(c.name)}</option>`).join("");
 function openRecat(){
   const list = recatCandidates();
   if (!list.length){ openSheet(`<h2>🏷️ Neu einsortieren</h2><div class="empty"><span class="e">✅</span>Alles passt – keine genaueren Kategorien gefunden.</div><button class="btn" onclick="closeSheet()">Schließen</button>`); return; }
-  const groups = {}; list.forEach(x => { const k = x.from + ">" + x.to; (groups[k] = groups[k] || []).push(x); });
-  openSheet(`<h2>🏷️ ${list.length} Einträge genauer einsortieren</h2><p class="hint" style="margin-top:-6px">Anhand von Betreff und Schlagwörtern. Haken weg = bleibt wie es ist. Vorher wird ein Wiederherstellungspunkt angelegt.</p>
+  const groups = {}; list.forEach((x, i) => { x.i = i; const k = x.from + ">" + x.to; (groups[k] = groups[k] || []).push(x); });
+  openSheet(`<h2>🏷️ ${list.length} Einträge genauer einsortieren</h2><p class="hint" style="margin-top:-6px">Ganze Gruppe oder einzelne Einträge an- und abhaken. Passt der Vorschlag nicht, wähle rechts eine andere Kategorie. Vorher wird ein Wiederherstellungspunkt angelegt.</p>
     <div id="rcList">${Object.entries(groups).map(([k, g]) => { const [f, t] = k.split(">");
-      return `<details class="pdfsec"><summary><label style="display:flex;gap:8px;align-items:center" onclick="event.stopPropagation()"><input type="checkbox" data-rc="${k}" checked style="width:20px;height:20px;accent-color:var(--orange)"> ${cat(f).emoji} ${esc(cat(f).name)} → ${cat(t).emoji} ${esc(cat(t).name)}</label><small>${g.length}</small></summary>
-        <div class="list">${g.slice(0, 40).map(x => `<div class="lg" style="padding:5px 0;font-size:14px">${esc(x.it.name)}<span class="v num" style="font-weight:600">${x.kind === "fix" ? "Fix · " : ""}${fmt(x.it.amount)}</span></div>`).join("")}${g.length > 40 ? `<p class="hint">… und ${g.length - 40} weitere</p>` : ""}</div></details>`; }).join("")}</div>
+      return `<details class="pdfsec" data-g="${k}"><summary><label style="display:flex;gap:8px;align-items:center;min-width:0" onclick="event.stopPropagation()"><input type="checkbox" data-rcg="${k}" checked style="width:20px;height:20px;flex:none;accent-color:var(--orange)"> <span style="min-width:0">${cat(f).emoji} ${esc(cat(f).name)} → ${cat(t).emoji} ${esc(cat(t).name)}</span></label><small>${g.length} ›</small></summary>
+        <div class="list">${g.map(x => `<div class="rcrow"><input type="checkbox" data-rci="${x.i}" checked aria-label="${esc(x.it.name)} übernehmen"><div class="rcm"><div class="n">${esc(x.it.name)}</div><div class="s">${x.kind === "fix" ? "Fixkosten · " : x.it.date ? new Date(x.it.date + "T12:00").toLocaleDateString("de-DE", {day:"numeric", month:"short", year:"2-digit"}) + " · " : ""}${fmt(x.it.amount)}</div></div><select class="inp rcsel" data-rcs="${x.i}" aria-label="Kategorie für ${esc(x.it.name)}">${catOptions(x.to)}</select></div>`).join("")}</div></details>`; }).join("")}</div>
+    <div class="preview" id="rcCount" style="margin:12px 0 0"></div>
     <button class="btn" id="rcOk" style="margin-top:14px">Übernehmen</button><button class="btn sec" onclick="closeSheet()">Abbrechen</button>`);
+  const box = $("#rcList");
+  const sync = () => {
+    box.querySelectorAll("details[data-g]").forEach(d => { const items = [...d.querySelectorAll("[data-rci]")], on = items.filter(i => i.checked).length, g = d.querySelector("[data-rcg]");
+      g.checked = on === items.length; g.indeterminate = on > 0 && on < items.length; });
+    const n = box.querySelectorAll("[data-rci]:checked").length;
+    $("#rcCount").innerHTML = `<b>${n}</b> von ${list.length} Einträgen werden umsortiert`; $("#rcOk").disabled = !n;
+  };
+  box.addEventListener("change", e => {
+    const g = e.target.dataset.rcg;
+    if (g != null) box.querySelector(`details[data-g="${CSS.escape(g)}"]`).querySelectorAll("[data-rci]").forEach(i => i.checked = e.target.checked);
+    if (e.target.dataset.rcs != null){ const cb = box.querySelector(`[data-rci="${e.target.dataset.rcs}"]`); if (cb) cb.checked = e.target.value !== list[+e.target.dataset.rcs].from; }
+    sync();
+  });
+  sync();
   $("#rcOk").onclick = async () => {
-    const on = new Set([...$("#rcList").querySelectorAll("[data-rc]:checked")].map(i => i.dataset.rc));
     await snapshot("Vor Neu-Einsortieren"); let n = 0;
-    list.forEach(x => { if (!on.has(x.from + ">" + x.to)) return; x.it.cat = x.to; if (x.kind === "tx") learn(x.it.name, x.to); n++; });
+    box.querySelectorAll("[data-rci]:checked").forEach(cb => { const x = list[+cb.dataset.rci], to = box.querySelector(`[data-rcs="${cb.dataset.rci}"]`).value;
+      if (!to || to === x.it.cat) return; x.it.cat = to; if (x.kind === "tx") learn(x.it.name, to); n++; });
     D.settings.recatDone = true; await persist(); closeSheet(); toastAction(`🏷️ ${n} Einträge neu einsortiert`, "Rückgängig", () => restoreSnapshot(snapList()[0]?.id)); render();
   };
 }
@@ -2769,11 +2794,27 @@ function editName(){
   openSheet(`<h2>Dein Name</h2><div class="field"><input class="inp" id="nm" value="${esc(D.name)}" placeholder="Vorname" maxlength="30"></div><button class="btn" id="ok">Speichern</button>`);
   $("#ok").onclick = async () => { D.name = $("#nm").value.trim(); await persist(); closeSheet(); go(current); };
 }
-function resetRules(){
-  const n = Object.keys(D.rules).length;
-  openSheet(`<h2>🧠 Gelernte Händler</h2><p class="hint">Wenn du eine Kategorie korrigierst, merkt sich die App den Händler. Aktuell ${n} Einträge.</p>
-    <div class="list">${Object.entries(D.rules).slice(0, 40).map(([k, c]) => `<div class="lg" style="padding:6px 0">${esc(k)}<span class="v">${cat(c).emoji} ${esc(cat(c).name)}</span></div>`).join("") || '<div class="empty">Noch nichts gelernt</div>'}</div>
+/* Gelernte Händler: Kategorie je Händler ändern oder einzeln vergessen */
+function resetRules(q = ""){
+  const all = Object.entries(D.rules).sort((a, b) => a[0].localeCompare(b[0])), n = all.length;
+  const ql = q.trim().toLowerCase(), shown = ql ? all.filter(([k, c]) => k.includes(ql) || cat(c).name.toLowerCase().includes(ql)) : all;
+  openSheet(`<h2>🧠 Gelernte Händler</h2><p class="hint" style="margin-top:-6px">Wenn du eine Kategorie wählst, merkt sich die App den Händler und schlägt sie beim nächsten Mal vor. Hier kannst du die Kategorie ändern oder einen Händler vergessen. ${n} Händler.</p>
+    ${n > 8 ? `<div class="field"><input class="inp" id="rrQ" placeholder="Händler suchen …" value="${esc(q)}" autocomplete="off"></div>` : ""}
+    <div id="rrList">${shown.map(([k, c]) => `<div class="rcrow" data-k="${esc(k)}"><div class="rcm"><div class="n">${esc(k)}</div><div class="s">${(n => n === 1 ? "1 Eintrag" : n + " Einträge")(D.tx.filter(t => merchantKey(t.name) === k).length)}</div></div><select class="inp rcsel" data-rk="${esc(k)}" aria-label="Kategorie für ${esc(k)}">${catOptions(c)}</select><button class="iconbtn" data-rx="${esc(k)}" aria-label="${esc(k)} vergessen">✕</button></div>`).join("") || `<div class="empty">${n ? "Kein Treffer" : "Noch nichts gelernt"}</div>`}</div>
     ${n ? '<button class="btn del" id="rr">Alles vergessen</button>' : ""}`);
+  $("#rrQ")?.addEventListener("input", e => { const v = e.target.value, pos = e.target.selectionStart; resetRules(v); const i = $("#rrQ"); i.focus(); i.setSelectionRange(pos, pos); });
+  $("#rrList").addEventListener("change", async e => {
+    const k = e.target.dataset.rk; if (k == null) return;
+    const to = e.target.value; D.rules[k] = to; await persist(false);
+    const hits = D.tx.filter(t => merchantKey(t.name) === k && t.cat !== to);
+    if (hits.length) toastAction(`✓ ${k} → ${cat(to).name}`, `${hits.length} Einträge auch ändern`, async () => { hits.forEach(t => t.cat = to); await persist(); toast(`🏷️ ${hits.length} Einträge geändert`); render(); });
+    else toast(`✓ ${k} → ${cat(to).name}`);
+    render();
+  });
+  $("#rrList").addEventListener("click", async e => {
+    const k = e.target.closest("[data-rx]")?.dataset.rx; if (k == null) return;
+    delete D.rules[k]; await persist(false); e.target.closest(".rcrow").remove(); toast(`🧠 ${k} vergessen`);
+  });
   if (n) confirmBtn($("#rr"), "Wirklich alles vergessen? Nochmal tippen", async () => { D.rules = {}; await persist(); closeSheet(); render(); });
 }
 function editCats(){
