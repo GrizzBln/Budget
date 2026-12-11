@@ -1,6 +1,6 @@
 # 🟠 Budget – mein privates Haushaltsbuch
 
-**Aktuelle Version: 4.0.2** · siehe [Versionsverlauf](#-versionsverlauf)
+**Aktuelle Version: 4.0.3** · siehe [Versionsverlauf](#-versionsverlauf)
 
 Web-App fürs iPhone (wie das LadeLog).
 
@@ -124,6 +124,11 @@ Neue Dateien über **Add file → Upload files** hochladen (gleichnamige werden 
 ## 📜 Versionsverlauf
 
 Schema: **Haupt.Neben.Fehlerbehebung** – z. B. 2.1.0 = neue Funktionen, 2.1.1 = nur Fehler behoben, 3.0.0 = großer Umbau.
+
+### 4.0.3 – 11.12.2026
+- 🏦 Kredite: Frage „Rate für diesen Monat schon abgebucht?“ – die Restraten stimmen jetzt auch, wenn ein Kredit mitten im Monat angelegt wird
+- 🏦 Mit Abbuchungstag zählt die Rate ab diesem Tag als bezahlt
+- 🏦 Cent-Reste aus Rundung erzeugen keinen Extra-Monat mehr
 
 ### 4.0.2 – 02.12.2026
 - 🏷️ Neu einsortieren: einzelne Einträge auswählen und pro Eintrag eine andere Kategorie wählen
